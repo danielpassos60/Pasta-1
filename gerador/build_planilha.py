@@ -220,7 +220,6 @@ def build(out, teste=False):
     kv(6, "Meta: guardar do que entrar", 0.10, "0%", "metaPct")
     kv(7, "Meta da reserva (objetivo)", 10000, BRL, "metaReserva")
     kv(8, "Sua comissão nas clínicas", 0.25, "0%", "cfgComissao")
-    kv(11, "Quanto você recebe por mês", 2000, BRL, "rendaPrev")
     kv(9, "Nome da Clínica 1", "Clínica 1", "@", "nomeClin1")
     kv(10, "Nome da Clínica 2", "Clínica 2", "@", "nomeClin2")
     dv(lan, '"10%,15%"', "J6", strict=False)
@@ -254,7 +253,7 @@ def build(out, teste=False):
     passos = ["1. Data   2. Descrição   3. Categoria   4. Valor",
               "Situação: deixe em branco se já pagou ou recebeu. Escolha “Pendente” se ainda vai pagar ou receber.",
               "Guardou dinheiro? Categoria “Guardar na reserva”. Usou a reserva? “Tirar da reserva”.",
-              "Pronto. O Dashboard atualiza sozinho."]
+              "Pronto. A renda do mês e o plano (guardar, contas, livre para gastar) atualizam sozinhos no Dashboard."]
     for i, p in enumerate(passos):
         r = 30 + i
         put(lan, r, 9, p, F(9, G1), al=Alignment(wrap_text=True, vertical="top", indent=1), to=(r, 11))
@@ -309,7 +308,7 @@ def build(out, teste=False):
         ("kFixoTotal", f"=SUM('Lançamentos'!$J${CF1}:$J${CF2})", BRL),
         ("kFixoAberto", "=SUM(Base!$Y$2:$Y$9)", BRL),
         ("kAPagar", f'=SUMIFS({V},{T_},"Saída",{S_},"Pendente")+kFixoAberto', BRL),
-        ("kRendaMes", "=MAX(kEnt,N(rendaPrev))", BRL),
+        ("kRendaMes", "=kEnt", BRL),
         ("kMetaMes", "=ROUND(kRendaMes*metaPct,2)", BRL),
         ("kFixoPago", "=SUM(Base!$Z$2:$Z$9)", BRL),
         ("kLivre", "=kRendaMes-kMetaMes-kFixoTotal", BRL),
@@ -421,12 +420,12 @@ def build(out, teste=False):
     card(10, 8, "FREELANCER ACADÊMICO", "=kFreela", '=IF(kEnt=0,"Recebido no mês",TEXT(kFreela/kEnt,"0%")&" do que entrou no mês")')
     card(10, 11, "RESERVA", "=kReserva", '=TEXT(kResPct,"0%")&" da meta de R$ "&FIXED(metaReserva,0)')
     d.row_dimensions[13].height = 16
-    put(d, 14, 2, '="SEU PLANO DO MÊS  ·  RENDA DE R$ "&FIXED(kRendaMes,2)&"  ·  GUARDAR "&TEXT(metaPct,"0%")', F(8, G1, True),
+    put(d, 14, 2, '="SEU PLANO DO MÊS  ·  CALCULADO SOBRE O QUE ENTROU  ·  GUARDAR "&TEXT(metaPct,"0%")', F(8, G1, True),
         al=Alignment(horizontal="left", vertical="bottom"), to=(14, 13))
     d.cell(14, 2).border = Border(bottom=Side(style="medium", color=T2))
     d.row_dimensions[14].height = 22
-    card(15, 2, "1 · RENDA DO MÊS", "=kRendaMes", '="Previsto R$ "&FIXED(rendaPrev,2)&" · já entrou R$ "&FIXED(kEnt,2)', bgc=P2)
-    card(15, 5, '="2 · GUARDAR "&TEXT(metaPct,"0%")', "=kMetaMes", '="Já guardou R$ "&FIXED(kGuardMes,2)&" · falta R$ "&FIXED(kMetaFalta,2)', bgc=P2)
+    card(15, 2, "1 · RENDA DO MÊS", "=kRendaMes", '=IF(kEnt=0,"Lance suas entradas: a soma aparece aqui","Soma de tudo que entrou no mês")', bgc=P2)
+    card(15, 5, '="2 · GUARDAR "&TEXT(metaPct,"0%")', "=kMetaMes", '=TEXT(metaPct,"0%")&" do que entrou · já guardou R$ "&FIXED(kGuardMes,2)&" · falta R$ "&FIXED(kMetaFalta,2)', bgc=P2)
     card(15, 8, "3 · CONTAS FIXAS", "=kFixoTotal", '="Já pagas R$ "&FIXED(kFixoPago,2)&" · em aberto R$ "&FIXED(kFixoAberto,2)', bgc=P2)
     card(15, 11, "4 · LIVRE PARA GASTAR", "=kLivre", '="Ainda pode gastar R$ "&FIXED(kPodeGastar,2)&" · ≈ R$ "&FIXED(MAX(kPodeGastar,0)/4,0)&"/semana"', dark=True, bgc=T1)
     d.row_dimensions[18].height = 16
