@@ -149,7 +149,7 @@ def build(out, teste=False):
 
     # ============================================================ LANÇAMENTOS
     NL = 1000
-    widths = {"A": 2, "B": 13, "C": 34, "D": 24, "E": 15, "F": 18, "G": 11, "H": 4, "I": 28, "J": 15, "K": 10, "L": 2}
+    widths = {"A": 2, "B": 14, "C": 44, "D": 26, "E": 16, "F": 19, "G": 12, "H": 5, "I": 32, "J": 16, "K": 11, "L": 2}
     for k, v in widths.items():
         lan.column_dimensions[k].width = v
     paint(lan, 1, 3, 1, 12, P1)
@@ -220,6 +220,7 @@ def build(out, teste=False):
     kv(6, "Meta: guardar do que entrar", 0.10, "0%", "metaPct")
     kv(7, "Meta da reserva (objetivo)", 10000, BRL, "metaReserva")
     kv(8, "Sua comissão nas clínicas", 0.25, "0%", "cfgComissao")
+    kv(11, "Quanto você recebe por mês", 2000, BRL, "rendaPrev")
     kv(9, "Nome da Clínica 1", "Clínica 1", "@", "nomeClin1")
     kv(10, "Nome da Clínica 2", "Clínica 2", "@", "nomeClin2")
     dv(lan, '"10%,15%"', "J6", strict=False)
@@ -308,7 +309,11 @@ def build(out, teste=False):
         ("kFixoTotal", f"=SUM('Lançamentos'!$J${CF1}:$J${CF2})", BRL),
         ("kFixoAberto", "=SUM(Base!$Y$2:$Y$9)", BRL),
         ("kAPagar", f'=SUMIFS({V},{T_},"Saída",{S_},"Pendente")+kFixoAberto', BRL),
-        ("kMetaMes", "=ROUND(kEnt*metaPct,2)", BRL),
+        ("kRendaMes", "=MAX(kEnt,N(rendaPrev))", BRL),
+        ("kMetaMes", "=ROUND(kRendaMes*metaPct,2)", BRL),
+        ("kFixoPago", "=SUM(Base!$Z$2:$Z$9)", BRL),
+        ("kLivre", "=kRendaMes-kMetaMes-kFixoTotal", BRL),
+        ("kPodeGastar", "=kLivre-MAX(kSai-kFixoPago,0)", BRL),
         ("kMetaFalta", "=MAX(kMetaMes-kGuardMes,0)", BRL),
         ("kMetaPct", "=IF(kMetaMes=0,0,kGuardMes/kMetaMes)", "0%"),
         ("kResPct", "=IF(N(metaReserva)=0,0,kReserva/metaReserva)", "0%"),
@@ -329,12 +334,12 @@ def build(out, teste=False):
         m = f"K{r}"
         mm = f'{D_},">="&{m},{D_},"<="&EOMONTH({m},0)'
         upto = f'{D_},"<="&EOMONTH({m},0)'
-        b.cell(r, 11, f"=EDATE(selMes,{k - 11})").number_format = MES
+        b.cell(r, 11, "=MAX(DATE(2026,12,1),EDATE(selMes,-11))" if k == 0 else f"=EDATE(K2,{k})").number_format = MES
         b.cell(r, 12, f'=SUMIFS({V},{T_},"Entrada",{ok},{mm})')
         b.cell(r, 13, f'=SUMIFS({V},{T_},"Saída",{ok},{mm})')
-        b.cell(r, 14, f'=IF(EOMONTH({m},0)<DATE(2026,12,1),0,cfgSaldoIni+SUMIFS({V},{T_},"Entrada",{ok},{upto})-SUMIFS({V},{T_},"Saída",{ok},{upto})'
+        b.cell(r, 14, f'=IF({m}>selMes,NA(),cfgSaldoIni+SUMIFS({V},{T_},"Entrada",{ok},{upto})-SUMIFS({V},{T_},"Saída",{ok},{upto})'
                       f'-SUMIFS({V},{C_},"Guardar na reserva",{ok},{upto})+SUMIFS({V},{C_},"Tirar da reserva",{ok},{upto}))')
-        b.cell(r, 15, f'=SUMIFS({V},{C_},"Guardar na reserva",{ok},{upto})-SUMIFS({V},{C_},"Tirar da reserva",{ok},{upto})')
+        b.cell(r, 15, f'=IF({m}>selMes,NA(),SUMIFS({V},{C_},"Guardar na reserva",{ok},{upto})-SUMIFS({V},{C_},"Tirar da reserva",{ok},{upto}))')
 
     # de onde veio (Q..R)
     b["Q1"], b["R1"] = "Fonte", "Entrou"
@@ -369,12 +374,12 @@ def build(out, teste=False):
 
     # ============================================================ DASHBOARD
     d = dsh
-    # 12 colunas de conteúdo: cabe numa tela de notebook (≈1.200 px) a 100%
+    # 12 colunas de conteúdo: ocupam a tela inteira (≈1.880 px) a 100%
     d.column_dimensions["A"].width = 2
     for col in range(2, 14):
-        d.column_dimensions[L(col)].width = 13.3
+        d.column_dimensions[L(col)].width = 16.6
     d.column_dimensions["N"].width = 2
-    paint(d, 1, 66, 1, 14, P1)
+    paint(d, 1, 72, 1, 14, P1)
 
     # cabeçalho
     paint(d, 1, 4, 1, 14, G1)
@@ -395,15 +400,15 @@ def build(out, teste=False):
     c.hyperlink = "#'Lançamentos'!B5"
     d.row_dimensions[5].height = 14
 
-    def card(r, c0, lab, val, cap, dark=False, fmt=BRL):
-        bgc = G1 if dark else WH
+    def card(r, c0, lab, val, cap, dark=False, fmt=BRL, bgc=None):
+        bgc = bgc or (G1 if dark else WH)
         paint(d, r, r + 2, c0, c0 + 2, bgc)
         d.row_dimensions[r].height = 20
         d.row_dimensions[r + 1].height = 34
         d.row_dimensions[r + 2].height = 20
-        put(d, r, c0, lab, F(8, T3 if dark else TX, True), al=Alignment(horizontal="left", vertical="bottom", indent=1), to=(r, c0 + 2))
+        put(d, r, c0, lab, F(8, P2 if bgc == T1 else (T3 if dark else TX), True), al=Alignment(horizontal="left", vertical="bottom", indent=1), to=(r, c0 + 2))
         put(d, r + 1, c0, val, F(22, P1 if dark else G1), fmt=fmt, al=Alignment(horizontal="left", vertical="center", indent=1), to=(r + 1, c0 + 2))
-        put(d, r + 2, c0, cap, F(8, TXD if dark else TX), al=Alignment(horizontal="left", vertical="top", indent=1), to=(r + 2, c0 + 2))
+        put(d, r + 2, c0, cap, F(8, P2 if bgc == T1 else (TXD if dark else TX)), al=Alignment(horizontal="left", vertical="top", indent=1), to=(r + 2, c0 + 2))
         d.cell(r + 2, c0).border = Border(bottom=Side(style="medium", color=T3 if dark else T2))
 
     card(6, 2, "SALDO EM CONTA", "=kSaldo", '="Reserva guardada: R$ "&FIXED(kReserva,2)', dark=True)
@@ -416,6 +421,15 @@ def build(out, teste=False):
     card(10, 8, "FREELANCER ACADÊMICO", "=kFreela", '=IF(kEnt=0,"Recebido no mês",TEXT(kFreela/kEnt,"0%")&" do que entrou no mês")')
     card(10, 11, "RESERVA", "=kReserva", '=TEXT(kResPct,"0%")&" da meta de R$ "&FIXED(metaReserva,0)')
     d.row_dimensions[13].height = 16
+    put(d, 14, 2, '="SEU PLANO DO MÊS  ·  RENDA DE R$ "&FIXED(kRendaMes,2)&"  ·  GUARDAR "&TEXT(metaPct,"0%")', F(8, G1, True),
+        al=Alignment(horizontal="left", vertical="bottom"), to=(14, 13))
+    d.cell(14, 2).border = Border(bottom=Side(style="medium", color=T2))
+    d.row_dimensions[14].height = 22
+    card(15, 2, "1 · RENDA DO MÊS", "=kRendaMes", '="Previsto R$ "&FIXED(rendaPrev,2)&" · já entrou R$ "&FIXED(kEnt,2)', bgc=P2)
+    card(15, 5, '="2 · GUARDAR "&TEXT(metaPct,"0%")', "=kMetaMes", '="Já guardou R$ "&FIXED(kGuardMes,2)&" · falta R$ "&FIXED(kMetaFalta,2)', bgc=P2)
+    card(15, 8, "3 · CONTAS FIXAS", "=kFixoTotal", '="Já pagas R$ "&FIXED(kFixoPago,2)&" · em aberto R$ "&FIXED(kFixoAberto,2)', bgc=P2)
+    card(15, 11, "4 · LIVRE PARA GASTAR", "=kLivre", '="Ainda pode gastar R$ "&FIXED(kPodeGastar,2)&" · ≈ R$ "&FIXED(MAX(kPodeGastar,0)/4,0)&"/semana"', dark=True, bgc=T1)
+    d.row_dimensions[18].height = 16
 
     def title(r, c0, c1, text):
         put(d, r, c0, text, F(8, G1, True), al=Alignment(horizontal="left", vertical="bottom"), to=(r, c1))
@@ -423,8 +437,8 @@ def build(out, teste=False):
         d.row_dimensions[r].height = 22
 
     # linha de gráficos 1
-    title(14, 2, 7, "ENTROU × SAIU  ·  ÚLTIMOS 12 MESES")
-    title(14, 8, 13, "DE ONDE VEIO O DINHEIRO  ·  MÊS")
+    title(19, 2, 7, "ENTROU × SAIU  ·  MÊS A MÊS")
+    title(19, 8, 13, "DE ONDE VEIO O DINHEIRO  ·  MÊS")
     cats12 = Reference(b, min_col=11, min_row=2, max_row=13)
     ch = BarChart(); ch.type = "col"; ch.grouping = "clustered"; ch.gapWidth = 60; ch.overlap = -5
     ch.add_data(Reference(b, min_col=12, max_col=13, min_row=1, max_row=13), titles_from_data=True)
@@ -432,7 +446,7 @@ def build(out, teste=False):
     base_chart(ch)
     ch.series[0].graphicalProperties.solidFill = T1; ch.series[0].graphicalProperties.line.noFill = True
     ch.series[1].graphicalProperties.solidFill = TXD; ch.series[1].graphicalProperties.line.noFill = True
-    anchor(d, ch, 2, 15, 7, 31)
+    anchor(d, ch, 2, 20, 8, 36)
 
     ch = DoughnutChart(); ch.holeSize = 58
     ch.add_data(Reference(b, min_col=18, min_row=1, max_row=5), titles_from_data=True)
@@ -446,12 +460,12 @@ def build(out, teste=False):
     ch.dataLabels.showVal = False; ch.dataLabels.showCatName = False; ch.dataLabels.showSerName = False
     ch.dataLabels.showLegendKey = False; ch.dataLabels.showLeaderLines = False
     ch.dataLabels.txPr = rich(900, WH, True)
-    anchor(d, ch, 8, 15, 14, 31)
-    d.row_dimensions[31].height = 16
+    anchor(d, ch, 8, 20, 14, 36)
+    d.row_dimensions[36].height = 16
 
     # linha de gráficos 2
-    title(32, 2, 7, "SALDO EM CONTA E RESERVA  ·  EVOLUÇÃO")
-    title(32, 8, 13, "PARA ONDE FOI O DINHEIRO  ·  MÊS")
+    title(37, 2, 7, "SALDO EM CONTA E RESERVA  ·  EVOLUÇÃO")
+    title(37, 8, 13, "PARA ONDE FOI O DINHEIRO  ·  MÊS")
     ch = LineChart()
     ch.add_data(Reference(b, min_col=14, max_col=15, min_row=1, max_row=13), titles_from_data=True)
     ch.set_categories(cats12)
@@ -462,7 +476,7 @@ def build(out, teste=False):
         s.smooth = False
         s.marker.symbol = "circle"; s.marker.size = 5
         s.marker.graphicalProperties = GraphicalProperties(solidFill=col, ln=LineProperties(solidFill=col))
-    anchor(d, ch, 2, 33, 7, 49)
+    anchor(d, ch, 2, 38, 8, 54)
 
     ch = BarChart(); ch.type = "bar"; ch.grouping = "clustered"; ch.gapWidth = 45
     ch.add_data(Reference(b, min_col=24, min_row=1, max_row=7), titles_from_data=True)
@@ -475,40 +489,40 @@ def build(out, teste=False):
     ch.dataLabels.showCatName = False; ch.dataLabels.showSerName = False; ch.dataLabels.showLegendKey = False
     ch.dataLabels.numFmt = '"R$" #,##0;;'
     ch.dataLabels.txPr = rich(900, G1, True)
-    anchor(d, ch, 8, 33, 14, 49)
-    d.row_dimensions[49].height = 16
+    anchor(d, ch, 8, 38, 14, 54)
+    d.row_dimensions[54].height = 16
 
     # meta de economia (B..G)  |  contas fixas (H..M)
-    title(50, 2, 7, "META DE ECONOMIA DO MÊS")
-    title(50, 8, 13, "CONTAS FIXAS  ·  PAGOU OU NÃO?")
-    paint(d, 51, 60, 2, 7, WH); paint(d, 51, 60, 8, 13, WH)
+    title(55, 2, 7, "META DE ECONOMIA DO MÊS")
+    title(55, 8, 13, "CONTAS FIXAS  ·  PAGOU OU NÃO?")
+    paint(d, 56, 65, 2, 7, WH); paint(d, 56, 65, 8, 13, WH)
 
     def line(r, lab, val, fmt=BRL, strong=False):
         d.row_dimensions[r].height = 22
         put(d, r, 2, lab, F(9, G1 if strong else TX, strong), al=LEFT, border=line_nv, to=(r, 5))
         put(d, r, 6, val, F(11 if strong else 10, T1 if strong else G1, True), fmt=fmt, al=RIGHT, border=line_nv, to=(r, 7))
 
-    line(51, '="Guardar "&TEXT(metaPct,"0%")&" do que entrou"', "=kMetaMes", strong=True)
-    line(52, "Já guardei este mês", "=kGuardMes")
-    line(53, "Falta guardar", "=kMetaFalta")
-    put(d, 54, 2, "=MIN(MAX(kMetaPct,0),1)", F(9, G1, True), fmt="0%", al=LEFT, to=(54, 7))
-    d.row_dimensions[54].height = 20
-    d.conditional_formatting.add("B54:G54", DataBarRule(start_type="num", start_value=0, end_type="num", end_value=1, color=T1, showValue=True))
-    put(d, 56, 2, '="Meta da reserva: R$ "&FIXED(metaReserva,0)', F(9, G1, True), al=LEFT, to=(56, 5))
-    put(d, 56, 6, '="Faltam R$ "&FIXED(MAX(metaReserva-kReserva,0),0)', F(9, TX), al=RIGHT, to=(56, 7))
-    put(d, 57, 2, "=MIN(MAX(kResPct,0),1)", F(9, G1, True), fmt="0%", al=LEFT, to=(57, 7))
-    d.row_dimensions[57].height = 20
-    d.conditional_formatting.add("B57:G57", DataBarRule(start_type="num", start_value=0, end_type="num", end_value=1, color=T2, showValue=True))
-    put(d, 59, 2, '="Para chegar à meta em 12 meses: guardar R$ "&FIXED(MAX(metaReserva-kReserva,0)/12,0)&"/mês  ≈  produzir R$ "'
+    line(56, '="Guardar "&TEXT(metaPct,"0%")&" da renda do mês"', "=kMetaMes", strong=True)
+    line(57, "Já guardei este mês", "=kGuardMes")
+    line(58, "Falta guardar", "=kMetaFalta")
+    put(d, 59, 2, "=MIN(MAX(kMetaPct,0),1)", F(9, G1, True), fmt="0%", al=LEFT, to=(59, 7))
+    d.row_dimensions[59].height = 20
+    d.conditional_formatting.add("B59:G59", DataBarRule(start_type="num", start_value=0, end_type="num", end_value=1, color=T1, showValue=True))
+    put(d, 61, 2, '="Meta da reserva: R$ "&FIXED(metaReserva,0)', F(9, G1, True), al=LEFT, to=(61, 5))
+    put(d, 61, 6, '="Faltam R$ "&FIXED(MAX(metaReserva-kReserva,0),0)', F(9, TX), al=RIGHT, to=(61, 7))
+    put(d, 62, 2, "=MIN(MAX(kResPct,0),1)", F(9, G1, True), fmt="0%", al=LEFT, to=(62, 7))
+    d.row_dimensions[62].height = 20
+    d.conditional_formatting.add("B62:G62", DataBarRule(start_type="num", start_value=0, end_type="num", end_value=1, color=T2, showValue=True))
+    put(d, 64, 2, '="Para chegar à meta em 12 meses: guardar R$ "&FIXED(MAX(metaReserva-kReserva,0)/12,0)&"/mês  ≈  produzir R$ "'
                   '&FIXED(IF(OR(cfgComissao=0,metaPct=0),0,MAX(metaReserva-kReserva,0)/12/metaPct/cfgComissao),0)&"/mês na clínica."',
-        F(8, TX, italic=True), al=Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1), to=(60, 7))
+        F(8, TX, italic=True), al=Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1), to=(65, 7))
 
-    put(d, 51, 8, "CONTA", F(7, TX, True), al=LEFT, border=line_nv, to=(51, 9))
-    put(d, 51, 10, "VALOR", F(7, TX, True), al=RIGHT, border=line_nv)
-    put(d, 51, 11, "VENCE", F(7, TX, True), al=CENTER, border=line_nv)
-    put(d, 51, 12, "SITUAÇÃO", F(7, TX, True), al=LEFT, border=line_nv, to=(51, 13))
+    put(d, 56, 8, "CONTA", F(7, TX, True), al=LEFT, border=line_nv, to=(56, 9))
+    put(d, 56, 10, "VALOR", F(7, TX, True), al=RIGHT, border=line_nv)
+    put(d, 56, 11, "VENCE", F(7, TX, True), al=CENTER, border=line_nv)
+    put(d, 56, 12, "SITUAÇÃO", F(7, TX, True), al=LEFT, border=line_nv, to=(56, 13))
     for i in range(8):
-        r = 52 + i
+        r = 57 + i
         src = CF1 + i
         br = 2 + i
         nm_ = f"'Lançamentos'!$I${src}"
@@ -520,21 +534,21 @@ def build(out, teste=False):
                       f'IF(selMes<DATE(YEAR(hoje),MONTH(hoje),1),"Não paga",'
                       f'IF(AND(selMes=DATE(YEAR(hoje),MONTH(hoje),1),{dia}<>"",DAY(hoje)>N({dia})),"Atrasada","A pagar")))))',
             F(10, G1, True), al=LEFT, border=line_nv, to=(r, 13))
-    rng = "L52:M59"
-    d.conditional_formatting.add(rng, FormulaRule(formula=['$L52="Paga"'], font=Font(color=T1, bold=True)))
-    d.conditional_formatting.add(rng, FormulaRule(formula=['OR($L52="Atrasada",$L52="Não paga")'], fill=fill(G1), font=Font(color=P1, bold=True)))
-    d.conditional_formatting.add(rng, FormulaRule(formula=['OR($L52="A pagar",$L52="Lançada · pendente")'], fill=fill(P2), font=Font(color=G1, bold=True)))
-    put(d, 60, 8, '="Total fixo: R$ "&FIXED(kFixoTotal,2)&" / mês   ·   em aberto: R$ "&FIXED(kFixoAberto,2)', F(8, T1, True), al=LEFT, to=(60, 13))
+    rng = "L57:M64"
+    d.conditional_formatting.add(rng, FormulaRule(formula=['$L57="Paga"'], font=Font(color=T1, bold=True)))
+    d.conditional_formatting.add(rng, FormulaRule(formula=['OR($L57="Atrasada",$L57="Não paga")'], fill=fill(G1), font=Font(color=P1, bold=True)))
+    d.conditional_formatting.add(rng, FormulaRule(formula=['OR($L57="A pagar",$L57="Lançada · pendente")'], fill=fill(P2), font=Font(color=G1, bold=True)))
+    put(d, 65, 8, '="Total fixo: R$ "&FIXED(kFixoTotal,2)&" / mês   ·   em aberto: R$ "&FIXED(kFixoAberto,2)', F(8, T1, True), al=LEFT, to=(65, 13))
 
-    d.row_dimensions[61].height = 14
-    put(d, 62, 2, "ODONTOLOGIA · TECNOLOGIA · DESIGN · CIÊNCIA", F(7, TXD, True), al=Alignment(horizontal="left", vertical="center"), to=(62, 7))
-    put(d, 62, 8, "DANIEL DOS PASSOS GOMES ODONTOLOGIA LTDA · CNPJ 70.288.232/0001-72", F(7, TXD, True),
-        al=Alignment(horizontal="right", vertical="center"), to=(62, 13))
+    d.row_dimensions[66].height = 14
+    put(d, 67, 2, "ODONTOLOGIA · TECNOLOGIA · DESIGN · CIÊNCIA", F(7, TXD, True), al=Alignment(horizontal="left", vertical="center"), to=(67, 7))
+    put(d, 67, 8, "DANIEL DOS PASSOS GOMES ODONTOLOGIA LTDA · CNPJ 70.288.232/0001-72", F(7, TXD, True),
+        al=Alignment(horizontal="right", vertical="center"), to=(67, 13))
 
     # proteção do painel (só Mês e Ano editáveis), sem senha
     d.protection.sheet = True
     d.sheet_view.zoomScale = 100
-    d.print_area = "A1:N62"
+    d.print_area = "A1:N67"
     d.page_setup.orientation = "portrait"
     d.sheet_properties.pageSetUpPr.fitToPage = True
     d.page_setup.fitToWidth, d.page_setup.fitToHeight = 1, 1
