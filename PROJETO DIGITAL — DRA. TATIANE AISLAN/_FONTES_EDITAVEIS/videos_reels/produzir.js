@@ -1,0 +1,24 @@
+const path=require('path'); const fs=require('fs'); const {execFileSync}=require('child_process');
+const R=require('./roteiros'); const {renderizar,cena}=require('./motor');
+function sfxDe(scenes){const sfx=[];scenes.forEach((s,i)=>{if(i>0)sfx.push(['whoosh',Math.max(0,s.s-0.18),0.35]);});const re=/data-at="([\d.]+)"[^>]*data-sfx="(\w+)"/g;let m;const h2=scenes.map(cena).join('');while((m=re.exec(h2)))sfx.push([m[2],+m[1],m[2]==='ding'?0.3:0.28]);return sfx;}
+const OUT='/home/user/Pasta-1/PROJETO DIGITAL — DRA. TATIANE AISLAN/06_REELS/VIDEOS_PRONTOS';
+const NOMES={facetas:'Reels01_O_que_e_faceta_em_resina',siso:'Reels02_Preciso_tirar_o_siso',carie:'Reels03_A_carie_comeca_sem_dor'};
+(async()=>{
+  for (const f of process.argv.slice(2)) {
+    const v=R[f](); const t0=Date.now();
+    const {video,sfx}=process.env.REMUX?{video:path.join(__dirname,'build',v.nome+'_video.mp4'),sfx:sfxDe(v.scenes)}:await renderizar(v.nome,v.scenes,v.words,v.dur);
+    const D=v.dur+0.6, voz=path.join(__dirname,'edit',v.nome+'.wav'), mus=path.join(__dirname,'sons','trilha_loop.wav');
+    const ins=['-i',video,'-i',voz,'-stream_loop','-1','-i',mus]; let fc=[]; let k=3;
+    sfx.forEach(([n,at,vol])=>{ ins.push('-i',path.join(__dirname,'sons',n+'.wav')); fc.push(`[${k}:a]adelay=${Math.round(at*1000)}|${Math.round(at*1000)},volume=${vol},aformat=channel_layouts=stereo[s${k}]`); k++; });
+    fc.push(`[1:a]aformat=channel_layouts=stereo,apad,atrim=0:${D},asplit=2[v1][v2]`);
+    fc.push(`[2:a]atrim=0:${D},volume=0.22,afade=t=in:d=0.6,afade=t=out:st=${D-1.6}:d=1.6[m0]`);
+    fc.push(`[m0][v2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[m1]`);
+    const sl=sfx.map((_,i)=>`[s${i+3}]`).join('');
+    fc.push(`[v1][m1]${sl}amix=inputs=${2+sfx.length}:normalize=0:duration=first,alimiter=limit=0.95,atrim=0:${D}[a]`);
+    fs.mkdirSync(OUT,{recursive:true});
+    const out=path.join(OUT,NOMES[f]+'.mp4');
+    execFileSync('ffmpeg',['-v','error','-y',...ins,'-filter_complex',fc.join(';'),'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-t',String(D),'-movflags','+faststart',out]);
+    const info=execFileSync('ffprobe',['-v','error','-show_entries','format=duration,size','-of','default=nw=1',out]).toString().replace(/\n/g,' ');
+    console.log('PRONTO',f,info,'em',Math.round((Date.now()-t0)/1000),'s');
+  }
+})().catch(e=>{console.error(e);process.exit(1)});
