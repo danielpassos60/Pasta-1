@@ -9,7 +9,7 @@ const { ilustracao } = require(path.join(ED, 'ilustracoes.js'));
 const V = __dirname;
 const W = 1080, H = 1920, FPS = 30;
 const FOTO = (n) => fileUrl(path.join(ED, 'fotos', n + '.jpg'));
-const IMG = (n) => fileUrl(path.join(V, 'img', n + '.jpg'));
+const IMG = (n) => fileUrl(path.join(V, 'cand', n + '.jpg'));
 const LOGO_ESC = fileUrl(path.join(REPO, '02_SITE/site/assets/img/logo-horizontal-escuro-1260.png'));
 const LOGO_CLA = fileUrl(path.join(REPO, '02_SITE/site/assets/img/logo-horizontal-1260.png'));
 const xfont = (fam, f, w) => `@font-face{font-family:'${fam}';src:url('${fileUrl(path.join(V, 'fonts', f))}') format('woff2');font-weight:${w}}`;
@@ -131,6 +131,21 @@ function cena(sc, i) {
       h += A(it.at, 'pop', `<div class="chip">${icon}<span style="${strike}">${esc(it.txt)}</span></div>`, `position:absolute;left:80px;top:${y0 + k * gap}px`, 'data-sfx="pop"');
     });
     (sc.destaque || []).forEach((x) => { h += A(x.at, 'stamp', `<div style="font-family:InterB;font-weight:700;font-size:${x.size || 58}px;color:${C.ardosia};background:${C.caramelo};padding:18px 36px;border-radius:18px;text-align:center">${esc(x.txt)}</div>`, `position:absolute;left:70px;right:70px;top:${x.y}px;display:flex;justify-content:center`, 'data-sfx="pop"'); });
+  } else if (sc.tipo === 'galeria') {
+    const fr = 'position:absolute;left:60px;right:60px;top:230px;height:820px;border-radius:30px;overflow:hidden';
+    h += `<div style="${fr};background:${tom === 'escuro' ? '#384451' : '#FFFFFF'}"></div>`;
+    sc.slides.forEach((sl, k) => {
+      const ate = k < sc.slides.length - 1 ? sc.slides[k + 1].at : sc.e + 0.6;
+      const fit = sl.fit || 'cover';
+      const bg = sl.bg || (fit === 'contain' ? '#FFFFFF' : '#000');
+      h += `<div class="an" data-at="${sl.at}" data-fx="slide" data-ate="${ate}" style="${fr};background:${bg}">
+        <img src="${sl.foto ? FOTO(sl.foto) : IMG(sl.img)}" style="width:100%;height:100%;object-fit:${fit};object-position:${sl.pos || '50% 50%'};${fit === 'contain' ? 'padding:26px;' : ''}">
+        ${sl.label ? `<div style="position:absolute;left:26px;right:26px;bottom:26px;display:flex"><div style="font-family:InterB;font-weight:700;font-size:38px;line-height:1.2;color:${C.ardosia};background:${C.caramelo};padding:14px 24px;border-radius:14px">${esc(sl.label)}</div></div>` : ''}
+        ${sl.cred ? `<div style="position:absolute;right:18px;top:16px;font-family:Inter;font-weight:400;font-size:15px;color:#fff;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:8px;max-width:640px;text-align:right">${esc(sl.cred)}</div>` : ''}
+      </div>`;
+    });
+    h += A(sc.s + 0.2, 'up', `<div class="k" style="color:${ac}">${esc(sc.kicker)}</div>`, 'position:absolute;left:80px;top:1090px');
+    if (sc.titulo) h += A(sc.s + 0.35, 'up', `<div class="t" style="font-size:${sc.tsize || 52}px">${esc(sc.titulo)}</div>`, 'position:absolute;left:80px;right:80px;top:1145px');
   } else if (sc.tipo === 'cta') {
     h += A(sc.s + 0.1, 'up', `<img src="${LOGO_ESC}" style="width:640px">`, 'position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center');
     h += A(sc.s + 0.25, 'pulse', `<div style="width:270px;height:270px;border-radius:50%;border:3px solid ${C.caramelo};display:flex;align-items:center;justify-content:center;background:#384451">${ICON.wa(C.caramelo)}</div>`, 'position:absolute;left:405px;top:540px', 'data-sfx="ding"');
@@ -145,7 +160,7 @@ function cena(sc, i) {
 const RENDER_JS = `
 const E=(x)=>1-Math.pow(1-x,3), cl=(x)=>Math.max(0,Math.min(1,x)), EB=(x)=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const scs=[...document.querySelectorAll('.sc')];
-const ans=scs.map(s=>[...s.querySelectorAll('.an')].map(el=>({el,at:+el.dataset.at,fx:el.dataset.fx,e:+(el.dataset.e||0),dr:[...el.querySelectorAll('.dr')],dz:[...el.querySelectorAll('.dz')]})));
+const ans=scs.map(s=>[...s.querySelectorAll('.an')].map(el=>({el,at:+el.dataset.at,fx:el.dataset.fx,e:+(el.dataset.e||0),ate:+(el.dataset.ate||0),dr:[...el.querySelectorAll('.dr')],dz:[...el.querySelectorAll('.dz')]})));
 const cap=document.getElementById('cap'), bar=document.getElementById('bar'), hdrtx=document.getElementById('hdrtx');
 let lastCap=-1;
 window.render=(t)=>{
@@ -165,6 +180,7 @@ window.render=(t)=>{
       else if(a.fx==='stamp'){const b=cl((t-a.at)/0.4);a.el.style.opacity=cl(b*3);a.el.style.transform='scale('+(1.5-0.5*E(b))+')';}
       else if(a.fx==='pulse'){a.el.style.opacity=q;const k=t>a.at?1+0.045*Math.sin((t-a.at)*5):1;a.el.style.transform='scale('+((0.7+0.3*EB(p))*k)+')';}
       else if(a.fx==='kb'||a.fx==='kbin'){const d=Math.max(1,a.e-a.at);const z=1.0+0.1*cl((t-a.at)/d);a.el.style.opacity=a.fx==='kb'?1:q;const img=a.el.firstElementChild;img.style.transform='scale('+z+')';if(a.fx==='kbin')a.el.style.transform='translateY('+(50*(1-q))+'px)';}
+      else if(a.fx==='slide'){const o2=cl((t-a.at)/0.4)*(1-cl((t-a.ate)/0.4));a.el.style.opacity=o2;const z=1.02+0.08*cl((t-a.at)/Math.max(1,a.ate-a.at));const img=a.el.firstElementChild;img.style.transform='scale('+z+')';const lb=img.nextElementSibling;if(lb&&lb.style.bottom){const b=cl((t-a.at-0.25)/0.4);lb.style.opacity=b;lb.style.transform='translateY('+(30*(1-E(b)))+'px)';}}
       else if(a.fx==='draw'){a.el.style.opacity=1;const d=cl((t-a.at)/1.9);a.dr.forEach((el,k)=>{const dd=cl(d*1.25-k*0.012);el.style.strokeDasharray='1 1';el.style.strokeDashoffset=String(1-E(dd));});a.dz.forEach(el=>el.style.opacity=cl((t-a.at-1.2)/0.6));}
     });
   });

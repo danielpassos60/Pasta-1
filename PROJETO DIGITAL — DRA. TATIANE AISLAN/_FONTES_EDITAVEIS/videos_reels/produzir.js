@@ -1,12 +1,12 @@
 const path=require('path'); const fs=require('fs'); const {execFileSync}=require('child_process');
-const R=require('./roteiros'); const {renderizar,cena}=require('./motor');
-function sfxDe(scenes){const sfx=[];scenes.forEach((s,i)=>{if(i>0)sfx.push(['whoosh',Math.max(0,s.s-0.18),0.35]);});const re=/data-at="([\d.]+)"[^>]*data-sfx="(\w+)"/g;let m;const h2=scenes.map(cena).join('');while((m=re.exec(h2)))sfx.push([m[2],+m[1],m[2]==='ding'?0.3:0.28]);return sfx;}
+const R=require(process.env.ROT || './roteiros'); const {renderizar,cena}=require('./motor');
+function sfxDe(scenes){const sfx=[];scenes.forEach((s,i)=>{if(i>0)sfx.push(['whoosh',Math.max(0,s.s-0.18),0.35]);});scenes.forEach(s=>(s.slides||[]).forEach((sl,k)=>{if(k>0)sfx.push(['whoosh',Math.max(0,sl.at-0.15),0.18]);}));const re=/data-at="([\d.]+)"[^>]*data-sfx="(\w+)"/g;let m;const h2=scenes.map(cena).join('');while((m=re.exec(h2)))sfx.push([m[2],+m[1],m[2]==='ding'?0.3:0.28]);return sfx;}
 const OUT='/home/user/Pasta-1/PROJETO DIGITAL — DRA. TATIANE AISLAN/06_REELS/VIDEOS_PRONTOS';
 const NOMES={facetas:'Reels01_O_que_e_faceta_em_resina',siso:'Reels02_Preciso_tirar_o_siso',carie:'Reels03_A_carie_comeca_sem_dor'};
 (async()=>{
   for (const f of process.argv.slice(2)) {
     const v=R[f](); const t0=Date.now();
-    const {video,sfx}=process.env.REMUX?{video:path.join(__dirname,'build',v.nome+'_video.mp4'),sfx:sfxDe(v.scenes)}:await renderizar(v.nome,v.scenes,v.words,v.dur);
+    const video=process.env.REMUX?path.join(__dirname,'build',v.nome+'_video.mp4'):(await renderizar(v.nome,v.scenes,v.words,v.dur)).video; const sfx=sfxDe(v.scenes);
     const D=v.dur+0.6, voz=path.join(__dirname,'edit',v.nome+'.wav'), mus=path.join(__dirname,'sons','trilha_loop.wav');
     const ins=['-i',video,'-i',voz,'-stream_loop','-1','-i',mus]; let fc=[]; let k=3;
     sfx.forEach(([n,at,vol])=>{ ins.push('-i',path.join(__dirname,'sons',n+'.wav')); fc.push(`[${k}:a]adelay=${Math.round(at*1000)}|${Math.round(at*1000)},volume=${vol},aformat=channel_layouts=stereo[s${k}]`); k++; });

@@ -1,0 +1,98 @@
+{
+ "f_staining": {
+  "titulo": "Examples of tooth staining",
+  "autor": "Clifton M.Carey",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=77326137",
+  "w": 644,
+  "h": 874
+ },
+ "f_crowns_veneer": {
+  "titulo": "Comparison - Crowns and veneer",
+  "autor": "Jeffrey Dorfman",
+  "licenca": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=18867222",
+  "w": 297,
+  "h": 448
+ },
+ "s_lower_wisdom": {
+  "titulo": "Lower wisdom tooth",
+  "autor": "No machine-readable author provided. Gleam~commonswiki assumed (based on copyright claims).",
+  "licenca": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=1180645",
+  "w": 600,
+  "h": 613
+ },
+ "s_near_nerve": {
+  "titulo": "Radiograph of impacted wisdom tooth near nerve",
+  "autor": "Coronation Dental Specialty Group",
+  "licenca": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=31009442",
+  "w": 500,
+  "h": 402
+ },
+ "s_vertical_inf": {
+  "titulo": "Vertical impaction wisdom tooth infection",
+  "autor": "Coronation Dental Specialty Group",
+  "licenca": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=31022995",
+  "w": 422,
+  "h": 369
+ },
+ "s_mesio": {
+  "titulo": "Mesioangular full bony wisdom tooth impaction",
+  "autor": "Coronation Dental Specialty Group",
+  "licenca": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=31022994",
+  "w": 422,
+  "h": 369
+ },
+ "s_rvg48": {
+  "titulo": "Impacted Wisdom Tooth aka Lower Right Third Molar 48 RVG IOPA Xray",
+  "autor": "Nizil Shah",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=85524950",
+  "w": 1280,
+  "h": 957
+ },
+ "s_medic_xray": {
+  "titulo": "Medic gives dental X-ray (6871967778)",
+  "autor": "Georgia National Guard from United States",
+  "licenca": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=70915733",
+  "w": 1280,
+  "h": 853
+ },
+ "c_cavity": {
+  "titulo": "Dental Caries Cavity 2 (cropped)",
+  "autor": "Suyash.dwivedi",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=52951859",
+  "w": 1280,
+  "h": 960
+ },
+ "c_brush": {
+  "titulo": "Toothbrush, Toothpaste, Dental Care (571741) (cropped)",
+  "autor": "Steve Buissinne, South Africa",
+  "licenca": "CC0 1.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=91360345",
+  "w": 1280,
+  "h": 1047
+ },
+ "c_floss": {
+  "titulo": "Dental floss",
+  "autor": "Tiia Monto",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=67673733",
+  "w": 1280,
+  "h": 1170
+ },
+ "c_etiology": {
+  "titulo": "Dental caries etiology diagram",
+  "autor": "Lesion",
+  "licenca": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=31847827",
+  "w": 1280,
+  "h": 785
+ }
+}
