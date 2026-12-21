@@ -30,4 +30,4 @@ Imagens: Lesion (CC BY-SA 3.0); Steve Buissinne, South Africa (CC0 1.0); Tiia Mo
 - Dental floss · CC BY-SA 4.0 · https://commons.wikimedia.org/w/index.php?curid=67673733
 - Dental Caries Cavity 2 (cropped) · CC BY-SA 4.0 · https://commons.wikimedia.org/w/index.php?curid=52951859
 
-As fotos da Dra. Tatiane são do acervo dela (uso autorizado). Trilha e efeitos sonoros foram gerados por síntese, sem direitos de terceiros.
+As fotos da Dra. Tatiane são do acervo dela (uso autorizado). Trilhas e efeitos sonoros são originais, gerados por síntese, sem direitos de terceiros: Reels 01 · piano suave; Reels 02 · lo-fi com piano elétrico; Reels 03 · ambiente etéreo com sinos.
