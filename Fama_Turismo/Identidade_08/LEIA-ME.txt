@@ -20,6 +20,7 @@ Comece pelo Manual_Identidade_Visual_Fama_Turismo.pdf: ele explica como usar tud
 06_Papelaria_e_Identificacao  cartão de visita, papel timbrado, assinatura de e-mail,
                    pulseira e etiqueta de mala.
 07_Uniforme        polo da equipe, camiseta de passeio, crachás e cordão: fotos, ficha técnica A3 e artes em tamanho real (Para_a_grafica).
+09_Cartoes_de_Viagem  10 cartões de embarque 210 x 99 mm, frente e verso, com canhoto: PDF para a gráfica (3 mm de sangria) e imagens.
 08_Fontes          Plus Jakarta Sans e Inter (gratuitas, licença OFL).
 
 CORES
