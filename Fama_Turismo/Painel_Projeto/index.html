@@ -103,7 +103,7 @@ const F=[
 ["done","Modelo de post de viagem: foto do destino + card de data, preço e itens inclusos"],
 ["done","Modelos de story, carrossel, “Últimas vagas”, “Promoção” e “Lançamento”"],
 ["done","Pacote de Instagram: posts de valores, 7 carrosséis, fotos com frase, capas de destaque, perfil, bio e legendas"],
-["todo","Posts do contrato (40 + 10)"],
+["done","Posts do contrato (40 variados + 10 de vendas), com legendas"],
 ["todo","Vídeos do contrato (8, de 60 segundos)"]]],
 ["4 · Site: vitrine","Prioridade principal",[
 ["done","Página inicial com carrossel automático de fotos e campanhas"],
@@ -136,7 +136,7 @@ const F=[
 ["wait","Domínio agenciafamaturismo.com.br · site publicado no Netlify, aguardando o Luis trocar o DNS"],
 ["todo","Rastreamento de anúncios (Meta Pixel e Google Analytics)"],
 ["todo","Testes completos e treinamento dos sócios"]]]];
-const NEXT=["Fase 3 · Conteúdo e Instagram","O pacote de Instagram está pronto para aprovação. Depois: testar o login do painel dos sócios e seguir com os posts e vídeos do contrato. O site aguarda o retorno do Luis sobre o domínio."];
+const NEXT=["Fase 3 · Conteúdo e Instagram","Os 50 posts do contrato estão prontos para aprovação. Falta dessa fase: os 8 vídeos de 60 segundos. Em paralelo: escolher o novo domínio e testar o login do painel dos sócios."];
 const lab={done:"Concluído",doing:"Em andamento",todo:"A fazer",wait:"Aguardando"};
 const all=F.flatMap(f=>f[2]);const n=s=>all.filter(i=>i[0]===s).length;
 const p=Math.round((n("done")+n("doing")*.5)/all.length*100);

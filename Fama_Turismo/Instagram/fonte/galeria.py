@@ -26,15 +26,22 @@ header{background:linear-gradient(#0B1B2D99,#0B1B2D22 45%,#0B1B2Ddd),url(02_Carr
 nav{position:sticky;top:0;z-index:2;background:#142A43;overflow-x:auto;display:flex;gap:4px;padding:8px 16px}nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;white-space:nowrap;border-radius:8px;flex:none}nav a:hover{background:#ffffff22}
 section{max-width:1200px;margin:auto;padding:52px 20px 8px}h2{font-size:32px}section>p{color:var(--sub);margin:8px 0 0}article{padding:28px 0;border-bottom:1px solid var(--ln)}h3{font-size:20px;margin-bottom:14px}
 .t{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.t img{height:min(430px,96vw);width:auto;flex:none;scroll-snap-align:start;border-radius:10px;background:var(--ln)}
-.t img[src*=previa]{height:auto;width:min(420px,100%)}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 12px;max-width:66ch}button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:#E77B59;color:#142A43;cursor:pointer}:focus-visible{outline:3px solid #E77B59;outline-offset:2px}button:focus-visible{outline-color:var(--ink)}</style></head><body>
+.t img[src*=previa]{height:auto;width:min(420px,100%)}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 12px;max-width:66ch}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px 28px}.g article{display:flex;flex-direction:column}.g img{width:100%;height:auto;border-radius:10px;background:var(--ln)}.g pre{font-size:15px;flex:1}.g button{align-self:start}button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:#E77B59;color:#142A43;cursor:pointer}:focus-visible{outline:3px solid #E77B59;outline-offset:2px}button:focus-visible{outline-color:var(--ink)}</style></head><body>
 <header><div><h1>Instagram da Fama Turismo</h1><p>Para salvar no celular, segure o dedo na imagem. No computador, clique com o botão direito. Copie a legenda no botão de cada post.</p></div></header>
 <nav aria-label="Seções">'''
-H+=''.join(f'<a href="#{i}">{n}</a>' for i,n,_,_ in S)+'</nav><main>'
+H+=''.join(f'<a href="#{i}">{n}</a>' for i,n in [(x[0],x[1]) for x in S]+[('variados','40 posts variados'),('vendas','10 posts de vendas')])+'</nav><main>'
 for i,n,d,A in S:
     H+=f'<section id="{i}"><h2>{n}</h2><p>{d}</p>'
     for t,F,c in A:
         im=''.join(f'<img loading="lazy" src="{f}" width="1080" height="{2760 if "previa" in f else 1080 if "perfil_" in f else 1920 if f[:2] in ("04","05") else 1350}" alt="{t}, imagem {k+1}">' for k,f in enumerate(F))
         H+=f'<article><h3>{t}</h3><div class="t" tabindex="0" role="group" aria-label="{t}">{im}</div>'+(f'<pre>{c}</pre><button>Copiar {"bio" if i=="perfil" else "legenda"}</button>' if c else '')+'</article>'
     H+='</section>'
+K=open(R+'/07_Posts_do_contrato/Legendas.txt',encoding='utf-8').read()
+for i,n,d,p in (('variados','40 posts variados','Dicas, enquetes, lugares, frases e datas. Os que têm data no título só entram naquele dia.','1_Variados'),('vendas','10 posts de vendas','Com preço, data e WhatsApp para reservar.','2_Vendas')):
+    H+=f'<section id="{i}"><h2>{n}</h2><p>{d}</p><div class="g">'
+    for k,f in enumerate(arq(f'07_Posts_do_contrato/{p}/*.jpg'),1):
+        t,c=re.search(rf'\n\[{p[2:]} {k:02d} · ([^\]]+)\]\n(.*?)(?=\n\n\[|\n\n===|\Z)',K,re.S).groups()
+        H+=f'<article><h3>{k:02d} · {t}</h3><img loading="lazy" src="{f}" width="1080" height="1350" alt="Post {k:02d}, {t}"><pre>{c.strip()}</pre><button>Copiar legenda</button></article>'
+    H+='</div></section>'
 H+='''</main><div style="height:60px"></div><script>{for(const b of document.querySelectorAll('button')){const t=b.textContent,p=b.previousElementSibling;b.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copiado'}catch(e){getSelection().selectAllChildren(p);b.textContent='Texto selecionado: copie'}setTimeout(()=>b.textContent=t,2000)}}}</script></body></html>'''
 open(O+'/index.html','w',encoding='utf-8').write(H);print(json.dumps([dict(**{'as':os.path.relpath(f,O),'path':f}) for f in sorted(glob.glob(O+'/**/*.*',recursive=True))]))
