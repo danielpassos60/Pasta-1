@@ -1,0 +1,27 @@
+// Ícones da identidade (gerados de 04_Grafismos/Icones_inclusos)
+export const ICONES: Record<string, string> = {
+  onibus: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="14" width="56" height="62" rx="10"/><path d="M22 46H78M30 24H70V42H30Z"/><path d="M30 76V86M70 76V86"/></g><g fill="var(--b)"><circle cx="34" cy="60" r="4.5"/><circle cx="66" cy="60" r="4.5"/></g>`,
+  hospedagem: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 80V26M12 62H88V80M88 62V50A10 10 0 0 0 78 40H46V62"/></g><circle cx="30" cy="48" r="8" fill="none" stroke="var(--b)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  cafe: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 40H70V62A20 20 0 0 1 50 82H38A20 20 0 0 1 18 62Z"/><path d="M70 46H76A10 10 0 0 1 76 66H69"/></g><g fill="none" stroke="var(--b)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 16q-6 6 0 12M48 16q-6 6 0 12"/></g>`,
+  guia: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 88V12"/></g><path d="M28 16H78L68 31L78 46H28Z" fill="var(--b)"/>`,
+  coordenador: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="30" r="15"/><path d="M20 88C20 66 34 56 50 56S80 66 80 88"/></g><circle cx="74" cy="74" r="9" fill="var(--b)"/>`,
+  pulseira: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="50" rx="34" ry="22"/></g><rect x="40" y="22" width="20" height="14" rx="3" fill="var(--b)"/>`,
+  translado: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 82C20 60 80 60 80 38"/></g><path d="M80 12C70 12 64 19 64 27C64 37 80 50 80 50S96 37 96 27C96 19 90 12 80 12Z" fill="var(--b)" transform="translate(-6 0) scale(.95)"/><circle cx="20" cy="82" r="7" fill="var(--b)"/>`,
+  seguro: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12L82 24V48C82 68 68 82 50 88C32 82 18 68 18 48V24Z"/></g><path fill="none" stroke="var(--b)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M36 50L46 60L66 40"/>`,
+  ar_condicionado: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12V88M17 31L83 69M17 69L83 31"/></g><g fill="none" stroke="var(--b)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 18L50 26L58 18M42 82L50 74L58 82"/></g>`,
+  diversao: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="36"/><path d="M34 58Q50 74 66 58"/></g><g fill="var(--b)"><circle cx="38" cy="42" r="4.5"/><circle cx="62" cy="42" r="4.5"/></g>`,
+  data: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="20" width="72" height="66" rx="10"/><path d="M14 40H86M32 12V26M68 12V26"/></g><rect x="30" y="52" width="14" height="12" rx="2" fill="var(--b)"/>`,
+  embarque: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 88S22 60 22 38A28 28 0 0 1 78 38C78 60 50 88 50 88Z"/></g><circle cx="50" cy="38" r="9" fill="var(--b)"/>`,
+  whatsapp: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 14A36 36 0 1 1 22 72L14 86L30 80A36 36 0 0 1 50 14Z"/></g><path fill="none" stroke="var(--b)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M38 38c0 12 10 24 24 26l5-6-8-5-4 4c-5-2-9-6-11-11l4-4-5-8z"/>`,
+  email: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="76" height="56" rx="8"/></g><path fill="none" stroke="var(--b)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M14 26L50 54L86 26"/>`,
+  site: `<g fill="none" stroke="var(--a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="36"/><path d="M14 50H86M50 14C36 30 36 70 50 86M50 14C64 30 64 70 50 86"/></g><circle cx="50" cy="50" r="5" fill="var(--b)"/>`,
+};
+export const NOMES: Record<string, string> = {"onibus": "Ônibus", "hospedagem": "Hospedagem", "cafe": "Café da manhã", "guia": "Guia local", "coordenador": "Coordenador", "pulseira": "Pulseira", "translado": "Translado", "seguro": "Seguro", "ar_condicionado": "Ar-condicionado", "diversao": "Diversão", "data": "Data", "embarque": "Embarque", "whatsapp": "WhatsApp", "email": "E-mail", "site": "Site"};
+
+export function Icone({ nome, a = "#142A43", b = "#E77B59", size = 28 }: { nome: string; a?: string; b?: string; size?: number }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true"
+      style={{ flex: "none" }}
+      dangerouslySetInnerHTML={{ __html: (ICONES[nome] ?? "").replaceAll("var(--a)", a).replaceAll("var(--b)", b) }} />
+  );
+}

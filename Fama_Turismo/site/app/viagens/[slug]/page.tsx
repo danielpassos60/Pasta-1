@@ -1,0 +1,98 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { VIAGENS, porSlug, disponiveis } from "@/lib/viagens";
+import { Galeria } from "@/components/Galeria";
+import { Reserva } from "@/components/Reserva";
+import { CardViagem } from "@/components/CardViagem";
+import { Icone } from "@/components/Icones";
+import { waSac, waGuia } from "@/lib/contato";
+
+export const dynamicParams = false;
+export function generateStaticParams() { return VIAGENS.map((v) => ({ slug: v.slug })); }
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const v = porSlug((await params).slug);
+  if (!v) return {};
+  return { title: `${v.titulo} (${v.estado})`, description: v.destaque, openGraph: { images: [v.fotos[0]] } };
+}
+
+export default async function PaginaViagem({ params }: { params: Promise<{ slug: string }> }) {
+  const v = porSlug((await params).slug);
+  if (!v) notFound();
+  const outras = disponiveis().filter((x) => x.slug !== v.slug);
+  const disp = v.status === "disponivel";
+  return (
+    <>
+      <div className="wrap via__topo">
+        <nav className="migalha" aria-label="Você está em"><a href="/">Início</a> / <a href={disp ? "/#viagens" : "/#em-breve"}>{disp ? "Viagens" : "Em breve"}</a> / <span>{v.curto}</span></nav>
+        <span className="kicker">{v.tipo} · {v.estado}{v.selo ? ` · ${v.selo}` : ""}</span>
+        <h1 className="via__h1">{v.titulo}</h1>
+        <p className="via__dest">{v.destaque}</p>
+      </div>
+      <div className="wrap"><Galeria fotos={v.fotos} titulo={v.titulo} ilustrativas={v.ilustrativas} /></div>
+
+      <div className="wrap via">
+        <div className="via__conteudo">
+          <section>
+            <h2>Sobre a viagem</h2>
+            {v.descricao.map((p) => <p key={p}>{p}</p>)}
+          </section>
+
+          {disp ? (
+            <>
+              <section>
+                <h2>O que está incluso</h2>
+                <ul className="lista lista--ok">{v.inclui!.map((i) => <li key={i}>{i}</li>)}</ul>
+                {v.naoInclui && <><h3>Não incluso</h3><ul className="lista lista--nao">{v.naoInclui.map((i) => <li key={i}>{i}</li>)}</ul></>}
+              </section>
+              <section>
+                <h2>Roteiro</h2>
+                <ol className="roteiro">
+                  {v.roteiro!.map((d) => <li key={d.dia + d.titulo}><span className="roteiro__dia">{d.dia}</span><div><h3>{d.titulo}</h3><p>{d.texto}</p></div></li>)}
+                </ol>
+              </section>
+              <section>
+                <h2>Pontos turísticos</h2>
+                <div className="pontos">{v.pontos!.map((p) => <div key={p.nome}><Icone nome="embarque" size={26} /><h3>{p.nome}</h3><p>{p.texto}</p></div>)}</div>
+              </section>
+              <section>
+                <h2>Onde comer</h2>
+                <div className="pontos">{v.gastronomia!.map((p) => <div key={p.nome}><Icone nome="cafe" size={26} /><h3>{p.nome}</h3><p>{p.texto}</p></div>)}</div>
+              </section>
+              <section>
+                <h2>Informações importantes</h2>
+                <ul className="lista">{v.informacoes!.map((i) => <li key={i}>{i}</li>)}</ul>
+              </section>
+            </>
+          ) : (
+            <section className="aviso">
+              <h2>Datas e preços em breve</h2>
+              <p>Estamos preparando esta viagem. Deixe seu nome na lista e avisamos você primeiro quando abrirem as vendas.</p>
+              <div className="cta__btns">
+                <a className="btn btn--coral btn--lg" href={waSac(`Olá! Quero ser avisado quando abrir a viagem para *${v.titulo}*.`)} target="_blank" rel="noopener"><Icone nome="whatsapp" a="#fff" b="#fff" size={22} />Quero ser avisado</a>
+                <a className="btn btn--linha btn--lg" href={waGuia(`Olá! Tenho uma dúvida sobre a futura viagem para *${v.titulo}*.`)} target="_blank" rel="noopener">Falar com o guia</a>
+              </div>
+            </section>
+          )}
+        </div>
+        {disp && <Reserva v={v} />}
+      </div>
+
+      {disp && (
+        <div className="barra-mob">
+          <span><small>a partir de</small><b>R$ {v.precoDesde}</b></span>
+          <a className="btn btn--coral" href="#reservar">Reservar</a>
+        </div>
+      )}
+
+      {outras.length > 0 && (
+        <section className="secao secao--nevoa">
+          <div className="wrap">
+            <div className="titulo"><span className="kicker">Veja também</span><h2>Outras viagens</h2></div>
+            <div className="grade">{outras.map((x) => <CardViagem key={x.slug} v={x} />)}</div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

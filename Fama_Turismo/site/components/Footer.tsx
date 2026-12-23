@@ -1,0 +1,34 @@
+import { CONTATO, waSac, waGuia } from "@/lib/contato";
+import { disponiveis } from "@/lib/viagens";
+import { Logo } from "./Logo";
+import { Icone } from "./Icones";
+
+export function Footer() {
+  return (
+    <footer className="footer" id="contato">
+      <div className="wrap footer__grid">
+        <div>
+          <Logo negativo altura={48} />
+          <p className="footer__lema">{CONTATO.lema}.</p>
+          <p className="footer__small">Excursões e bate-voltas saindo de Salvador, com ônibus, guia local e coordenador em todas as viagens.</p>
+        </div>
+        <div>
+          <h4>Viagens</h4>
+          {disponiveis().map((v) => <a key={v.slug} href={`/viagens/${v.slug}`}>{v.titulo}</a>)}
+          <a href="/#em-breve">Próximos destinos</a>
+        </div>
+        <div>
+          <h4>Atendimento</h4>
+          <a href={waSac("Olá! Vim pelo site da Fama Turismo.")} target="_blank" rel="noopener"><Icone nome="whatsapp" a="#fff" b="#E77B59" size={18} />SAC {CONTATO.sac.exibir}</a>
+          <a href={waGuia("Olá! Tenho uma dúvida sobre uma viagem.")} target="_blank" rel="noopener"><Icone nome="guia" a="#fff" b="#E77B59" size={18} />Guia {CONTATO.guia.exibir}</a>
+          <a href={`mailto:${CONTATO.email}`}><Icone nome="email" a="#fff" b="#E77B59" size={18} />{CONTATO.email}</a>
+          <span className="footer__small">Embarques em Salvador, Bahia</span>
+        </div>
+      </div>
+      <div className="wrap footer__base">
+        <span>{CONTATO.razao} · CNPJ {CONTATO.cnpj}</span>
+        <span>Desenvolvido por <b>Daniel Passos · Estúdio Digital</b></span>
+      </div>
+    </footer>
+  );
+}
