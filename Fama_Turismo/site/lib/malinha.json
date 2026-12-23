@@ -1,0 +1,62 @@
+{
+ "aponta": {
+  "w": 640,
+  "h": 664,
+  "w2": 320,
+  "pisca": true
+ },
+ "celular": {
+  "w": 640,
+  "h": 765,
+  "w2": 320,
+  "pisca": true
+ },
+ "comemora": {
+  "w": 640,
+  "h": 772,
+  "w2": 320,
+  "pisca": false
+ },
+ "dorme": {
+  "w": 640,
+  "h": 787,
+  "w2": 320,
+  "pisca": false
+ },
+ "embarque": {
+  "w": 640,
+  "h": 687,
+  "w2": 320,
+  "pisca": true
+ },
+ "motorista": {
+  "w": 640,
+  "h": 729,
+  "w2": 320,
+  "pisca": false
+ },
+ "oi": {
+  "w": 640,
+  "h": 705,
+  "w2": 320,
+  "pisca": true
+ },
+ "pensa": {
+  "w": 640,
+  "h": 801,
+  "w2": 320,
+  "pisca": true
+ },
+ "pisca": {
+  "w": 640,
+  "h": 745,
+  "w2": 320,
+  "pisca": false
+ },
+ "praia": {
+  "w": 640,
+  "h": 731,
+  "w2": 320,
+  "pisca": false
+ }
+}

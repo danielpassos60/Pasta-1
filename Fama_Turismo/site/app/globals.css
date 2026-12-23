@@ -697,7 +697,12 @@ body:has(.topo) .header:not(.header--solido) .burger { color: #fff; }
   .com-malinha { flex-direction: column; align-items: flex-start; gap: 24px; }
   .com-malinha > .malinha { flex-direction: row; }
   .com-malinha > .malinha .malinha__corpo { max-width: 150px; order: -1; }
-  .com-malinha .malinha__fala::after, .malinha--lado .malinha__fala::after { left: -6px; bottom: 50%; margin: 0 0 -8px; border-radius: 0 0 0 4px; }
+  .com-malinha .malinha__fala::after { left: -6px; bottom: 50%; margin: 0 0 -8px; border-radius: 0 0 0 4px; }
   .cta__malinha .malinha__corpo { max-width: 160px; }
+}
+@media (min-width: 900px) {
+  .cta__in { display: grid; grid-template-columns: auto 1fr; column-gap: 56px; row-gap: 28px; align-items: start; justify-content: start; }
+  .cta__rastro { width: 340px; }
+  .cta__malinha { grid-row: 1 / 3; align-self: center; }
 }
 @media print { .malinha { display: none; } }
