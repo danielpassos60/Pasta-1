@@ -53,7 +53,7 @@ export function Header() {
             </a>
           </nav>
           <button className="burger" aria-label={aberto ? "Fechar menu" : "Abrir menu"} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
-            <span /><span /><span />
+            <svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">{aberto ? <path d="M5 5l16 16M21 5L5 21" /> : <path d="M2.5 5h21M2.5 13h21M2.5 21h21" />}</svg>
           </button>
         </div>
       </header>

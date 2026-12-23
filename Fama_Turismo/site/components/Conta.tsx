@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { User } from "@netlify/identity";
-import { ehSocio, erroEmPortugues, erroNascimento, identidade } from "@/lib/conta";
+import { podeAbrirPainel, erroEmPortugues, erroNascimento, identidade } from "@/lib/conta";
 import { Viagem } from "@/lib/viagens";
 import { waSac } from "@/lib/contato";
 import { Passagem } from "./Passagem";
@@ -12,8 +12,9 @@ export function Conta({ viagens }: { viagens: Viagem[] }) {
   const [u, setU] = useState<User | null>(null);
   const [nota, setNota] = useState<{ ok: boolean; t: string } | null>(null);
   const [ocupado, setOcupado] = useState(false);
+  const [socio, setSocio] = useState(false);
   useEffect(() => {
-    identidade().then((i) => i.getUser()).then((x) => (x ? setU(x) : window.location.replace("/entrar/"))).catch(() => window.location.replace("/entrar/"));
+    identidade().then((i) => i.getUser()).then((x) => { if (!x) { window.location.replace("/entrar/"); return; } setU(x); podeAbrirPainel(x).then(setSocio); }).catch(() => window.location.replace("/entrar/"));
   }, []);
   if (!u) return <p className="wrap conta__espera" role="status">Abrindo sua conta...</p>;
 
@@ -44,7 +45,7 @@ export function Conta({ viagens }: { viagens: Viagem[] }) {
         <div className="wrap">
           <div><h1>Olá{nome ? `, ${nome.split(" ")[0]}` : ""}!</h1><p>{u.email}</p></div>
           <div className="conta__acoes">
-            {ehSocio(u) && <a className="btn btn--coral" href="/painel/">Abrir painel dos sócios</a>}
+            {socio && <a className="btn btn--coral" href="/painel/">Abrir painel dos sócios</a>}
             <button className="btn btn--branco" onClick={sair}>Sair</button>
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ehSocio, erroEmPortugues, erroNascimento, identidade, logadoNesteAparelho, TOKEN_DO_EMAIL } from "@/lib/conta";
+import { ehSocio, podeAbrirPainel, erroEmPortugues, erroNascimento, identidade, logadoNesteAparelho, TOKEN_DO_EMAIL } from "@/lib/conta";
 
 type Modo = "entrar" | "criar" | "esqueci" | "nova-senha" | "convite";
 const TXT: Record<Modo, [string, string, string]> = {
@@ -21,7 +21,7 @@ export function Entrar() {
   // Sócio vai direto para o painel. Quem protege os dados é o servidor (/api/painel), não esta escolha.
   const irConta = async () => {
     const u = await identidade().then((i) => i.getUser()).catch(() => null);
-    window.location.assign(ehSocio(u) ? "/painel/" : "/conta/");
+    window.location.assign((await podeAbrirPainel(u)) ? "/painel/" : "/conta/");
   };
   const troca = (m: Modo) => { setModo(m); setErro(""); setAviso(""); };
 

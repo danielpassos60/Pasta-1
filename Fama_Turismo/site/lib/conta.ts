@@ -32,3 +32,7 @@ export function erroNascimento(v: string): string {
 // Só decide o que mostrar na tela. A permissão de verdade é conferida no servidor.
 export const ehSocio = (u: { roles?: string[]; appMetadata?: Record<string, unknown> } | null) =>
   Boolean(u && (u.roles ?? (u.appMetadata?.roles as string[] | undefined) ?? []).includes("socio"));
+
+// Quando o login ainda não traz o papel, pergunta ao servidor. Cliente comum recebe 403 e segue como cliente.
+export const podeAbrirPainel = async (u: Parameters<typeof ehSocio>[0]) =>
+  ehSocio(u) || (Boolean(u) && (await fetch("/api/painel", { cache: "no-store" }).then((r) => r.ok).catch(() => false)));
