@@ -119,23 +119,23 @@ const F=[
 ["wait","Confirmação automática do pagamento e registro da compra · depende do Mercado Pago"],
 ["doing","Termos de uso e política de privacidade (LGPD) · privacidade publicada, faltam os termos"]]],
 ["6 · Painel dos sócios","Tudo da empresa em um lugar",[
-["todo","Dashboard: faturamento, despesas, lucro, clientes, passagens vendidas"],
-["todo","Financeiro: entradas, saídas, custos fixos, impostos, investimentos, a receber"],
-["todo","Anúncios: investimento, visitas, cadastros e vendas por campanha"],
-["todo","Clientes: idade, data de cadastro, compras, interesses e origem"],
-["todo","Calendário: embarques, retornos, prazos e compromissos"]]],
+["done","Dashboard: faturamento, despesas, lucro, clientes, passagens vendidas"],
+["done","Financeiro: entradas, saídas, custos fixos, impostos, investimentos, a receber"],
+["done","Anúncios: investimento, visitas, cadastros e vendas por campanha"],
+["done","Clientes: idade, data de cadastro, compras, interesses e origem"],
+["done","Calendário: embarques, retornos, prazos e compromissos"]]],
 ["7 · Gestão da excursão","Feito para quem aluga ônibus",[
-["todo","Cadastro de viagens e roteiros"],
-["todo","Lista de passageiros, mapa de assentos e ocupação do ônibus"],
-["todo","Fornecedores: ônibus, hotéis, guias, restaurantes"],
-["todo","Custos antes, durante e depois da viagem e custo por passageiro"],
-["todo","Lucro de cada viagem e histórico de viagens realizadas"]]],
+["done","Cadastro de viagens e roteiros"],
+["done","Lista de passageiros, mapa de assentos e ocupação do ônibus"],
+["done","Fornecedores: ônibus, hotéis, guias, restaurantes"],
+["done","Custos antes, durante e depois da viagem e custo por passageiro"],
+["done","Lucro de cada viagem e histórico de viagens realizadas"]]],
 ["8 · Extras e entrega","Para fechar o projeto",[
 ["todo","Prompts de pesquisa no ChatGPT para o site"],
 ["wait","Domínio agenciafamaturismo.com.br · site publicado no Netlify, aguardando o Luis trocar o DNS"],
 ["todo","Rastreamento de anúncios (Meta Pixel e Google Analytics)"],
 ["todo","Testes completos e treinamento dos sócios"]]]];
-const NEXT=["Fase 3 · Conteúdo e Instagram","Fazer os modelos de carrossel, “Últimas vagas”, “Promoção” e “Lançamento”. Lembrete: falta o dashboard dos sócios (fase 6). O site fica pausado até o retorno do Luis sobre o domínio."];
+const NEXT=["Fase 3 · Conteúdo e Instagram","O painel dos sócios está pronto para teste. Agora: modelos de carrossel, “Últimas vagas”, “Promoção” e “Lançamento”. O site fica pausado até o retorno do Luis sobre o domínio."];
 const lab={done:"Concluído",doing:"Em andamento",todo:"A fazer",wait:"Aguardando"};
 const all=F.flatMap(f=>f[2]);const n=s=>all.filter(i=>i[0]===s).length;
 const p=Math.round((n("done")+n("doing")*.5)/all.length*100);
