@@ -51,7 +51,7 @@ export function Carrossel({ viagens }: { viagens: Viagem[] }) {
         ))}
         <button aria-label="Próxima" onClick={() => setI((i + 1) % n)}>›</button>
       </div>
-      <span className="hero__ilu">Fotos ilustrativas</span>
+      {viagens[i].ilustrativas && <span className="hero__ilu">Fotos ilustrativas</span>}
     </section>
   );
 }

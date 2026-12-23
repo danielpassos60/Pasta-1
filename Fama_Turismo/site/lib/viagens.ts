@@ -1,5 +1,6 @@
 // Fonte única dos dados das viagens. Para mudar preço, data ou foto, edite aqui.
-// Fotos: as atuais são ilustrativas (banco de imagens). Troque pelas fotos reais da Fama
+// Fotos: fotos reais dos destinos do Pexels (licença livre, uso comercial permitido; créditos em CREDITOS_FOTOS.md).
+// Onde está `ilustrativas: true` a foto não é do lugar exato. Troque pelas fotos reais da Fama
 // colocando os arquivos em public/fotos/ e atualizando o campo `fotos`.
 
 export type Opcao = { nome: string; preco: number; detalhe?: string };
@@ -169,8 +170,7 @@ export const VIAGENS: Viagem[] = [
       "Inclui dia no Eco Parque de Arraial d'Ajuda e visita à igreja de Nossa Senhora d'Ajuda, com uma das vistas mais bonitas do litoral.",
     ],
     selo: "Lançamento",
-    fotos: ["/fotos/praia.jpg", "/fotos/praia_aerea.jpg", "/fotos/passarela.jpg", "/fotos/onibus_noite.jpg"],
-    ilustrativas: true,
+    fotos: ["/fotos/trancoso-aerea.jpg", "/fotos/arraial-dajuda-praia.jpg", "/fotos/arraial-dajuda-barco.jpg", "/fotos/porto-seguro-praia.jpg"],
     dataIda: "2027-04-29",
     dataVolta: "2027-05-02",
     dataTexto: "29 de abril a 2 de maio de 2027",
@@ -211,16 +211,16 @@ export const VIAGENS: Viagem[] = [
     icones: ["onibus", "hospedagem", "cafe", "guia", "coordenador"],
   },
   // ---------------- EM BREVE ----------------
-  { slug: "prado-alcobaca", status: "em-breve", tipo: "Excursão", titulo: "Prado e Alcobaça", curto: "Prado e Alcobaça", estado: "BA", destaque: "Falésias, praias tranquilas e a porta de entrada para Abrolhos.", descricao: ["No extremo sul da Bahia, Prado e Alcobaça têm praias de falésias coloridas, mar calmo e clima de cidade pequena."], fotos: ["/fotos/praia.jpg"], ilustrativas: true },
-  { slug: "natal", status: "em-breve", tipo: "Excursão", titulo: "Natal", curto: "Natal", estado: "RN", destaque: "Dunas, Ponta Negra e o Morro do Careca.", descricao: ["A Cidade do Sol tem dunas de Genipabu, a praia de Ponta Negra com o Morro do Careca e lagoas de água cristalina."], fotos: ["/fotos/coqueiro.jpg"], ilustrativas: true },
+  { slug: "prado-alcobaca", status: "em-breve", tipo: "Excursão", titulo: "Prado e Alcobaça", curto: "Prado e Alcobaça", estado: "BA", destaque: "Falésias, praias tranquilas e a porta de entrada para Abrolhos.", descricao: ["No extremo sul da Bahia, Prado e Alcobaça têm praias de falésias coloridas, mar calmo e clima de cidade pequena."], fotos: ["/fotos/prado-cumuruxatiba.jpg"] },
+  { slug: "natal", status: "em-breve", tipo: "Excursão", titulo: "Natal", curto: "Natal", estado: "RN", destaque: "Dunas, Ponta Negra e o Morro do Careca.", descricao: ["A Cidade do Sol tem dunas de Genipabu, a praia de Ponta Negra com o Morro do Careca e lagoas de água cristalina."], fotos: ["/fotos/natal-ponta-negra.jpg"] },
   { slug: "recife-carneiros-porto-de-galinhas", status: "em-breve", tipo: "Excursão", titulo: "Recife, Praia dos Carneiros e Porto de Galinhas", curto: "Recife e Porto de Galinhas", estado: "PE", destaque: "Piscinas naturais, a igrejinha dos Carneiros e o frevo de Recife.", descricao: ["Piscinas naturais de Porto de Galinhas, a igrejinha à beira-mar da Praia dos Carneiros e a cultura de Recife e Olinda."], fotos: ["/fotos/praia_aerea.jpg"], ilustrativas: true },
   { slug: "caldas-novas", status: "em-breve", tipo: "Excursão", titulo: "Caldas Novas", curto: "Caldas Novas", estado: "GO", destaque: "Águas quentes naturais e parques aquáticos.", descricao: ["Parques aquáticos e piscinas de águas quentes naturais para toda a família."], fotos: ["/fotos/cachoeira.jpg"], ilustrativas: true },
-  { slug: "beach-park", status: "em-breve", tipo: "Excursão", titulo: "Beach Park", curto: "Beach Park", estado: "CE", destaque: "Um dos parques aquáticos mais famosos do Brasil, em Fortaleza.", descricao: ["Toboáguas radicais, piscinas de ondas e a praia do Porto das Dunas, em Aquiraz, pertinho de Fortaleza."], fotos: ["/fotos/por_do_sol.jpg"], ilustrativas: true },
+  { slug: "beach-park", status: "em-breve", tipo: "Excursão", titulo: "Beach Park", curto: "Beach Park", estado: "CE", destaque: "Um dos parques aquáticos mais famosos do Brasil, em Fortaleza.", descricao: ["Toboáguas radicais, piscinas de ondas e a praia do Porto das Dunas, em Aquiraz, pertinho de Fortaleza."], fotos: ["/fotos/fortaleza-orla.jpg"], ilustrativas: true },
   { slug: "aracaju-hotel-fazenda-boa-luz", status: "em-breve", tipo: "Excursão", titulo: "Aracaju + Hotel Fazenda Boa Luz", curto: "Aracaju", estado: "SE", destaque: "Orla de Atalaia e dias de descanso no Hotel Fazenda Boa Luz.", descricao: ["A orla de Atalaia, a Passarela do Caranguejo e a tranquilidade do Hotel Fazenda Boa Luz."], fotos: ["/fotos/passarela.jpg"], ilustrativas: true },
-  { slug: "cabo-frio-arraial-do-cabo-buzios", status: "em-breve", tipo: "Excursão", titulo: "Cabo Frio, Arraial do Cabo e Búzios", curto: "Região dos Lagos", estado: "RJ", destaque: "O Caribe brasileiro na Região dos Lagos.", descricao: ["Água azul-turquesa em Arraial do Cabo, as dunas de Cabo Frio e o charme da Rua das Pedras em Búzios."], fotos: ["/fotos/ilhas.jpg"], ilustrativas: true },
-  { slug: "vitoria-vila-velha", status: "em-breve", tipo: "Excursão", titulo: "Vitória e Vila Velha", curto: "Vitória e Vila Velha", estado: "ES", destaque: "Convento da Penha, praias e a moqueca capixaba.", descricao: ["O Convento da Penha, a Praia da Costa, a fábrica de chocolates Garoto e a moqueca capixaba."], fotos: ["/fotos/rio.jpg"], ilustrativas: true },
-  { slug: "chapada-diamantina", status: "em-breve", tipo: "Excursão", titulo: "Chapada Diamantina", curto: "Chapada Diamantina", estado: "BA", destaque: "Cachoeiras, grutas e o pôr do sol no Morro do Pai Inácio.", descricao: ["Trilhas, a Cachoeira da Fumaça, poços de água azul e o pôr do sol no Morro do Pai Inácio."], fotos: ["/fotos/cachoeira2.jpg"], ilustrativas: true },
-  { slug: "maceio", status: "em-breve", tipo: "Excursão", titulo: "Maceió", curto: "Maceió", estado: "AL", destaque: "Piscinas naturais de Pajuçara e mar verde-esmeralda.", descricao: ["Piscinas naturais de Pajuçara, a Praia do Francês e as águas verdes da capital alagoana."], fotos: ["/fotos/lagoa.jpg"], ilustrativas: true },
+  { slug: "cabo-frio-arraial-do-cabo-buzios", status: "em-breve", tipo: "Excursão", titulo: "Cabo Frio, Arraial do Cabo e Búzios", curto: "Região dos Lagos", estado: "RJ", destaque: "O Caribe brasileiro na Região dos Lagos.", descricao: ["Água azul-turquesa em Arraial do Cabo, as dunas de Cabo Frio e o charme da Rua das Pedras em Búzios."], fotos: ["/fotos/arraial-do-cabo.jpg"] },
+  { slug: "vitoria-vila-velha", status: "em-breve", tipo: "Excursão", titulo: "Vitória e Vila Velha", curto: "Vitória e Vila Velha", estado: "ES", destaque: "Convento da Penha, praias e a moqueca capixaba.", descricao: ["O Convento da Penha, a Praia da Costa, a fábrica de chocolates Garoto e a moqueca capixaba."], fotos: ["/fotos/vitoria-aerea.jpg"] },
+  { slug: "chapada-diamantina", status: "em-breve", tipo: "Excursão", titulo: "Chapada Diamantina", curto: "Chapada Diamantina", estado: "BA", destaque: "Cachoeiras, grutas e o pôr do sol no Morro do Pai Inácio.", descricao: ["Trilhas, a Cachoeira da Fumaça, poços de água azul e o pôr do sol no Morro do Pai Inácio."], fotos: ["/fotos/chapada-vale-do-pati.jpg", "/fotos/chapada-morro.jpg"] },
+  { slug: "maceio", status: "em-breve", tipo: "Excursão", titulo: "Maceió", curto: "Maceió", estado: "AL", destaque: "Piscinas naturais de Pajuçara e mar verde-esmeralda.", descricao: ["Piscinas naturais de Pajuçara, a Praia do Francês e as águas verdes da capital alagoana."], fotos: ["/fotos/maceio-pajucara.jpg", "/fotos/maceio-jangadas.jpg"] },
 ];
 
 export const disponiveis = () => VIAGENS.filter((v) => v.status === "disponivel");
