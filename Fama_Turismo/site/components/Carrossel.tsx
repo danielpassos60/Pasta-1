@@ -2,11 +2,20 @@
 import { useEffect, useState } from "react";
 import { Viagem, brl } from "@/lib/viagens";
 import { Icone } from "./Icones";
+import { Foto } from "./Foto";
 
 export function Carrossel({ viagens }: { viagens: Viagem[] }) {
   const [i, setI] = useState(0);
   const [pausa, setPausa] = useState(false);
   const n = viagens.length;
+  // Só a 1ª foto carrega com prioridade; as outras entram depois que a página abriu (LCP mais rápido).
+  const [demais, setDemais] = useState(false);
+  useEffect(() => {
+    const f = () => setDemais(true);
+    if (document.readyState === "complete") { const t = setTimeout(f, 300); return () => clearTimeout(t); }
+    window.addEventListener("load", f, { once: true });
+    return () => window.removeEventListener("load", f);
+  }, []);
   useEffect(() => {
     if (pausa) return;
     const t = setTimeout(() => setI((x) => (x + 1) % n), 6500);
@@ -16,7 +25,7 @@ export function Carrossel({ viagens }: { viagens: Viagem[] }) {
     <section className="hero" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} aria-roledescription="carrossel">
       {viagens.map((v, k) => (
         <div key={v.slug} className={`hero__slide ${k === i ? "on" : ""}`} aria-hidden={k !== i}>
-          <img src={v.fotos[0]} alt="" className="hero__img" />
+          {(k === 0 || demais || k === i) && <Foto src={v.fotos[0]} alt="" className="hero__img" prioridade={k === 0} />}
           <div className="hero__grad" />
           <div className="wrap hero__in">
             <span className="hero__kick">{v.tipo} · {v.estado}</span>

@@ -1,8 +1,10 @@
 "use client";
 import { useState } from "react";
-import { BRASIL, PONTOS } from "@/lib/mapa";
+import { PONTOS } from "@/lib/mapa";
 import { Viagem, PONTO_DO_MAPA, brl } from "@/lib/viagens";
+import { Foto } from "./Foto";
 
+// O contorno do Brasil (90 KB) é um arquivo SVG separado: fica em cache e não pesa no JavaScript nem no HTML.
 export function Mapa({ viagens }: { viagens: Viagem[] }) {
   const [sel, setSel] = useState<string>(viagens[0].slug);
   const [sx, sy] = PONTOS.salvador;
@@ -13,8 +15,8 @@ export function Mapa({ viagens }: { viagens: Viagem[] }) {
   };
   return (
     <div className="mapa">
-      <svg viewBox="0 0 600 640" className="mapa__svg" role="img" aria-label="Mapa do Brasil com os destinos da Fama Turismo saindo de Salvador">
-        <path d={BRASIL} className="mapa__br" />
+      <svg viewBox="0 0 600 640" className="mapa__svg" role="group" aria-label="Mapa do Brasil com os destinos da Fama Turismo saindo de Salvador">
+        <image href="/img/mapa-brasil.svg" x="0" y="0" width="600" height="640" />
         {viagens.map((x) => {
           const p = PONTOS[PONTO_DO_MAPA[x.slug]]; if (!p) return null;
           return <path key={"l" + x.slug} d={curva(p[0], p[1])} className={`mapa__rota ${x.slug === sel ? "on" : ""} ${x.status}`} />;
@@ -32,7 +34,7 @@ export function Mapa({ viagens }: { viagens: Viagem[] }) {
         })}
       </svg>
       <div className="mapa__card">
-        <img src={v.fotos[0]} alt={v.titulo} />
+        <Foto src={v.fotos[0]} alt={v.titulo} sizes="(max-width: 1020px) 100vw, 560px" />
         <div>
           <span className={`tag ${v.status}`}>{v.status === "disponivel" ? "Vendas abertas" : "Em breve"}</span>
           <h3>{v.titulo} <small>{v.estado}</small></h3>

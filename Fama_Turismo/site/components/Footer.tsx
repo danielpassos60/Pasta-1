@@ -13,12 +13,12 @@ export function Footer() {
           <p className="footer__small">Excursões e bate-voltas saindo de Salvador, com ônibus, guia local e coordenador em todas as viagens.</p>
         </div>
         <div>
-          <h4>Viagens</h4>
+          <h2>Viagens</h2>
           {disponiveis().map((v) => <a key={v.slug} href={`/viagens/${v.slug}`}>{v.titulo}</a>)}
           <a href="/#em-breve">Próximos destinos</a>
         </div>
         <div>
-          <h4>Atendimento</h4>
+          <h2>Atendimento</h2>
           <a href={waSac("Olá! Vim pelo site da Fama Turismo.")} target="_blank" rel="noopener"><Icone nome="whatsapp" a="#fff" b="#E77B59" size={18} />SAC {CONTATO.sac.exibir}</a>
           <a href={waGuia("Olá! Tenho uma dúvida sobre uma viagem.")} target="_blank" rel="noopener"><Icone nome="guia" a="#fff" b="#E77B59" size={18} />Guia {CONTATO.guia.exibir}</a>
           <a href={`mailto:${CONTATO.email}`}><Icone nome="email" a="#fff" b="#E77B59" size={18} />{CONTATO.email}</a>

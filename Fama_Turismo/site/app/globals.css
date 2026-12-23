@@ -9,6 +9,8 @@
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body { margin: 0; font: 400 16px/1.6 var(--x); color: var(--marinho); background: #fff; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
+picture { display: contents; }
+.card__foto img, .eb img, .galeria img, .hero__img { height: 100%; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4 { font-family: var(--t); line-height: 1.1; margin: 0; letter-spacing: -.02em; }
 p { margin: 0; }
@@ -137,7 +139,7 @@ button { font: inherit; cursor: pointer; }
 .mapa__pin.on .mapa__halo, .mapa__pin:focus-visible .mapa__halo { opacity: .25; }
 .mapa__pin.on circle:last-child { r: 9; }
 .mapa__card { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--sombra); }
-.mapa__card > img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.mapa__card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; height: auto; }
 .mapa__card > div { padding: 22px 24px 8px; }
 .mapa__card h3 { font-size: 26px; font-weight: 800; margin: 10px 0 8px; }
 .mapa__card h3 small { font-size: 14px; color: var(--cinza); font-weight: 700; }
@@ -181,7 +183,7 @@ button { font: inherit; cursor: pointer; }
 /* rodapé */
 .footer { background: var(--marinho); color: #fff; padding: 72px 0 0; }
 .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 50px; }
-.footer h4 { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--coral); margin-bottom: 18px; }
+.footer h2 { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--coral); margin-bottom: 18px; }
 .footer__grid a { display: flex; align-items: center; gap: 8px; color: #DCE5ED; margin-bottom: 11px; font-size: 15px; }
 .footer__grid a:hover { color: #fff; }
 .footer__lema { font: 700 18px var(--t); margin: 20px 0 8px; }
@@ -216,7 +218,7 @@ button { font: inherit; cursor: pointer; }
 .galeria button:hover img { transform: scale(1.04); }
 .galeria__ilu { position: absolute; left: 14px; bottom: 12px; font-size: 12px; color: #fff; background: rgba(20, 42, 67, .6); padding: 4px 10px; border-radius: 999px; }
 .lb { position: fixed; inset: 0; z-index: 100; background: rgba(10, 20, 32, .92); display: grid; place-items: center; padding: 30px; }
-.lb img { max-height: 90vh; border-radius: 14px; }
+.lb img { max-height: 90vh; max-width: 100%; width: auto; height: auto; border-radius: 14px; }
 .lb__x { position: absolute; top: 16px; right: 22px; background: none; border: 0; color: #fff; font-size: 44px; }
 .via { display: grid; grid-template-columns: 1fr 380px; gap: 56px; padding: 50px 0 96px; align-items: start; }
 .via__conteudo section { padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--linha); }

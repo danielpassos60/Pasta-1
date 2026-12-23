@@ -1,5 +1,6 @@
 import { Viagem, brl } from "@/lib/viagens";
 import { Icone, NOMES } from "./Icones";
+import { Foto } from "./Foto";
 
 const dataCurta = (v: Viagem) => {
   if (!v.dataIda) return "";
@@ -11,7 +12,7 @@ export function CardViagem({ v }: { v: Viagem }) {
   return (
     <a className="card" href={`/viagens/${v.slug}`}>
       <div className="card__foto">
-        <img src={v.fotos[0]} alt={v.titulo} loading="lazy" />
+        <Foto src={v.fotos[0]} alt={v.titulo} sizes="(max-width: 720px) 100vw, 400px" />
         {v.selo && <span className="selo">{v.selo}</span>}
         <span className="card__tipo">{v.tipo} · {v.estado}</span>
       </div>
@@ -37,7 +38,7 @@ export function CardViagem({ v }: { v: Viagem }) {
 export function CardEmBreve({ v, wa }: { v: Viagem; wa: string }) {
   return (
     <div className="eb">
-      <img src={v.fotos[0]} alt={v.titulo} loading="lazy" />
+      <Foto src={v.fotos[0]} alt={v.titulo} sizes="(max-width: 720px) 100vw, 300px" />
       <div className="eb__grad" />
       <div className="eb__txt">
         <span className="eb__estado">{v.estado}</span>
