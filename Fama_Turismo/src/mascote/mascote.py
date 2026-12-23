@@ -1,8 +1,8 @@
 """Mascote da Fama Turismo: a malinha de pelúcia, com pelo 3D de verdade.
-Uso: python3 mascote.py POSE SAIDA.png [largura] [amostras] [pisca]   poses: veja POSES no fim"""
+Uso: python3 mascote.py POSE SAIDA.png [largura] [amostras] [fecha] [v1-4]  |  python3 mascote.py anima PASTA [largura] [amostras] grava o aceno falando, em 24 quadros   poses: veja POSES no fim"""
 import bpy,sys,math,random,time
 from mathutils import Vector,Matrix,Euler
-T0=time.time();POSE,OUT=sys.argv[1:3];LARG=int(sys.argv[3]) if len(sys.argv)>3 else 500;AM=int(sys.argv[4]) if len(sys.argv)>4 else 32;PISCA='pisca' in sys.argv;VER=next((a[1:] for a in sys.argv if a[0]=='v' and a[1:].isdigit()),'1')
+T0=time.time();POSE,OUT=sys.argv[1:3];LARG=int(sys.argv[3]) if len(sys.argv)>3 else 500;AM=int(sys.argv[4]) if len(sys.argv)>4 else 32;PISCA='fecha' in sys.argv;VER=next((a[1:] for a in sys.argv if a[0]=='v' and a[1:].isdigit()),'3')
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;col=sc.collection
 lin=lambda h:tuple(((c/12.92) if c<=.04045 else ((c+.055)/1.055)**2.4) for c in(int(h[i:i+2],16)/255 for i in(1,3,5)))+(1,)
 AZUL,CORAL,BRANCO,PRETO,NEV,PALHA=map(lin,('#1D4A80','#F0764F','#FFFFFF','#0A0C10','#DCE8F0','#E3B873'))
@@ -17,7 +17,7 @@ def matpelo(n,cor,claro=1.0):
 VERSOES={ # corpo, alça e braços, rodinhas, avião, bochechas, medidas (x,y,z,quadrado), pelo, olhos
 '1':dict(corpo='#1F4F8C',braco='#1F4F8C',roda='#FF7A50',aviao='#FF7A50',boch='#FF7A50',dim=(1.02,.62,1.12,3.1),pelo=.095,olho='grande'),
 '2':dict(corpo='#F4F7FA',braco='#1D4478',roda='#1D4478',aviao='#FF7A50',boch='#FFA184',dim=(1.06,.72,1.08,2.6),pelo=.15,olho='conta'),
-'3':dict(corpo='#FF7A50',braco='#1D4478',roda='#1D4478',aviao='#F7FAFC',boch='#FFC2A8',dim=(.98,.62,1.16,3.6),pelo=.085,olho='grande'),
+'3':dict(corpo='#FA7350',braco='#1D4478',roda='#1D4478',aviao='#F7FAFC',boch='#FF5E6E',dim=(.98,.62,1.16,3.6),pelo=.085,olho='grande'),
 '4':dict(corpo='#6FAEE0',braco='#6FAEE0',roda='#FF7A50',aviao='#FFFFFF',boch='#FF9474',dim=(1.2,.8,.98,2.45),pelo=.13,olho='conta')}
 E_=VERSOES[VER];P_CORPO,P_BRACO,P_RODA,P_AVIAO,P_BOCH=[matpelo('pelo_'+k,lin(E_[k]),.72 if E_[k][1]=='F' and E_[k][3]=='F' else 1) for k in('corpo','braco','roda','aviao','boch')]
 OLHO,ESCL,TUBO=mat('olho',PRETO,.05,1),mat('esclera',lin('#F8FAFC'),.12,1),mat('traco',PRETO,.25,.6)
@@ -50,7 +50,7 @@ def malha(o):
     dg=bpy.context.evaluated_depsgraph_get();me=bpy.data.meshes.new_from_object(o.evaluated_get(dg));n=bpy.data.objects.new(o.name+'_m',me);n.matrix_world=o.matrix_world.copy();col.objects.link(n)
     for c in list(o.children):bpy.data.objects.remove(c)
     bpy.data.objects.remove(o);me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));return n
-DENS=1.5
+DENS=float(next((a[1:] for a in sys.argv if a[0]=='d' and a[1:2] in '0123'),1.5)) if len(sys.argv)>3 else 1.5
 def pelo(o,m,comp=.085,n=60000,sem=1,raio=.0036,grupo=None):
     """cobre a peça com pelúcia: fios curtos, em tufos, com leve cacho"""
     me=o.data;me.materials.clear();me.materials.append(m);o.modifiers.new('pelo','PARTICLE_SYSTEM');ps=o.particle_systems[0];s=ps.settings;ps.seed=sem;s.type='HAIR';s.count=int(n*DENS/6);s.hair_length=comp;s.hair_step=4;s.render_step=4;s.display_step=3
@@ -63,7 +63,7 @@ def pelo(o,m,comp=.085,n=60000,sem=1,raio=.0036,grupo=None):
 LX,LY,LZ,EXP=E_['dim']
 raiz=bpy.data.objects.new('raiz',None);col.objects.link(raiz)
 def filho(o,p=None):o.parent=p or raiz;return o
-corpo=filho(esfera('corpo',1,None,96,EXP,(LX,LY,LZ)))
+corpo=esfera('corpo',1,None,96,EXP,(LX,LY,LZ));_r=corpo.modifiers.new('r','REMESH');_r.mode='VOXEL';_r.voxel_size=.05;_s=corpo.modifiers.new('s','SMOOTH');_s.iterations=6;corpo=filho(malha(corpo))
 def frente(x,z,fora=0):
     """ponto na superfície da frente"""
     k=1-min(.999,abs(z/LZ)**EXP);r=k**(1/EXP);q=max(0,r**EXP-abs(x/LX)**EXP);return Vector((x,-LY*q**(1/EXP)-fora,z))
@@ -82,11 +82,13 @@ def monta(p):
         for y in(-.2,.24):
             r=filho(esfera('roda',.235,None,32,2.2,(1,.92,.86),(x,y,-LZ-.08)));pelo(r,P_RODA,.055,14000,5)
     aviao(p)
+    if p.get('extra'):EXTRAS[p['extra']]()
     # bracinhos
     for lado,b in((-1,p.get('be','baixo')),(1,p.get('bd','baixo'))):braco(lado,b)
+    depois(p)
     # rosto
     ol=p.get('olhos','abertos')
-    for k,(x,z) in enumerate(OL):
+    for k,(x,z) in enumerate(OL if p.get('extra')!='praia' else []):
         tipo=ol if isinstance(ol,str) else ol[k]
         if PISCA and tipo=='abertos':tipo='feliz'
         if tipo=='abertos' and E_['olho']=='conta':
@@ -102,9 +104,10 @@ def monta(p):
     for x in(-.6,.6):
         b=vira(filho(esfera('boch',.125,None,24,2,(1.15,.3,.8))),x*LX/1.02,.08,.045+fo);pelo(b,P_BOCH,.045,6000,8)
     boca=p.get('boca','sorriso')
+    by=-.07 if p.get('extra')=='praia' else 0
     if boca=='sorriso':vira(filho(curva('boca',[(-.13,.005,.035),(-.07,-.01,-.03),(0,-.015,-.052),(.07,-.01,-.03),(.13,.005,.035)],.022,TUBO)),0,.13,.11+fo)
     elif boca=='aberta':
-        a=vira(filho(esfera('boca',.15,mat('dentro',lin('#4A1220'),.35),40,2.2,(1,.32,.85))),0,.1,.07+fo);filho(esfera('ling',.09,mat('lingua',lin('#F0705F'),.3,.4),24,2,(1.1,.4,.6),(0,-.028,-.055)),a)
+        a=vira(filho(esfera('boca',.15,mat('dentro',lin('#4A1220'),.35),40,2.2,(1,.32,.85))),0,.1+by,.07+fo);filho(esfera('ling',.09,mat('lingua',lin('#F0705F'),.3,.4),24,2,(1.1,.4,.6),(0,-.028,-.055)),a)
     elif boca=='o':vira(filho(esfera('boca',.065,mat('dentro',lin('#4A1220'),.35),24,2,(1,.4,1.15))),0,.11,.09+fo)
 AV='M29 0C29 -2.8 26.5 -3.6 23 -3.6H8L-7 -23H-13.5L-4 -3.6H-18L-23.5 -11H-28.5L-25.5 0L-28.5 11H-23.5L-18 3.6H-4L-13.5 23H-7L8 3.6H23C26.5 3.6 29 2.8 29 0Z'
 def aviao(p):
@@ -118,11 +121,46 @@ MAOS={}
 def braco(l,tipo):
     B={'baixo':[(.93,-.1,-.12),(1.16,-.22,-.3),(1.2,-.36,-.5)],'aceno':[(.93,-.06,.05),(1.26,-.18,.22),(1.36,-.26,.62)],'alto':[(.9,-.02,.2),(1.18,-.08,.6),(1.2,-.12,1.0)],'cintura':[(.93,-.1,-.1),(1.3,-.2,-.22),(1.06,-.52,-.42)],'segura':[(.93,-.16,-.12),(1.18,-.5,-.26),(1.0,-.88,-.12)],'boca':[(.93,-.16,-.1),(1.08,-.6,-.16),(.62,-.92,.0)],'aponta':[(.93,-.1,0),(1.28,-.2,.06),(1.62,-.28,.2)]}[tipo]
     P=[(l*(x*LX/1.02),y,z) for x,y,z in B];a=malha(curva('braco',P,.125,P_BRACO));filho(a);pelo(a,P_BRACO,.07,24000,6);m=filho(esfera('mao',.165,None,32,2,(1,1,1),P[-1]));pelo(m,P_BRACO,.07,16000,7);MAOS[l]=Vector(P[-1])
+import os
+RZ=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../..')
+def matimg(arq,rug=.35):
+    m=mat('img',BRANCO,rug,.3);N=m.node_tree;x=N.nodes.new('ShaderNodeTexImage');x.image=bpy.data.images.load(arq);N.links.new(x.outputs[0],N.nodes['Principled BSDF'].inputs['Base Color']);return m
+def placa(w,h,esp,arq,cor,raio=.04):
+    """cartão ou celular: caixa arredondada com a imagem na frente (frente = -Y)"""
+    e=bpy.data.objects.new('placa',None);col.objects.link(e)
+    b=novo('cx',[(x*w/2,y*esp/2,z*h/2) for x in(-1,1) for y in(-1,1) for z in(-1,1)],[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)],mat('cx',lin(cor),.3,.5),liso=False);v=b.modifiers.new('b','BEVEL');v.width=raio;v.segments=5;v.limit_method='ANGLE';b.parent=e
+    g=raio*.45;P=novo('im',[(-w/2+g,-esp/2-.003,-h/2+g),(w/2-g,-esp/2-.003,-h/2+g),(w/2-g,-esp/2-.003,h/2-g),(-w/2+g,-esp/2-.003,h/2-g)],[(0,1,2,3)],matimg(arq),liso=False);u=P.data.uv_layers.new(name='UV')
+    for l,c in zip(u.data,((0,0),(1,0),(1,1),(0,1))):l.uv=c
+    P.parent=e;return e
+def disco(perfil,m,n='d',seg=72):
+    """peça de revolução a partir de um perfil (raio,altura)"""
+    V=[(r*math.cos(2*math.pi*j/seg),r*math.sin(2*math.pi*j/seg),z) for r,z in perfil for j in range(seg)];k=len(perfil);return novo(n,V,[(i*seg+j,i*seg+(j+1)%seg,(i+1)*seg+(j+1)%seg,(i+1)*seg+j) for i in range(k-1) for j in range(seg)]+[tuple(range((k-1)*seg,k*seg))],m)
+def x_oculos():
+    a=mat('arm',BRANCO,.18,1);v=mat('lente',lin('#0E2136'),.04,1);z=.34*LZ
+    for x in(-.31,.31):
+        q=vira(filho(esfera('aro',.31,a,64,2.5,(1,.16,.76))),x,z+.05,.16);filho(esfera('len',.262,v,64,2.5,(1,.2,.73),(0,-.018,0)),q)
+    vira(filho(curva('ponte',[(-.09,0,.05),(0,-.02,.08),(.09,0,.05)],.03,a)),0,z+.05,.19)
+def x_chapeu():
+    m=mat('palha',PALHA,.75,0,.3);N=m.node_tree;t=N.nodes.new('ShaderNodeTexCoord');w=N.nodes.new('ShaderNodeTexWave');w.wave_type='RINGS';w.rings_direction='Z';w.inputs['Scale'].default_value=9;w.inputs['Distortion'].default_value=.6;b=N.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=.9;b.inputs['Distance'].default_value=.02
+    c=N.nodes.new('ShaderNodeValToRGB');c.color_ramp.elements[0].color=lin('#C48A45');c.color_ramp.elements[1].color=lin('#F2CF92');L=N.links.new;L(t.outputs['Object'],w.inputs[0]);L(w.outputs[1],b.inputs['Height']);L(b.outputs[0],N.nodes['Principled BSDF'].inputs['Normal']);L(w.outputs[1],c.inputs[0]);L(c.outputs[0],N.nodes['Principled BSDF'].inputs['Base Color'])
+    e=filho(bpy.data.objects.new('ch',None));col.objects.link(e);h=disco([(.46,-.02),(.84,-.085),(.87,-.06),(.84,-.045),(.47,.03),(.44,.2),(.39,.36),(.27,.44),(.1,.455),(.02,.45)],m);h.parent=e;f=disco([(.475,.02),(.482,.05),(.465,.13),(.445,.14)],mat('fita',lin('#1D4478'),.5,.2));f.data.polygons[-1].hide_render if 0 else 0;f.parent=e
+    e.location=(-.52,-.1,LZ+.0);e.rotation_euler=(math.radians(14),math.radians(-27),0)
+def x_quepe():
+    a,pv,d=mat('qp',lin('#16365F'),.7,0,.5),mat('aba',lin('#0B1626'),.12,1),mat('our',lin('#F5C15A'),.25,.5,0,.6);e=filho(bpy.data.objects.new('qp',None));col.objects.link(e)
+    disco([(.42,0),(.43,.16),(.6,.31),(.6,.37),(.5,.42),(.2,.45),(.02,.45)],a).parent=e;disco([(.43,.03),(.445,.05),(.445,.13),(.43,.15)],mat('fx',CORAL,.4,.3)).parent=e
+    esfera('aba',.4,pv,48,2,(1.04,.8,.09),(0,-.27,.0),(math.radians(16),0,0)).parent=e;esfera('ins',.075,d,24,2,(1,.4,1.1),(0,-.545,.27),(math.radians(-25),0,0)).parent=e
+    e.location=(0,-.1,LZ+.02);e.scale=(1.06,1.06,1.06)
+def namao(o,l,d=(0,0,0),r=(0,0,0)):filho(o);o.location=MAOS[l]+Vector(d);o.rotation_euler=[math.radians(v) for v in r]
+def depois(p):
+    x=p.get('mao')
+    if x=='cartao':namao(placa(1.12,.53,.03,RZ+'/Identidade_08/09_Cartoes_de_Viagem/Imagens/03_porto_seguro_frente.jpg','#FFFFFF',.03),1,(.12,-.2,.12),(0,-10,12))
+    if x=='celular':namao(placa(.62,1.3,.09,RZ+'/src/video_socios/build/t/home_cel.png','#0E1722',.085),1,(.02,-.2,.26),(0,8,16))
+EXTRAS={'praia':lambda:(x_oculos(),x_chapeu()),'quepe':x_quepe}
 BRI=mat('brilho',BRANCO,.1);BRI.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=BRANCO;BRI.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.2
 # ---------- luz, câmera e render
 def luz(n,loc,tam,forca,cor=(1,1,1),alvo=(0,0,.1)):
     l=bpy.data.lights.new(n,'AREA');l.size=tam;l.energy=forca;l.color=cor;o=bpy.data.objects.new(n,l);col.objects.link(o);o.location=loc;o.rotation_euler=(Vector(alvo)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
-def fotografa(p):
+def fotografa(p,grava=True):
     luz('chave',(-3.4,-4.2,4.6),2.6,420,(1,.97,.93));luz('preench',(4.4,-3.4,1.6),3.5,150,(.86,.93,1));luz('contra',(2.6,3.6,3.8),2,520,(1,.9,.82));luz('contra2',(-3.4,3.2,2.4),2,330,(.8,.9,1))
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.82,.9,1,1);w.node_tree.nodes['Background'].inputs[1].default_value=.75
     raiz.rotation_euler=Euler([math.radians(v) for v in p.get('gira',(0,0,0))])
@@ -131,7 +169,37 @@ def fotografa(p):
     y=sc.cycles;y.samples=AM;y.use_denoising=True;y.max_bounces=5;y.transparent_max_bounces=6;y.use_adaptive_sampling=True;y.adaptive_threshold=.03
     sc.cycles_curves.shape='RIBBONS';sc.cycles_curves.subdivisions=2
     sc.view_settings.view_transform='AgX' if 0 else 'Standard';sc.view_settings.exposure=.18
-    bpy.ops.render.render(write_still=True)
-POSES={'oi':dict(bd='aceno',gira=(0,3,-9),boca='aberta'),'a':dict(bd='aceno',be='baixo',gira=(0,-3,8),boca='sorriso'),'b':dict(bd='aceno',be='cintura',gira=(0,3,-8),boca='sorriso'),'c':dict(bd='alto',be='alto',gira=(0,3,-6),boca='aberta')}
+    if grava:bpy.ops.render.render(write_still=True)
+POSES={
+'oi':dict(bd='aceno',be='cintura',gira=(0,3,-8),boca='aberta'),
+'praia':dict(bd='aceno',be='cintura',gira=(0,-3,8),boca='aberta',extra='praia',alvo=(0,0,.25),dist=10.4),
+'embarque':dict(bd='segura',be='baixo',gira=(0,3,-10),mao='cartao',alvo=(.1,0,.16)),
+'celular':dict(bd='segura',be='baixo',gira=(0,-2,-8),mao='celular',olhar=(1,-.6),alvo=(.1,0,.16)),
+'comemora':dict(bd='alto',be='alto',gira=(0,4,6),boca='aberta',olhos='feliz'),
+'pisca':dict(bd='aceno',be='cintura',gira=(0,-5,9),olhos=('abertos','feliz')),
+'dorme':dict(gira=(0,-9,8),olhos='dorme',boca='o'),
+'pensa':dict(bd='boca',be='cintura',gira=(0,4,-8),olhar=(-1,1.3),boca='o'),
+'aponta':dict(bd='aponta',be='cintura',gira=(0,3,-12),boca='aberta',olhar=(1,.3),alvo=(.2,0,.16)),
+'motorista':dict(bd='aceno',be='cintura',gira=(0,-3,8),extra='quepe',alvo=(0,0,.12),dist=10)}
+def anima():
+    """aceno falando: 24 quadros a 15 por segundo, em ciclo"""
+    p=dict(POSES['oi'],gira=(0,0,-6));monta(p);ab=[o for o in bpy.data.objects if o.name.startswith(('boca','ling'))]
+    fecho=[vira(filho(curva('riso',[(-.13,.005,.035),(-.07,-.01,-.03),(0,-.015,-.052),(.07,-.01,-.03),(.13,.005,.035)],.022,TUBO)),0,.13,.11)];fecho+=fecho[0].children
+    olhos=[o for o in bpy.data.objects if o.name.startswith(('escl','pup','b1','b2'))];fe=[]
+    for x in(-.3,.3):
+        w=.155;c=vira(filho(curva('fe',[(-w,0,-.05),(-w*.55,-.01,.045),(0,-.015,.075),(w*.55,-.01,.045),(w,0,-.05)],.027,TUBO)),x,.34*LZ,.115);fe+=[c,*c.children]
+    omb=filho(bpy.data.objects.new('ombro',None));col.objects.link(omb);omb.location=(.93*LX/1.02,-.06,.05);bpy.context.view_layer.update()
+    for o in list(raiz.children):
+        if o.name.startswith(('braco','mao')) and (o.matrix_world@o.data.vertices[0].co).x>.5:o.parent=omb;o.matrix_parent_inverse=omb.matrix_basis.inverted()
+    fotografa(p,False);FALA=[1,1,0,1,1,1,0,0,1,1,0,1,1,0,0,1,1,1,0,1,1,0,0,0]
+    for f in range(24):
+        a=2*math.pi*f/24;omb.rotation_euler=(0,math.radians(-6+17*math.sin(2*a)),0);raiz.rotation_euler=(0,math.radians(3.2*math.sin(a)),math.radians(-6+3*math.sin(a+1)));raiz.location.z=.035*abs(math.sin(2*a));e=1+.012*math.sin(4*a);raiz.scale=(1/e,1/e,e)
+        for o in ab:o.hide_render=not FALA[f]
+        for o in fecho:o.hide_render=bool(FALA[f])
+        for o in olhos:o.hide_render=f in(17,18)
+        for o in fe:o.hide_render=f not in(17,18)
+        sc.render.filepath=f'{OUT}/{f:02d}.png'
+        if not os.path.exists(sc.render.filepath):bpy.ops.render.render(write_still=True);print('quadro',f,round(time.time()-T0),'s',flush=True)
 if __name__=='__main__':
+    if POSE=='anima':anima();sys.exit()
     p=POSES[POSE];monta(p);fotografa(p);print(POSE,'ok',round(time.time()-T0),'s')

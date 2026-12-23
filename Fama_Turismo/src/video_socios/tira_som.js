@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('file://'+__dirname+'/video.html');require('fs').writeFileSync(__dirname+'/build/som.json',JSON.stringify(await p.evaluate(()=>SOM)));await b.close()})()
