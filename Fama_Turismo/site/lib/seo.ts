@@ -5,7 +5,7 @@
 import { CONTATO } from "./contato";
 import { Viagem, brl } from "./viagens";
 
-export const SITE = "https://agenciafamaturismo.com.br";
+export const SITE = "https://famaturismooficial.com.br";
 const ID_AGENCIA = `${SITE}/#agencia`;
 
 const tel = (n: string) => `+${n.slice(0, 2)} ${n.slice(2, 4)} ${n.slice(4, 9)}-${n.slice(9)}`;

@@ -27,7 +27,7 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://agenciafamaturismo.com.br"),
+  metadataBase: new URL("https://famaturismooficial.com.br"),
   title: { default: "Fama Turismo · Excursões e bate-voltas saindo de Salvador", template: "%s · Fama Turismo" },
   description: "Excursões e bate-voltas saindo de Salvador com ônibus confortável, guia local e coordenador. Xingó, Porto Seguro, Praia do Saco e muito mais. A experiência começa antes do embarque.",
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },

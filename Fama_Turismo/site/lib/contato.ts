@@ -2,7 +2,7 @@ export const CONTATO = {
   sac: { label: "SAC · compras e reservas", numero: "5571981127676", exibir: "(71) 98112-7676" },
   guia: { label: "Guia · dúvidas sobre as viagens", numero: "5571991012641", exibir: "(71) 99101-2641" },
   email: "atendimento@agenciafamaturismo.com.br",
-  site: "agenciafamaturismo.com.br",
+  site: "famaturismooficial.com.br",
   cnpj: "68.582.992/0001-46",
   razao: "Fama Turismo Negócios e Eventos Ltda",
   lema: "A experiência começa antes do embarque",
