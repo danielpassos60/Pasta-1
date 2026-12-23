@@ -1,6 +1,6 @@
-"""Monta o vídeo: câmera nas fotos, textos animados, transições e o avião no rastro. Uso: python3 render.py N [segundo] (com segundo, grava só um quadro de teste)"""
+"""Monta o vídeo: câmera nas fotos, textos animados, transições e o avião no rastro. Antes: python3 fotos_hd.py. Uso: python3 render.py N [segundo] (com segundo, grava só um quadro de teste)"""
 import sys,json,os,subprocess,math,numpy as np,cv2
-cv2.setNumThreads(1);AQ=os.path.dirname(os.path.abspath(__file__));FO=AQ+'/../../Instagram/fonte/fotos/'
+cv2.setNumThreads(1);AQ=os.path.dirname(os.path.abspath(__file__));FO=AQ+'/fotos_hd/'
 W,H,FPS=1080,1920,30;NAVY=np.full((H,W,3),(67,42,20),np.uint8);ESC=np.full((H,W,3),(45,27,11),np.uint8);TR=.55
 V=[v for v in json.load(open(AQ+'/build/videos.json')) if v['n']==int(sys.argv[1])][0];C=V['cenas']
 ease=lambda t:1-(1-min(max(t,0),1))**3
@@ -61,6 +61,6 @@ if __name__=='__main__':
         for s in sys.argv[2:]:cv2.imwrite(f'{AQ}/build/t{V["n"]}_{float(s):05.1f}.jpg',quadro(float(s)))
         sys.exit()
     o=f'{AQ}/../{V["n"]}_{V["arq"]}.mp4'
-    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-shortest','-c:v','libx264','-preset','veryfast','-crf','21','-maxrate','9M','-bufsize','18M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-c:a','aac','-b:a','96k','-movflags','+faststart',o],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-shortest','-c:v','libx264','-preset','medium','-crf','15','-maxrate','25M','-bufsize','50M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-c:a','aac','-b:a','96k','-movflags','+faststart',o],stdin=subprocess.PIPE)
     for f in range(60*FPS):p.stdin.write(quadro(f/FPS).tobytes())
     p.stdin.close();p.wait();print('pronto',o)

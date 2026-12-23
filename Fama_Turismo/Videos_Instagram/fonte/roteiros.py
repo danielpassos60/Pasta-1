@@ -82,7 +82,7 @@ V[5]=('dica_bate_volta','Dica: bolsa do bate-volta',[
  c('familia-beira',passo(5,'Roupa seca','Para a volta ficar confortável.'),5.6,IN),
  c('onibus-janela',passo(6,'Casaco leve','O ar do ônibus esfria.'),5.6,RL),
  c('chapeu-areia',tit('E uma|sacolinha','O lixo volta com você. A praia agradece.','Extra'),5.4,DN),
- c('amigos-abraco',tit('Marque|a sua dupla','Quem esquece sempre alguma coisa?'),5,(.4,.4,1.0,.5,.4,1.12)),fim()])
+ c('amigos-por-do-sol',tit('Marque|a sua dupla','Quem esquece sempre alguma coisa?'),5,RL),fim()])
 V[6]=('proximos_destinos','Próximos destinos',[
  c('buzios',tit('Para onde|vamos depois?','Assista até o fim e escolha o seu.','Em breve',118),4.6,IN),
  c('prado',tit('Prado e|Alcobaça','Bahia'),3.7,LR),c('natal',tit('Natal','Rio Grande do Norte'),3.7,RL),
