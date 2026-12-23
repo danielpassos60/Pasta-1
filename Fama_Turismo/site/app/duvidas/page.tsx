@@ -20,6 +20,7 @@ export default function Duvidas() {
           {DUVIDAS.map((d) => (
             <div key={d.tema} className="tema"><h2>{d.tema}</h2><div className="faq">{d.itens.map(([p, r]) => <details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div></div>
           ))}
+          <p className="via__guia">Sua dúvida é sobre o destino? <a href="/pergunte-ao-chatgpt/">Monte uma pergunta para o ChatGPT</a></p>
         </div>
       </section>
       <Chamada />

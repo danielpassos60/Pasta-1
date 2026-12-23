@@ -547,6 +547,24 @@ body:has(.topo) .header:not(.header--solido) .burger span { background: #fff; }
 .conta__reservas { background: var(--nevoa); border-radius: 20px; padding: 26px; display: grid; gap: 12px; }
 .conta__reservas h2 { margin: 0; }
 
+/* Pergunte ao ChatGPT */
+.perg { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.perg h2 { font-size: 24px; font-weight: 800; letter-spacing: -.03em; margin: 0 0 14px; }
+.perg h2 small { font: 400 15px var(--x); letter-spacing: 0; color: #4A5A6A; margin-left: 6px; }
+.perg .filtros { margin-bottom: 36px; }
+.perg__topo h1 { font-size: clamp(42px, 6.5vw, 84px); }
+.perg__cx { background: #fff; border-radius: 24px; padding: 28px; }
+.perg__cx label { display: block; font: 800 20px var(--t); letter-spacing: -.02em; margin-bottom: 12px; }
+.perg__cx textarea { width: 100%; padding: 16px; border: 2px solid #C3D0DB; border-radius: 14px; background: #fff; color: var(--marinho); font: 400 16px/1.55 var(--x); resize: vertical; }
+.perg__cx textarea:focus { border-color: var(--azul); outline: 3px solid var(--nevoa); }
+.perg__cx p { font-size: 15px; color: #4A5A6A; margin: 10px 0 0; }
+.perg__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.perg__cx .perg__ok { min-height: 24px; color: #14522D; font-weight: 600; }
+.perg__aviso { margin-top: 56px; max-width: 46em; }
+.perg__aviso h2 { font-size: 24px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 10px; }
+.perg__aviso p { margin-bottom: 12px; line-height: 1.65; }
+.perg__aviso a { color: var(--azul); text-decoration: underline; }
+
 /* Monte sua mala */
 .mala__pag { background: var(--nevoa); padding: 64px 0 104px; }
 .mala__topo h1 { font-size: clamp(46px, 8vw, 104px); font-weight: 800; letter-spacing: -.045em; line-height: .95; }
@@ -620,7 +638,7 @@ body:has(.topo) .header:not(.header--solido) .burger span { background: #fff; }
   .mosaico:not(.mosaico--igual) .dest:is(:nth-child(1), :nth-child(6)) h3 { font-size: 30px; }
   .passagem__meio { padding: 24px 22px; }
   .passagem__canhoto { padding: 24px 22px; }
-  .secao--marinho .dif, .leituras, .rot, .duplo, .duplo--marca, .mala, .conta__grade, .convite__in, .footer__grid { grid-template-columns: 1fr; }
+  .secao--marinho .dif, .leituras, .rot, .duplo, .duplo--marca, .mala, .perg, .conta__grade, .convite__in, .footer__grid { grid-template-columns: 1fr; }
   .rot:nth-child(even) .rot__foto { order: 0; }
   .roteiros { gap: 60px; }
   .duplo--marca .mala__svg, .convite .mala__svg { max-width: 220px; margin: 0 auto; }

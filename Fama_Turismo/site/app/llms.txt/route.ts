@@ -32,6 +32,7 @@ export function GET() {
     `- [Como funciona, da reserva à volta](${SITE}/como-funciona/)`,
     `- [O que levar na mala](${SITE}/monte-sua-mala/)`,
     `- [Dúvidas frequentes](${SITE}/duvidas/)`,
+    `- [Perguntas prontas para pesquisar o destino](${SITE}/pergunte-ao-chatgpt/)`,
     `- [Sobre a agência](${SITE}/sobre/)`,
     `- [Contato](${SITE}/contato/)`,
     "",

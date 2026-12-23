@@ -100,6 +100,7 @@ export default async function PaginaViagem({ params }: { params: Promise<{ slug:
           <section>
             <h2>Perguntas frequentes</h2>
             <div className="faq">{faq.map(([p, r]) => <details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div>
+            <p className="via__guia">Quer pesquisar por conta própria? <a href={`/pergunte-ao-chatgpt/?viagem=${v.slug}`}>Monte sua pergunta para o ChatGPT</a></p>
             {guia && <p className="via__guia">Quer saber mais sobre o destino? <a href={`/guias/${guia.slug}/`}>Leia o guia: {guia.titulo}</a></p>}
           </section>
         </div>

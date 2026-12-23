@@ -26,6 +26,7 @@ export function Footer() {
           <a href="/monte-sua-mala/">Monte sua mala</a>
           <a href="/guias/">Guias de viagem</a>
           <a href="/duvidas/">Dúvidas frequentes</a>
+          <a href="/pergunte-ao-chatgpt/">Pergunte ao ChatGPT</a>
           <a href="/entrar/">Entrar ou criar conta</a>
           <a href="/termos/">Termos de uso</a>
           <a href="/privacidade/">Política de privacidade</a>

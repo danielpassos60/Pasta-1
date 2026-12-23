@@ -18,6 +18,8 @@ export default function Privacidade() {
       <p>Guardamos seu nome, e-mail, WhatsApp e data de nascimento. Os três primeiros identificam você no atendimento. A data de nascimento confirma que você é maior de 18 anos e ajuda a montar a lista de passageiros. A senha é protegida: ninguém da Fama consegue ver. As contas ficam no serviço de login da Netlify, empresa que hospeda o site, e um cookie mantém você conectado.</p>
       <h2>Se você fala com a gente pelo WhatsApp</h2>
       <p>O formulário de contato só monta a mensagem e abre o WhatsApp. O texto não fica guardado no site.</p>
+      <h2>Se você usa o Pergunte ao ChatGPT</h2>
+      <p>A pergunta é montada no seu aparelho e não fica guardada no site. Ela só é enviada quando você toca em Abrir no ChatGPT. A partir daí, vale a política de privacidade da OpenAI, dona do serviço.</p>
       <h2>Seus direitos</h2>
       <p>Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para ver, corrigir ou apagar seus dados. Escreva para <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>.</p>
       <h2>Responsável pelos dados</h2>
