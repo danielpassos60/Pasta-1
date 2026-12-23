@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { CONTATO, waSac, waGuia } from "@/lib/contato";
+import { Malinha } from "./Malinha";
 import { Icone } from "./Icones";
 
 export function WhatsFlutuante() {
@@ -8,7 +9,7 @@ export function WhatsFlutuante() {
   return (
     <div className={`wf ${aberto ? "wf--aberto" : ""}`}>
       <div className="wf__menu" id="wf-menu" inert={!aberto}>
-        <p>Com quem você quer falar?</p>
+        <div className="wf__ola"><Malinha pose="celular" tam={64} /><p>Com quem você quer falar?</p></div>
         <a href={waSac("Olá! Quero fazer uma reserva com a Fama Turismo.")} target="_blank" rel="noopener">
           <Icone nome="whatsapp" a="#142A43" b="#E77B59" size={30} />
           <span><b>SAC · reservas e compras</b><small>{CONTATO.sac.exibir}</small></span>

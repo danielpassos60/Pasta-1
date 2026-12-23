@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Viagem } from "@/lib/viagens";
 import { malaDaViagem } from "@/lib/mala";
+import { Malinha } from "./Malinha";
 import { MalaDesenho } from "./MalaDesenho";
 
 const CHAVE = "fama-mala";
@@ -25,6 +26,7 @@ export function Mala({ viagens }: { viagens: Viagem[] }) {
     <div className="mala">
       <div className="mala__lado">
         <MalaDesenho pct={pct} />
+        {n === todos.length && <Malinha pose="comemora" tam={170} className="mala__festa" fala="Você conseguiu!" />}
         <p className="mala__status" aria-live="polite"><b>{n === todos.length ? "Mala pronta!" : `${n} de ${todos.length} itens`}</b>{n === todos.length ? "Agora é só embarcar." : "A lista fica salva neste aparelho."}</p>
         <div className="mala__acoes">
           <a className="btn btn--coral" href={`https://wa.me/?text=${encodeURIComponent(lista)}`} target="_blank" rel="noopener">Enviar para o meu WhatsApp</a>

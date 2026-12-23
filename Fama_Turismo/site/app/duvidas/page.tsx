@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cabeca } from "@/components/Cabeca";
 import { Chamada } from "@/components/Chamada";
+import { Malinha } from "@/components/Malinha";
 import { DUVIDAS } from "@/lib/conteudo";
 import { ld, jsonLdFaq } from "@/lib/seo";
 
@@ -17,6 +18,7 @@ export default function Duvidas() {
       <Cabeca foto="/fotos/passarela.jpg" atual="Dúvidas" titulo="Dúvidas antes de viajar" texto="As perguntas que mais chegam para a gente, com respostas diretas." />
       <section className="secao">
         <div className="wrap temas">
+          <Malinha pose="aponta" tam={210} className="malinha--lado" fala="Toque na pergunta para ver a resposta." />
           {DUVIDAS.map((d) => (
             <div key={d.tema} className="tema"><h2>{d.tema}</h2><div className="faq">{d.itens.map(([p, r]) => <details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div></div>
           ))}

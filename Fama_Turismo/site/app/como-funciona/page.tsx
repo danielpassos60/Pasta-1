@@ -3,6 +3,7 @@ import { Cabeca } from "@/components/Cabeca";
 import { Foto } from "@/components/Foto";
 import { Icone } from "@/components/Icones";
 import { Chamada } from "@/components/Chamada";
+import { Malinha } from "@/components/Malinha";
 import { CONTATO, waSac } from "@/lib/contato";
 import { DIFERENCIAIS } from "@/lib/conteudo";
 
@@ -46,7 +47,7 @@ export default function ComoFunciona() {
       ))}
       <section className="secao secao--marinho">
         <div className="wrap">
-          <div className="titulo titulo--claro"><h2>Em toda viagem da Fama</h2></div>
+          <div className="com-malinha com-malinha--base"><div className="titulo titulo--claro"><h2>Em toda viagem da Fama</h2></div><Malinha pose="motorista" tam={210} fala="Todo mundo a bordo?" /></div>
           <div className="dif">{DIFERENCIAIS.map(([i, t, d]) => <div key={t} className="dif__item"><Icone nome={i} a="#fff" b="#E77B59" size={44} /><div><h3>{t}</h3><p>{d}</p></div></div>)}</div>
           <a className="btn btn--coral btn--lg dif__btn" href={waSac("Olá! Quero reservar uma viagem com a Fama Turismo.")} target="_blank" rel="noopener">Reservar com o SAC</a>
         </div>

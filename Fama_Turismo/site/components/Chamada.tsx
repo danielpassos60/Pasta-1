@@ -1,5 +1,6 @@
 import { waSac, waGuia } from "@/lib/contato";
 import { Icone } from "./Icones";
+import { Malinha } from "./Malinha";
 import { Rastro } from "./Rastro";
 
 export function Chamada() {
@@ -7,6 +8,7 @@ export function Chamada() {
     <section className="cta">
       <Rastro cor="#fff" className="cta__rastro" />
       <div className="wrap cta__in">
+        <Malinha pose="comemora" tam={210} className="cta__malinha" />
         <div>
           <h2>Bora viajar?</h2>
           <p>Fale com a gente e garanta sua vaga.</p>

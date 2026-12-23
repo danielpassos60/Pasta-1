@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Mala } from "@/components/Mala";
+import { Malinha } from "@/components/Malinha";
 import { disponiveis } from "@/lib/viagens";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export default function MonteSuaMala() {
   return (
     <section className="mala__pag">
       <div className="wrap">
-        <div className="mala__topo"><h1>Monte sua mala</h1><p>Escolha a viagem e marque o que já separou. A mala enche junto.</p></div>
+        <div className="com-malinha"><div className="mala__topo"><h1>Monte sua mala</h1><p>Escolha a viagem e marque o que já separou. A mala enche junto.</p></div><Malinha pose="embarque" tam={230} prioridade fala="Não esquece o documento com foto!" /></div>
         <Mala viagens={disponiveis()} />
       </div>
     </section>

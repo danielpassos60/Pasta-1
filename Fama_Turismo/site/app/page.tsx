@@ -4,6 +4,7 @@ import { Passagem } from "@/components/Passagem";
 import { Destino } from "@/components/Destino";
 import { Chamada } from "@/components/Chamada";
 import { MalaDesenho } from "@/components/MalaDesenho";
+import { Malinha } from "@/components/Malinha";
 import { Rastro } from "@/components/Rastro";
 import { Foto } from "@/components/Foto";
 import { Mapa } from "@/components/Mapa";
@@ -37,6 +38,17 @@ export default function Home() {
           </div>
           <div className="passagens">{disp.map((v) => <Passagem key={v.slug} v={v} />)}</div>
           <a className="seta" href="/viagens/">Ver a agenda completa</a>
+        </div>
+      </section>
+
+      <section className="ola">
+        <div className="wrap ola__in">
+          <Malinha pose="praia" tam={340} alt="Malinha, a mascote da Fama Turismo, de chapéu de palha e óculos escuros" />
+          <div>
+            <h2>Oi, eu sou a Malinha</h2>
+            <p>Sou a mascote da Fama e viajo junto com você. Aqui no site eu ajudo a escolher o destino, arrumar a mala e tirar dúvidas.</p>
+            <div className="cta__btns"><a className="btn btn--marinho btn--lg" href="/monte-sua-mala/">Arrumar a mala</a><a className="btn btn--branco btn--lg" href="/duvidas/">Tirar uma dúvida</a></div>
+          </div>
         </div>
       </section>
 

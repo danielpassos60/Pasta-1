@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Perguntar } from "@/components/Perguntar";
 import { CONTATO, waSac, waGuia } from "@/lib/contato";
+import { Malinha } from "@/components/Malinha";
 import { VIAGENS } from "@/lib/viagens";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export default function PergunteAoChatGPT() {
   return (
     <section className="mala__pag">
       <div className="wrap">
-        <div className="mala__topo perg__topo"><h1>Pergunte ao ChatGPT</h1><p>Escolha a viagem e a dúvida. A pergunta sai pronta, com os dados do seu passeio.</p></div>
+        <div className="com-malinha"><div className="mala__topo perg__topo"><h1>Pergunte ao ChatGPT</h1><p>Escolha a viagem e a dúvida. A pergunta sai pronta, com os dados do seu passeio.</p></div><Malinha pose="pensa" tam={220} prioridade fala="O que você quer saber?" /></div>
         <Perguntar viagens={VIAGENS} />
         <div className="perg__aviso">
           <h2>Vale lembrar</h2>

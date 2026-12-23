@@ -665,3 +665,39 @@ body:has(.topo) .header:not(.header--solido) .burger { color: #fff; }
 @media (min-width: 1021px) { .via--solo .pontos { grid-template-columns: repeat(4, 1fr); } .via--solo .galeria { height: 520px; } }
 
 .conta__acoes{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Malinha, a mascote */
+.malinha { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.malinha__corpo { position: relative; max-width: 100%; animation: malinha-respira 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.malinha__corpo img { display: block; width: 100%; height: auto; }
+.malinha__pisca { position: absolute; inset: 0; opacity: 0; animation: malinha-pisca 4.6s linear infinite; }
+.malinha__fala { position: relative; background: #fff; color: var(--marinho); font: 700 16px/1.35 var(--t); padding: 12px 18px; border-radius: 18px; max-width: 15em; text-align: center; text-wrap: balance; box-shadow: 0 10px 28px rgba(20, 42, 67, .14); }
+.malinha__fala::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 16px; height: 16px; margin-left: -8px; background: #fff; transform: rotate(45deg); border-radius: 0 0 4px 0; }
+@keyframes malinha-respira { 50% { transform: scale(1.012, .985) rotate(-1.2deg); } }
+@keyframes malinha-pisca { 0%, 93.9% { opacity: 0; } 94%, 97% { opacity: 1; } 97.1%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .malinha__corpo, .malinha__pisca { animation: none; } }
+.com-malinha { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 40px; }
+.com-malinha > .malinha { flex: none; }
+.com-malinha .mala__topo p { margin-bottom: 0; }
+.com-malinha .titulo { margin-bottom: 0; }
+.com-malinha--base { margin-bottom: 48px; }
+.malinha--lado { float: none; align-self: start; }
+.ola { background: #FBE3DB; padding: 72px 0; }
+.ola__in { display: grid; grid-template-columns: 360px 1fr; gap: 64px; align-items: center; max-width: 1040px; }
+.ola h2 { font-size: clamp(38px, 5.4vw, 68px); font-weight: 800; letter-spacing: -.04em; line-height: 1; text-wrap: balance; }
+.ola p { font-size: 20px; line-height: 1.55; margin: 18px 0 28px; max-width: 30em; }
+.wf__ola { display: flex; align-items: center; gap: 12px; }
+.mala__festa { margin-top: 10px; }
+.perdida__in { display: grid; grid-template-columns: 320px 1fr; gap: 56px; align-items: center; min-height: 60vh; }
+.perdida h1 { text-wrap: balance; font-size: clamp(42px, 6vw, 80px); }
+@media (max-width: 900px) {
+  .ola { padding: 56px 0; }
+  .ola__in, .perdida__in { grid-template-columns: 1fr; gap: 28px; justify-items: start; }
+  .ola .malinha__corpo { max-width: 260px; }
+  .com-malinha { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .com-malinha > .malinha { flex-direction: row; }
+  .com-malinha > .malinha .malinha__corpo { max-width: 150px; order: -1; }
+  .com-malinha .malinha__fala::after, .malinha--lado .malinha__fala::after { left: -6px; bottom: 50%; margin: 0 0 -8px; border-radius: 0 0 0 4px; }
+  .cta__malinha .malinha__corpo { max-width: 160px; }
+}
+@media print { .malinha { display: none; } }
