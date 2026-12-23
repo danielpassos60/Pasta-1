@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { erroEmPortugues, identidade, logadoNesteAparelho, TOKEN_DO_EMAIL } from "@/lib/conta";
+import { ehSocio, erroEmPortugues, identidade, logadoNesteAparelho, TOKEN_DO_EMAIL } from "@/lib/conta";
 
 type Modo = "entrar" | "criar" | "esqueci" | "nova-senha" | "convite";
 const TXT: Record<Modo, [string, string, string]> = {
@@ -18,13 +18,17 @@ export function Entrar() {
   const [erro, setErro] = useState("");
   const [aviso, setAviso] = useState("");
   const [token, setToken] = useState("");
-  const irConta = () => window.location.assign("/conta/");
+  // Sócio vai direto para o painel. Quem protege os dados é o servidor (/api/painel), não esta escolha.
+  const irConta = async () => {
+    const u = await identidade().then((i) => i.getUser()).catch(() => null);
+    window.location.assign(ehSocio(u) ? "/painel/" : "/conta/");
+  };
   const troca = (m: Modo) => { setModo(m); setErro(""); setAviso(""); };
 
   useEffect(() => {
     if (!TOKEN_DO_EMAIL.test(window.location.hash)) {
       if (window.location.hash === "#criar") setModo("criar");
-      if (logadoNesteAparelho()) identidade().then((i) => i.getUser()).then((u) => { if (u) irConta(); }).catch(() => {});
+      if (logadoNesteAparelho()) identidade().then((i) => i.getUser()).then((u) => { if (u && !(window.location.hash === "#painel" && ehSocio(u))) irConta(); }).catch(() => {});
       return;
     }
     setOcupado(true);
@@ -42,16 +46,16 @@ export function Entrar() {
     setErro(""); setAviso(""); setOcupado(true);
     try {
       const i = await identidade();
-      if (modo === "entrar") { await i.login(email, senha); irConta(); }
+      if (modo === "entrar") { await i.login(email, senha); await irConta(); }
       else if (modo === "criar") {
         await i.signup(email, senha, { full_name: g("nome").trim(), telefone: g("telefone").trim() });
-        if (logadoNesteAparelho()) irConta();
+        if (logadoNesteAparelho()) await irConta();
         else { setModo("entrar"); setAviso(`Quase lá! Enviamos um link para ${email}. Toque nele para confirmar sua conta.`); }
       } else if (modo === "esqueci") {
         await i.requestPasswordRecovery(email);
         setAviso(`Se ${email} tiver conta, o link chega em alguns minutos. Olhe também o spam.`);
-      } else if (modo === "nova-senha") { await i.updateUser({ password: senha }); irConta(); }
-      else { await i.acceptInvite(token, senha); irConta(); }
+      } else if (modo === "nova-senha") { await i.updateUser({ password: senha }); await irConta(); }
+      else { await i.acceptInvite(token, senha); await irConta(); }
     } catch (x) { setErro(erroEmPortugues(x)); }
     setOcupado(false);
   }

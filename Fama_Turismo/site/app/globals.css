@@ -635,3 +635,5 @@ body:has(.topo) .header:not(.header--solido) .burger span { background: #fff; }
 
 .via--solo { grid-template-columns: 1fr; }
 @media (min-width: 1021px) { .via--solo .pontos { grid-template-columns: repeat(4, 1fr); } .via--solo .galeria { height: 520px; } }
+
+.conta__acoes{display:flex;flex-wrap:wrap;gap:10px}

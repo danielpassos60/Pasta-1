@@ -19,3 +19,7 @@ export function erroEmPortugues(e: unknown): string {
   if (status === 400 || status === 401 || m.includes("password")) return "E-mail ou senha não conferem. Tente de novo ou use Esqueci a senha.";
   return "Não conseguimos conectar agora. Confira sua internet e tente de novo.";
 }
+
+// Só decide o que mostrar na tela. A permissão de verdade é conferida no servidor.
+export const ehSocio = (u: { roles?: string[]; appMetadata?: Record<string, unknown> } | null) =>
+  Boolean(u && (u.roles ?? (u.appMetadata?.roles as string[] | undefined) ?? []).includes("socio"));

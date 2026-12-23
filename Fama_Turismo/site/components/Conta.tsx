@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { User } from "@netlify/identity";
-import { erroEmPortugues, identidade } from "@/lib/conta";
+import { ehSocio, erroEmPortugues, identidade } from "@/lib/conta";
 import { Viagem } from "@/lib/viagens";
 import { waSac } from "@/lib/contato";
 import { Passagem } from "./Passagem";
@@ -41,7 +41,10 @@ export function Conta({ viagens }: { viagens: Viagem[] }) {
       <section className="conta__topo">
         <div className="wrap">
           <div><h1>Olá{nome ? `, ${nome.split(" ")[0]}` : ""}!</h1><p>{u.email}</p></div>
-          <button className="btn btn--branco" onClick={sair}>Sair</button>
+          <div className="conta__acoes">
+            {ehSocio(u) && <a className="btn btn--coral" href="/painel/">Abrir painel dos sócios</a>}
+            <button className="btn btn--branco" onClick={sair}>Sair</button>
+          </div>
         </div>
       </section>
       <div className="wrap conta">

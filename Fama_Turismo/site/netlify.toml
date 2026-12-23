@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "out"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 # Cache longo para arquivos que mudam de nome a cada versão (JS/CSS/fontes do Next).
 [[headers]]
   for = "/_next/static/*"
@@ -24,3 +28,11 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Painel dos sócios: fora do Google, sem cache e sem abrir dentro de outros sites.
+[[headers]]
+  for = "/painel/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Cache-Control = "no-cache"
