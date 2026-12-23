@@ -1,0 +1,33 @@
+FAMA TURISMO · KIT DE IDENTIDADE VISUAL (versão oficial: Identidade 08 "Em voo")
+Desenvolvido por Daniel Passos · Estúdio Digital
+
+Comece pelo Manual_Identidade_Visual_Fama_Turismo.pdf: ele explica como usar tudo.
+
+01_Logos
+   SVG/  vetor editável (Illustrator, Figma, Inkscape, CorelDRAW). Use para gráfica e plotagem.
+   PDF/  vetor para gráfica.
+   EPS/  vetor para gráficas e programas antigos.
+   PNG/  fundo transparente, para uso digital (posts, documentos, apresentações).
+   Versões: vertical (oficial), horizontal, com_lema, simbolo.
+   Cores:   positiva (fundo claro), negativa (fundo escuro), mono_marinho, mono_branca, mono_preta.
+   O vetor amplia sem perder qualidade, até o tamanho de um ônibus.
+
+02_Icones          ícone de app, favicon do site, apple-touch-icon.
+03_Redes_Sociais   foto de perfil, capas de destaques e modelos de post e story do Instagram
+                   (exemplos com as 3 viagens confirmadas, mais um modelo em branco).
+04_Grafismos       padrão (pattern) de fundo, rastro pontilhado com avião, ícones de "incluso".
+05_Plotagem_Onibus laterais, frente e traseira em escala 1:10 (SVG/PDF), mais a prancha A3 para a gráfica.
+06_Papelaria_e_Identificacao  cartão de visita, papel timbrado, assinatura de e-mail,
+                   crachás (guia, coordenador, equipe), pulseira e etiqueta de mala.
+08_Fontes          Plus Jakarta Sans e Inter (gratuitas, licença OFL).
+
+CORES
+   Marinho  #142A43   RGB 20 42 67     CMYK aprox. 70 37 0 74
+   Coral    #E77B59   RGB 231 123 89   CMYK aprox. 0 47 61 9
+   Azul     #2864A5   RGB 40 100 165   CMYK aprox. 76 39 0 35
+   Névoa    #DCE8F0   RGB 220 232 240  CMYK aprox. 8 3 0 6
+   Na gráfica, peça prova de cor: os valores CMYK são aproximados.
+
+LEMA: "A experiência começa antes do embarque"
+CONTATO: agenciafamaturismo.com.br · atendimento@agenciafamaturismo.com.br
+         SAC 71 98112-7676 · Guia 71 99101-2641

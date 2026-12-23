@@ -1,0 +1,13 @@
+FONTES DA IDENTIDADE FAMA TURISMO
+
+Plus Jakarta Sans: usada no logotipo, nos títulos e nos preços.
+Inter: usada nos textos corridos, legendas e informações.
+
+As duas fontes são gratuitas, com a licença SIL Open Font License 1.1 (OFL).
+Podem ser usadas comercialmente em impressos, site, redes sociais e plotagem.
+Download oficial (Google Fonts):
+  https://fonts.google.com/specimen/Plus+Jakarta+Sans
+  https://fonts.google.com/specimen/Inter
+Texto da licença: https://openfontlicense.org
+
+Instalação: dê dois cliques no arquivo .ttf e clique em "Instalar".
