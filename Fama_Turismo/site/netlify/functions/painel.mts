@@ -1,6 +1,5 @@
 // API do painel dos sócios. Só responde a quem entrou com uma conta que tem o papel "socio".
 // O papel fica em app_metadata, que só o servidor consegue mudar (o próprio usuário não).
-import { timingSafeEqual } from "node:crypto";
 import { admin, getIdentityConfig, refreshSession, verifyRequestOrigin } from "@netlify/identity";
 import { getStore } from "@netlify/blobs";
 
@@ -8,7 +7,7 @@ const COLECOES = ["viagens", "reservas", "lancamentos", "campanhas", "clientes",
 const PAPEL = "socio";
 type Doc = Record<string, unknown>;
 type Colecao = Record<string, Doc>;
-type Conta = { id: string; email: string; app_metadata?: { roles?: string[] } };
+type Conta = { id: string; email: string; confirmed_at?: string; app_metadata?: { roles?: string[] } };
 
 const VIAGENS_INICIAIS: Colecao = {
   praiadosaco2027: { titulo: "Praia do Saco + Lagoa dos Tambaquis", curto: "Praia do Saco", preco: 175, ida: "2027-02-21", volta: "2027-02-21", lugares: 42, status: "venda", embarque: "Terminal Rodoviário de Salvador", obs: "Casadinha (2 pessoas): R$ 300" },
@@ -53,29 +52,29 @@ const emailOk = (v: unknown) => { const e = texto(v, 200).toLowerCase(); return 
 async function contas() { const l = []; for (let page = 1; page <= 50; page++) { const p = await admin.listUsers({ page, perPage: 100 }); l.push(...p); if (p.length < 100) break; } return l; }
 const papeis = (u: { roles?: string[]; appMetadata?: Record<string, unknown> }) => (u.roles ?? (u.appMetadata?.roles as string[]) ?? []);
 
+const daPapel = (u: { id: string; roles?: string[]; appMetadata?: Record<string, unknown> }) => admin.updateUser(u.id, { app_metadata: { ...(u.appMetadata ?? {}), roles: [...new Set([...papeis(u), PAPEL])] } });
+
 async function criaAcesso(email: string, senha: string) {
   const ja = (await contas()).find((u) => u.email?.toLowerCase() === email);
-  if (ja) { await admin.updateUser(ja.id, { app_metadata: { ...(ja.appMetadata ?? {}), roles: [...new Set([...papeis(ja), PAPEL])] } }); return "existente"; }
+  if (ja) { await daPapel(ja); return "existente"; }
   if (senha.length < 10) return "senha-curta";
-  await admin.createUser({ email, password: senha, data: { app_metadata: { roles: [PAPEL] } } });
+  const novo = await admin.createUser({ email, password: senha, data: { app_metadata: { roles: [PAPEL] } } });
+  if (!papeis(novo).includes(PAPEL)) await daPapel(novo); // a criação pode ignorar o papel: confere e grava
   return "criado";
 }
 
 export default async (req: Request) => {
   try {
-    // Primeiro acesso: só funciona enquanto a variável PAINEL_CHAVE existir no Netlify. Apagar depois de usar.
-    const chave = process.env.PAINEL_CHAVE ?? "", dada = req.headers.get("x-painel-chave");
-    if (dada !== null) {
-      const a = Buffer.from(dada), b = Buffer.from(chave);
-      if (req.method !== "POST" || chave.length < 32 || a.length !== b.length || !timingSafeEqual(a, b)) return erro(404, "nada");
-      const c = await req.json(), email = emailOk(c.email);
-      return email ? json({ resultado: await criaAcesso(email, String(c.senha ?? "")) }) : erro(400, "email");
-    }
-
     if (req.method !== "GET") { try { verifyRequestOrigin(req); } catch { return erro(403, "origem"); } }
     const eu = await quemE(req);
     if (!eu) return erro(401, "entrar");
-    if (!ehSocio(eu)) return erro(403, "sem-acesso");
+    if (!ehSocio(eu)) {
+      // Dono do painel: o e-mail confirmado que está na variável SOCIO_PRINCIPAL do Netlify sempre recebe o papel.
+      const dono = (process.env.SOCIO_PRINCIPAL ?? "").trim().toLowerCase();
+      if (!dono || !eu.confirmed_at || eu.email?.toLowerCase() !== dono) return erro(403, "sem-acesso");
+      await daPapel({ id: eu.id, appMetadata: eu.app_metadata, roles: eu.app_metadata?.roles });
+      console.log("painel: papel de sócio gravado para o dono");
+    }
 
     if (req.method === "GET") {
       const s = loja(), dados = await Promise.all(COLECOES.map((c) => s.get(c, { type: "json" })));
