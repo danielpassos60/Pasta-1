@@ -36,7 +36,13 @@ export function Entrar() {
       if (r?.type === "recovery") setModo("nova-senha");
       else if (r?.type === "invite") { setToken(r.token ?? ""); setModo("convite"); }
       else irConta();
-    }).catch((e) => setErro(erroEmPortugues(e))).finally(() => setOcupado(false));
+    }).catch((e) => {
+      // Link do e-mail vale uma vez só. Usado ou vencido, o servidor responde 404 ou 4xx: já abre o pedido de outro.
+      const st = e?.status ?? e?.cause?.status;
+      window.history.replaceState(null, "", window.location.pathname);
+      if (st >= 400 && st < 500 && st !== 429) { setModo("esqueci"); setErro("Este link já foi usado ou venceu. Digite seu e-mail para receber outro."); }
+      else setErro(erroEmPortugues(e));
+    }).finally(() => setOcupado(false));
   }, []);
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
