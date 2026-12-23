@@ -90,34 +90,34 @@ const F=[
 ["done","Aprovação da identidade 08 · Em voo pelos sócios"],
 ["done","Dados recebidos: WhatsApp, 3 viagens confirmadas, depoimentos e domínio"]]],
 ["1 · Identidade 08 completa","Base para tudo que vem depois",[
-["todo","Versões da logo: vertical, horizontal (para o topo do site), símbolo, negativa e monocromática"],
-["todo","Arquivos finais: SVG, PNG, PDF e ícones de app e favicon"],
-["todo","Manual da marca: cores, fontes, espaçamentos e usos proibidos"],
-["todo","Foto de perfil e destaques do Instagram e WhatsApp"]]],
+["done","Versões da logo: vertical, horizontal (para o topo do site), símbolo, negativa e monocromática"],
+["done","Arquivos finais: SVG, PNG, PDF e ícones de app e favicon"],
+["done","Manual da marca: cores, fontes, espaçamentos e usos proibidos"],
+["done","Foto de perfil e destaques do Instagram e WhatsApp"]]],
 ["2 · Uniforme e identificação","Serviço adicional",[
-["todo","Camisa: logo na frente, lema “A experiência começa antes do embarque” nas costas"],
-["todo","Mockups da camisa em várias cores e arquivo para a gráfica"],
-["todo","Crachás (3 versões) e identificação da equipe"],
+["done","Camisa: logo na frente, lema “A experiência começa antes do embarque” nas costas"],
+["done","Mockups da camisa em várias cores e arquivo para a gráfica"],
+["done","Crachás (3 versões) e identificação da equipe"],
 ["todo","Cartões de viagem (10)"]]],
 ["3 · Conteúdo e Instagram","Inspirado na Azevedo, com a nossa cara",[
-["todo","Modelo de post de viagem: foto do destino + card de data, preço e itens inclusos"],
-["todo","Modelos de story, carrossel, “Últimas vagas”, “Promoção” e “Lançamento”"],
+["done","Modelo de post de viagem: foto do destino + card de data, preço e itens inclusos"],
+["doing","Modelos de story, carrossel, “Últimas vagas”, “Promoção” e “Lançamento” · stories prontos, faltam os outros"],
 ["todo","Posts do contrato (40 + 10)"],
 ["todo","Vídeos do contrato (8, de 60 segundos)"]]],
 ["4 · Site: vitrine","Prioridade principal",[
-["todo","Página inicial com carrossel automático de fotos e campanhas"],
-["todo","Catálogo de viagens à venda, com preço, fotos e descrição"],
-["todo","Página de cada viagem: roteiro, pontos turísticos, restaurantes e comidas típicas"],
-["todo","Próximas viagens, antes de abrir as vendas"],
-["todo","Globo interativo e mapa com os destinos"],
-["todo","Depoimentos de clientes (só reais, enviados pelos sócios)"],
-["todo","Botões de WhatsApp com mensagem automática por viagem"]]],
+["done","Página inicial com carrossel automático de fotos e campanhas"],
+["done","Catálogo de viagens à venda, com preço, fotos e descrição"],
+["done","Página de cada viagem: roteiro, pontos turísticos, restaurantes e comidas típicas"],
+["done","Próximas viagens, antes de abrir as vendas"],
+["doing","Globo interativo e mapa com os destinos · mapa pronto, falta o globo"],
+["wait","Depoimentos de clientes (só reais) · aguardando autorização dos clientes"],
+["done","Botões de WhatsApp com mensagem automática por viagem"]]],
 ["5 · Contas e pagamento","Cadastro, login e Mercado Pago",[
-["todo","Cadastro com e-mail, senha e data de nascimento"],
-["todo","Login de cliente separado do acesso dos 2 sócios"],
+["doing","Cadastro com e-mail, senha e data de nascimento · tela pronta, falta a data de nascimento e ativar o serviço"],
+["doing","Login de cliente separado do acesso dos 2 sócios · tela do cliente pronta, falta o acesso dos sócios"],
 ["wait","Compra da passagem no site com Mercado Pago (Pix, cartão, boleto) · aguardando a conta dos sócios"],
 ["wait","Confirmação automática do pagamento e registro da compra · depende do Mercado Pago"],
-["todo","Termos de uso e política de privacidade (LGPD)"]]],
+["doing","Termos de uso e política de privacidade (LGPD) · privacidade publicada, faltam os termos"]]],
 ["6 · Painel dos sócios","Tudo da empresa em um lugar",[
 ["todo","Dashboard: faturamento, despesas, lucro, clientes, passagens vendidas"],
 ["todo","Financeiro: entradas, saídas, custos fixos, impostos, investimentos, a receber"],
@@ -132,15 +132,15 @@ const F=[
 ["todo","Lucro de cada viagem e histórico de viagens realizadas"]]],
 ["8 · Extras e entrega","Para fechar o projeto",[
 ["todo","Prompts de pesquisa no ChatGPT para o site"],
-["doing","Domínio agenciafamaturismo.com.br definido · falta hospedagem, e-mail e SEO"],
+["wait","Domínio agenciafamaturismo.com.br · site publicado no Netlify, aguardando o Luis trocar o DNS"],
 ["todo","Rastreamento de anúncios (Meta Pixel e Google Analytics)"],
 ["todo","Testes completos e treinamento dos sócios"]]]];
-const NEXT=["Fase 1 · Identidade 08 completa","Montar a versão horizontal da logo para o site, os arquivos finais e o manual. Todo o resto usa essa base."];
-const lab={done:"Concluído",doing:"Em andamento",todo:"A fazer",wait:"Aguardando sócios"};
+const NEXT=["Fase 3 · Conteúdo e Instagram","Fazer os modelos de carrossel, “Últimas vagas”, “Promoção” e “Lançamento”. Lembrete: falta o dashboard dos sócios (fase 6). O site fica pausado até o retorno do Luis sobre o domínio."];
+const lab={done:"Concluído",doing:"Em andamento",todo:"A fazer",wait:"Aguardando"};
 const all=F.flatMap(f=>f[2]);const n=s=>all.filter(i=>i[0]===s).length;
 const p=Math.round((n("done")+n("doing")*.5)/all.length*100);
 document.getElementById("ring").style.setProperty("--p",p);document.getElementById("pct").textContent=p+"%";
-document.getElementById("stats").innerHTML=`<span><i class="dot" style="background:#2E9E6B"></i><b>${n("done")}</b> concluídas</span><span><i class="dot" style="background:var(--coral)"></i><b>${n("doing")}</b> em andamento</span><span><i class="dot" style="background:#E0B43C"></i><b>${n("wait")}</b> aguardando sócios</span><span><i class="dot" style="background:#9FB0C2"></i><b>${n("todo")}</b> a fazer</span>`;
+document.getElementById("stats").innerHTML=`<span><i class="dot" style="background:#2E9E6B"></i><b>${n("done")}</b> concluídas</span><span><i class="dot" style="background:var(--coral)"></i><b>${n("doing")}</b> em andamento</span><span><i class="dot" style="background:#E0B43C"></i><b>${n("wait")}</b> aguardando</span><span><i class="dot" style="background:#9FB0C2"></i><b>${n("todo")}</b> a fazer</span>`;
 document.getElementById("nextT").textContent=NEXT[0];document.getElementById("nextD").textContent=NEXT[1];
 let f="all";
 const draw=()=>{document.getElementById("grid").innerHTML=F.map(([t,s,it])=>{const d=it.filter(i=>i[0]==="done").length+it.filter(i=>i[0]==="doing").length*.5;const q=Math.round(d/it.length*100);const vis=it.filter(i=>f==="all"||i[0]===f);if(!vis.length)return"";
