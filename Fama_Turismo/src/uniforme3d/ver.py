@@ -7,5 +7,5 @@ o2=o.copy();s.collection.objects.link(o2);o.location.x=-4.4;o2.location.x=4.4;o2
 l=bpy.data.lights.new('l','AREA');l.size=6;l.energy=2600;lo=bpy.data.objects.new('l',l);lo.location=(-9,-14,8);s.collection.objects.link(lo)
 from mathutils import Vector
 lo.rotation_euler=(Vector((0,0,-4))-lo.location).to_track_quat('-Z','Y').to_euler()
-c=bpy.data.cameras.new('c');c.type='ORTHO';c.ortho_scale=17;co=bpy.data.objects.new('c',c);co.location=(0,-40,-3.7);co.rotation_euler=(math.pi/2,0,0);s.collection.objects.link(co);s.camera=co
+c=bpy.data.cameras.new('c');c.type='ORTHO';c.ortho_scale=18;co=bpy.data.objects.new('c',c);co.location=(0,-40,-3.9);co.rotation_euler=(math.pi/2,0,0);s.collection.objects.link(co);s.camera=co
 s.render.resolution_x=1300;s.render.resolution_y=640;s.render.filepath=sys.argv[2];s.view_settings.view_transform='Standard';bpy.ops.render.render(write_still=True)

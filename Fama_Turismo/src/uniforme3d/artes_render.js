@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),fs=require('fs');const J=JSON.parse(fs.readFileSync(process.argv[2]+'/jobs.json'));let k=0;
+(async()=>{const b=await chromium.launch();await Promise.all([0,1,2].map(async()=>{while(k<J.length){const j=J[k++],s=fs.readFileSync(j.p+'.svg','utf8'),css='<style>*{margin:0}svg{display:block}@page{size:'+j.w+'mm '+j.h+'mm;margin:0}</style>';
+if(j.pdf){const p=await b.newPage();await p.setContent(css+s);await p.pdf({path:j.p+'.pdf',width:j.w+'mm',height:j.h+'mm',printBackground:true,pageRanges:'1'});await p.close()}
+const c=await b.newContext({viewport:{width:Math.round(j.w),height:Math.round(j.h)},deviceScaleFactor:j.px}),p=await c.newPage();await p.setContent(css+s.replace(/width="[^"]+" height="[^"]+"/,'style="width:100vw;height:100vh"'));await p.screenshot({path:j.p+'.png',omitBackground:true});await c.close()}}));await b.close()})()

@@ -18,8 +18,8 @@ Comece pelo Manual_Identidade_Visual_Fama_Turismo.pdf: ele explica como usar tud
 04_Grafismos       padrão (pattern) de fundo, rastro pontilhado com avião, ícones de "incluso".
 05_Plotagem_Onibus laterais, frente e traseira em escala 1:10 (SVG/PDF), mais a prancha A3 para a gráfica.
 06_Papelaria_e_Identificacao  cartão de visita, papel timbrado, assinatura de e-mail,
-                   crachás (guia, coordenador, equipe), pulseira e etiqueta de mala.
-07_Uniforme        camisa da equipe: arte em tamanho real para a gráfica, mockups em 4 cores e prancha A3.
+                   pulseira e etiqueta de mala.
+07_Uniforme        polo da equipe, camiseta de passeio, crachás e cordão: fotos, ficha técnica A3 e artes em tamanho real (Para_a_grafica).
 08_Fontes          Plus Jakarta Sans e Inter (gratuitas, licença OFL).
 
 CORES
