@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { VIAGENS, porSlug, disponiveis } from "@/lib/viagens";
+import { VIAGENS, porSlug, disponiveis, emBreve } from "@/lib/viagens";
+import { legenda } from "@/lib/legendas";
 import { Galeria } from "@/components/Galeria";
+import { Cabeca } from "@/components/Cabeca";
+import { Contagem } from "@/components/Contagem";
+import { Destino } from "@/components/Destino";
 import { Reserva } from "@/components/Reserva";
 import { CardViagem } from "@/components/CardViagem";
 import { Icone } from "@/components/Icones";
@@ -24,26 +28,29 @@ export default async function PaginaViagem({ params }: { params: Promise<{ slug:
   if (!v) notFound();
   const outras = disponiveis().filter((x) => x.slug !== v.slug);
   const disp = v.status === "disponivel";
+  const breve = emBreve();
+  const k = breve.findIndex((x) => x.slug === v.slug);
+  const proximos = disp ? [] : [1, 2, 3].map((n) => breve[(k + n) % breve.length]);
   const faq = faqViagem(v);
   const guia = guiaDaViagem(v.slug);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdViagem(v))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdFaq(faq))} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdMigalha([["Início", "/"], [disp ? "Viagens" : "Em breve", disp ? "/#viagens" : "/#em-breve"], [v.titulo, `/viagens/${v.slug}/`]]))} />
-      <div className="wrap via__topo">
-        <nav className="migalha" aria-label="Você está em"><a href="/">Início</a> / <a href={disp ? "/#viagens" : "/#em-breve"}>{disp ? "Viagens" : "Em breve"}</a> / <span>{v.curto}</span></nav>
-        <span className="kicker">{v.tipo} · {v.estado}{v.selo ? ` · ${v.selo}` : ""}</span>
-        <h1 className="via__h1">{v.titulo}</h1>
-        <p className="via__dest">{v.destaque}</p>
-      </div>
-      <div className="wrap"><Galeria fotos={v.fotos} titulo={v.titulo} ilustrativas={v.ilustrativas} /></div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdMigalha([["Início", "/"], disp ? ["Viagens", "/viagens/"] : ["Destinos", "/destinos/"], [v.titulo, `/viagens/${v.slug}/`]]))} />
+      <Cabeca foto={v.fotos[0]} legenda={legenda(v.fotos[0])} atual={v.curto} pai={disp ? ["Viagens", "/viagens/"] : ["Destinos", "/destinos/"]} titulo={v.titulo} texto={v.destaque}>
+        <div className="cabeca__info">
+          <span>{v.tipo}, {v.estado}</span>
+          {disp ? <><span>{v.dataTexto}</span><Contagem data={v.dataIda!} />{v.selo && <span className="on">{v.selo}</span>}</> : <span className="on">Em breve</span>}
+        </div>
+      </Cabeca>
 
-      <div className="wrap via">
+      <div className={`wrap via ${disp ? "" : "via--solo"}`}>
         <div className="via__conteudo">
           <section>
             <h2>Sobre a viagem</h2>
             {v.descricao.map((p) => <p key={p}>{p}</p>)}
+            {v.fotos.length > 1 && <Galeria fotos={v.fotos} titulo={v.titulo} />}
           </section>
 
           {disp ? (
@@ -70,9 +77,15 @@ export default async function PaginaViagem({ params }: { params: Promise<{ slug:
               <section>
                 <h2>Informações importantes</h2>
                 <ul className="lista">{v.informacoes!.map((i) => <li key={i}>{i}</li>)}</ul>
+                <a className="seta" href="/monte-sua-mala/">Monte sua mala para esta viagem</a>
               </section>
             </>
           ) : (
+            <>
+            <section>
+              <h2>O que conhecer</h2>
+              <div className="pontos">{v.pontos!.map((p) => <div key={p.nome}><Icone nome="embarque" size={26} /><h3>{p.nome}</h3><p>{p.texto}</p></div>)}</div>
+            </section>
             <section className="aviso">
               <h2>Datas e preços em breve</h2>
               <p>Estamos preparando esta viagem. Deixe seu nome na lista e avisamos você primeiro quando abrirem as vendas.</p>
@@ -81,6 +94,7 @@ export default async function PaginaViagem({ params }: { params: Promise<{ slug:
                 <a className="btn btn--linha btn--lg" href={waGuia(`Olá! Tenho uma dúvida sobre a futura viagem para *${v.titulo}*.`)} target="_blank" rel="noopener">Falar com o guia</a>
               </div>
             </section>
+            </>
           )}
 
           <section>
@@ -99,6 +113,9 @@ export default async function PaginaViagem({ params }: { params: Promise<{ slug:
         </div>
       )}
 
+      {proximos.length > 0 && (
+        <section className="secao"><div className="wrap"><div className="titulo"><h2>Mais destinos em breve</h2></div><div className="mosaico mosaico--igual">{proximos.map((x) => <Destino key={x.slug} v={x} />)}</div></div></section>
+      )}
       {outras.length > 0 && (
         <section className="secao secao--nevoa">
           <div className="wrap">

@@ -1,24 +1,32 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { CONTATO, waSac, waGuia } from "@/lib/contato";
+import { logadoNesteAparelho, TOKEN_DO_EMAIL } from "@/lib/conta";
 import { Icone } from "./Icones";
 
 const NAV = [
-  ["Viagens", "/#viagens"],
-  ["Em breve", "/#em-breve"],
-  ["Destinos", "/#mapa"],
-  ["Como funciona", "/#como-funciona"],
-  ["Dúvidas", "/#duvidas"],
-  ["Contato", "/#contato"],
+  ["Viagens", "/viagens/"],
+  ["Destinos", "/destinos/"],
+  ["Como funciona", "/como-funciona/"],
+  ["Monte sua mala", "/monte-sua-mala/"],
+  ["Guias", "/guias/"],
+  ["Dúvidas", "/duvidas/"],
+  ["Contato", "/contato/"],
 ];
 
 export function Header() {
   const [aberto, setAberto] = useState(false);
   const [rolou, setRolou] = useState(false);
+  const [logado, setLogado] = useState(false);
+  const rota = usePathname();
   useEffect(() => {
-    const f = () => setRolou(window.scrollY > 10);
+    // Links dos e-mails da conta caem na página inicial: levamos para a tela de login terminar o processo.
+    if (TOKEN_DO_EMAIL.test(window.location.hash) && !window.location.pathname.startsWith("/entrar")) { window.location.replace("/entrar/" + window.location.hash); return; }
+    setLogado(logadoNesteAparelho());
+    const f = () => setRolou(window.scrollY > 40);
     f(); window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
@@ -34,16 +42,17 @@ export function Header() {
           </div>
         </div>
       </div>
-      <header className={`header ${rolou ? "header--rolou" : ""}`}>
+      <header className={`header ${rolou || aberto ? "header--solido" : ""}`}>
         <div className="wrap header__in">
-          <Link href="/" aria-label="Fama Turismo, página inicial"><Logo altura={52} /></Link>
-          <nav className={`nav ${aberto ? "nav--aberto" : ""}`} onClick={() => setAberto(false)}>
-            {NAV.map(([t, h]) => <a key={h} href={h}>{t}</a>)}
+          <Link href="/" aria-label="Fama Turismo, página inicial" className="header__logo"><Logo altura={52} /><Logo negativo altura={52} /></Link>
+          <nav className={`nav ${aberto ? "nav--aberto" : ""}`} aria-label="Principal" onClick={() => setAberto(false)}>
+            {NAV.map(([t, h]) => <a key={h} href={h} aria-current={rota?.startsWith(h) || rota === h.slice(0, -1) ? "page" : undefined}>{t}</a>)}
+            <a className="nav__conta" href={logado ? "/conta/" : "/entrar/"}><Icone nome="coordenador" a="currentColor" b="currentColor" size={20} />{logado ? "Minha conta" : "Entrar"}</a>
             <a className="btn btn--coral nav__cta" href={waSac("Olá! Quero saber das próximas viagens da Fama Turismo.")} target="_blank" rel="noopener">
               <Icone nome="whatsapp" a="#fff" b="#fff" size={20} />Fale conosco
             </a>
           </nav>
-          <button className="burger" aria-label="Abrir menu" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
+          <button className="burger" aria-label={aberto ? "Fechar menu" : "Abrir menu"} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
             <span /><span /><span />
           </button>
         </div>

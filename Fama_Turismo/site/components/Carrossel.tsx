@@ -2,7 +2,9 @@
 import { useEffect, useState } from "react";
 import { Viagem, brl } from "@/lib/viagens";
 import { Icone } from "./Icones";
+import { legenda } from "@/lib/legendas";
 import { Foto } from "./Foto";
+import { Contagem } from "./Contagem";
 
 export function Carrossel({ viagens }: { viagens: Viagem[] }) {
   const [i, setI] = useState(0);
@@ -22,22 +24,28 @@ export function Carrossel({ viagens }: { viagens: Viagem[] }) {
     return () => clearTimeout(t);
   }, [i, pausa, n]);
   return (
-    <section className="hero" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} aria-roledescription="carrossel">
+    <section className="topo hero" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} aria-roledescription="carrossel">
       {viagens.map((v, k) => (
         <div key={v.slug} className={`hero__slide ${k === i ? "on" : ""}`} aria-hidden={k !== i}>
           {(k === 0 || demais || k === i) && <Foto src={v.fotos[0]} alt="" className="hero__img" prioridade={k === 0} />}
           <div className="hero__grad" />
           <div className="wrap hero__in">
-            <span className="hero__kick">{v.tipo} · {v.estado}</span>
-            <h1>{v.titulo}</h1>
-            <p>{v.destaque}</p>
-            <div className="hero__meta">
-              <span><Icone nome="data" a="#fff" b="#E77B59" size={22} />{v.dataTexto}</span>
-              <span><Icone nome="embarque" a="#fff" b="#E77B59" size={22} />Saindo de Salvador</span>
+            <div className="hero__txt">
+              <span className="hero__kick">{v.tipo} · {v.estado}</span>
+              <h1>{v.titulo}</h1>
+              <p>{v.destaque}</p>
             </div>
-            <div className="hero__acoes">
-              <div className="hero__preco"><small>{v.precoRotulo}</small><span>R$ <b>{brl(v.precoDesde!)}</b></span></div>
-              <a className="btn btn--coral btn--lg" href={`/viagens/${v.slug}`} tabIndex={k === i ? 0 : -1}>Ver viagem e reservar</a>
+            <div className="bilhete">
+              <div className="bilhete__corpo">
+                <div className="bilhete__rota"><b>Salvador</b><i /><b>{v.curto}</b></div>
+                <span><Icone nome="data" size={24} />{v.dataTexto}</span>
+                <span><Icone nome="embarque" size={24} />Saindo de Salvador</span>
+              </div>
+              <div className="bilhete__canhoto">
+                <div className="hero__preco"><small>{v.precoRotulo}</small><span>R$ <b>{brl(v.precoDesde!)}</b></span></div>
+                <Contagem data={v.dataIda!} />
+                <a className="btn btn--coral btn--lg btn--full" href={`/viagens/${v.slug}/`} tabIndex={k === i ? 0 : -1}>Ver viagem e reservar</a>
+              </div>
             </div>
           </div>
         </div>
@@ -46,12 +54,13 @@ export function Carrossel({ viagens }: { viagens: Viagem[] }) {
         <button aria-label="Anterior" onClick={() => setI((i - 1 + n) % n)}>‹</button>
         {viagens.map((v, k) => (
           <button key={v.slug} className={`hero__dot ${k === i ? "on" : ""}`} aria-label={v.curto} onClick={() => setI(k)}>
+            {demais && <Foto src={v.fotos[0]} alt="" sizes="96px" />}
             <span>{v.curto}</span>
           </button>
         ))}
         <button aria-label="Próxima" onClick={() => setI((i + 1) % n)}>›</button>
       </div>
-      {viagens[i].ilustrativas && <span className="hero__ilu">Fotos ilustrativas</span>}
+      <span className="legenda">{legenda(viagens[i].fotos[0])}</span>
     </section>
   );
 }

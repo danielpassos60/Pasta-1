@@ -40,8 +40,8 @@ export function Mapa({ viagens }: { viagens: Viagem[] }) {
           <h3>{v.titulo} <small>{v.estado}</small></h3>
           <p>{v.destaque}</p>
           {v.status === "disponivel"
-            ? <a className="btn btn--coral" href={`/viagens/${v.slug}`}>{v.dataTexto} · R$ {brl(v.precoDesde!)}</a>
-            : <a className="btn btn--marinho" href={`/viagens/${v.slug}`}>Ver destino</a>}
+            ? <a className="btn btn--coral" href={`/viagens/${v.slug}/`}>{v.dataTexto} · R$ {brl(v.precoDesde!)}</a>
+            : <a className="btn btn--marinho" href={`/viagens/${v.slug}/`}>Ver destino</a>}
         </div>
         <ul className="mapa__lista">
           {viagens.map((x) => (

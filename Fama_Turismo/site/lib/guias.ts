@@ -19,7 +19,7 @@ export const GUIAS: Guia[] = [
     viagem: "canions-do-xingo-piranhas",
     titulo: "Cânions do Xingó saindo de Salvador: guia completo",
     resumo: "Como ir aos Cânions do Xingó e a Piranhas saindo de Salvador, o que fazer, quando ir, o que levar e quanto custa a excursão.",
-    foto: "/fotos/lagoa.jpg",
+    foto: "/fotos/rio-sao-francisco.jpg",
     atualizado: "2026-12-23",
     secoes: [
       {
@@ -63,7 +63,7 @@ export const GUIAS: Guia[] = [
     viagem: "praia-do-saco-lagoa-dos-tambaquis",
     titulo: "Praia do Saco (SE): bate-volta saindo de Salvador",
     resumo: "Guia da Praia do Saco, no litoral sul de Sergipe: como é a praia, o que fazer, o que levar e o bate-volta saindo de Salvador.",
-    foto: "/fotos/coqueiro.jpg",
+    foto: "/fotos/litoral-coqueiral.jpg",
     atualizado: "2026-12-23",
     secoes: [
       {

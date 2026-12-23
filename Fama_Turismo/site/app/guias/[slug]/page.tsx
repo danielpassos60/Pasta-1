@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GUIAS, guiaPorSlug } from "@/lib/guias";
 import { porSlug, brl } from "@/lib/viagens";
+import { legenda } from "@/lib/legendas";
 import { Foto } from "@/components/Foto";
 import { CardViagem } from "@/components/CardViagem";
 import { SITE, ld, jsonLdFaq, jsonLdMigalha } from "@/lib/seo";
@@ -35,7 +36,7 @@ export default async function PaginaGuia({ params }: { params: Promise<{ slug: s
         <span className="kicker">Guia de viagem · {v.estado}</span>
         <h1 className="via__h1">{g.titulo}</h1>
         <p className="via__dest">{g.resumo}</p>
-        <div className="guia__foto"><Foto src={g.foto} alt={v.titulo} prioridade sizes="(max-width: 860px) 100vw, 820px" />{v.ilustrativas && <span className="galeria__ilu">Foto ilustrativa</span>}</div>
+        <div className="guia__foto"><Foto src={g.foto} alt={v.titulo} prioridade sizes="(max-width: 860px) 100vw, 820px" /><span className="legenda">{legenda(g.foto)}</span></div>
         {g.secoes.map((s) => (
           <section key={s.titulo}>
             <h2>{s.titulo}</h2>
@@ -49,7 +50,7 @@ export default async function PaginaGuia({ params }: { params: Promise<{ slug: s
               <h2>{v.titulo}</h2>
               <p>{v.dataTexto} · a partir de <b>R$ {brl(v.precoDesde!)}</b> {v.precoRotulo}</p>
             </div>
-            <a className="btn btn--coral btn--lg" href={`/viagens/${v.slug}`}>Ver viagem e reservar</a>
+            <a className="btn btn--coral btn--lg" href={`/viagens/${v.slug}/`}>Ver viagem e reservar</a>
           </aside>
         )}
         <section>

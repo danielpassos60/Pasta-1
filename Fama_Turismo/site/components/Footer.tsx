@@ -14,9 +14,20 @@ export function Footer() {
         </div>
         <div>
           <h2>Viagens</h2>
-          {disponiveis().map((v) => <a key={v.slug} href={`/viagens/${v.slug}`}>{v.titulo}</a>)}
+          {disponiveis().map((v) => <a key={v.slug} href={`/viagens/${v.slug}/`}>{v.titulo}</a>)}
+          <a href="/viagens/">Todas as viagens</a>
           <a href="/#em-breve">Próximos destinos</a>
+          <a href="/destinos/">Destinos no mapa</a>
+        </div>
+        <div>
+          <h2>A Fama</h2>
+          <a href="/sobre/">Sobre a agência</a>
+          <a href="/como-funciona/">Como funciona</a>
+          <a href="/monte-sua-mala/">Monte sua mala</a>
           <a href="/guias/">Guias de viagem</a>
+          <a href="/duvidas/">Dúvidas frequentes</a>
+          <a href="/entrar/">Entrar ou criar conta</a>
+          <a href="/privacidade/">Política de privacidade</a>
         </div>
         <div>
           <h2>Atendimento</h2>

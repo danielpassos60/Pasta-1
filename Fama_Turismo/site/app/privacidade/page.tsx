@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { CONTATO } from "@/lib/contato";
+
+export const metadata: Metadata = {
+  title: "Política de privacidade",
+  description: "Quais dados a Fama Turismo guarda no site, para que servem e como pedir a exclusão.",
+  alternates: { canonical: "/privacidade/" },
+};
+
+export default function Privacidade() {
+  return (
+    <article className="wrap wrap--estreito prosa prosa--pag">
+      <h1>Política de privacidade</h1>
+      <p>Esta página explica quais dados o site da Fama Turismo guarda e o que fazemos com eles.</p>
+      <h2>Se você só visita o site</h2>
+      <p>Não pedimos cadastro. A lista da página Monte sua mala fica salva apenas no seu aparelho.</p>
+      <h2>Se você cria uma conta</h2>
+      <p>Guardamos seu nome, e-mail e WhatsApp para identificar você no atendimento. A senha é protegida: ninguém da Fama consegue ver. As contas ficam no serviço de login da Netlify, empresa que hospeda o site, e um cookie mantém você conectado.</p>
+      <h2>Se você fala com a gente pelo WhatsApp</h2>
+      <p>O formulário de contato só monta a mensagem e abre o WhatsApp. O texto não fica guardado no site.</p>
+      <h2>Seus direitos</h2>
+      <p>Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para ver, corrigir ou apagar seus dados. Escreva para <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>.</p>
+      <h2>Responsável pelos dados</h2>
+      <p>{CONTATO.razao}, CNPJ {CONTATO.cnpj}.</p>
+    </article>
+  );
+}

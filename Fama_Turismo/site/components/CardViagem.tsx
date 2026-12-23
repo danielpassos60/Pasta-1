@@ -34,20 +34,3 @@ export function CardViagem({ v }: { v: Viagem }) {
     </a>
   );
 }
-
-export function CardEmBreve({ v, wa }: { v: Viagem; wa: string }) {
-  return (
-    <div className="eb">
-      <Foto src={v.fotos[0]} alt={v.titulo} sizes="(max-width: 720px) 100vw, 300px" />
-      <div className="eb__grad" />
-      <div className="eb__txt">
-        <span className="eb__estado">{v.estado}</span>
-        <h3>{v.titulo}</h3>
-        <p>{v.destaque}</p>
-        <a className="btn btn--branco btn--sm" href={wa} target="_blank" rel="noopener">
-          <Icone nome="whatsapp" a="#142A43" b="#E77B59" size={18} />Quero ser avisado
-        </a>
-      </div>
-    </div>
-  );
-}
