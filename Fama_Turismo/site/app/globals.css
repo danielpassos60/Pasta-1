@@ -231,8 +231,8 @@ body:has(.topo) .header:not(.header--solido) .burger span { background: #fff; }
 .footer__base { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid rgba(255, 255, 255, .12); padding: 22px 0 30px; font-size: 13px; color: #A9B9C9; }
 .footer__base b { color: #fff; }
 
-/* whatsapp flutuante */
-.wf { position: fixed; right: 22px; bottom: 22px; z-index: 60; }
+/* whatsapp flutuante: 62px acima por causa do selo da Netlify (plano grátis) no canto */
+.wf { position: fixed; right: 22px; bottom:calc(22px + 62px); z-index: 60; }
 .wf__btn { width: 62px; height: 62px; border-radius: 50%; border: 0; background: #25D366; display: grid; place-items: center; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .35); }
 .wf__menu { position: absolute; right: 0; bottom: 76px; width: 300px; background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 24px 60px -16px rgba(20, 42, 67, .45); opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s; }
 .wf--aberto .wf__menu { opacity: 1; transform: none; pointer-events: auto; }

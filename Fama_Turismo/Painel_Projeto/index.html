@@ -115,7 +115,7 @@ const F=[
 ["done","Botões de WhatsApp com mensagem automática por viagem"]]],
 ["5 · Contas e pagamento","Cadastro, login e Mercado Pago",[
 ["doing","Cadastro com e-mail, senha e data de nascimento · ativado, falta testar uma conta de cliente"],
-["doing","Login de cliente separado do acesso dos 2 sócios · conta do Daniel criada, faltam as dos sócios"],
+["doing","Login de cliente separado do acesso dos 2 sócios · conta do Daniel testada, faltam as dos 2 sócios"],
 ["wait","Compra da passagem no site com Mercado Pago (Pix, cartão, boleto) · aguardando a conta dos sócios"],
 ["wait","Confirmação automática do pagamento e registro da compra · depende do Mercado Pago"],
 ["done","Termos de uso e política de privacidade (LGPD)"]]],
@@ -136,7 +136,7 @@ const F=[
 ["done","Domínio novo famaturismooficial.com.br, no ar com cadeado de segurança"],
 ["todo","Rastreamento de anúncios (Meta Pixel e Google Analytics)"],
 ["doing","Testes completos e treinamento dos sócios · guia pronto, falta fazer o treino com eles"]]]];
-const NEXT=["Site no ar em famaturismooficial.com.br","A arte do ônibus e a papelaria já estão com o endereço novo. A seguir: testar o login, criar o acesso dos sócios, rastreamento de anúncios e o treino com os sócios, com o guia já pronto."];
+const NEXT=["Site no ar em famaturismooficial.com.br","A arte do ônibus e a papelaria já estão com o endereço novo. Login do painel testado. A seguir: criar o acesso dos sócios, rastreamento de anúncios e o treino com os sócios, com o guia já pronto."];
 const lab={done:"Concluído",doing:"Em andamento",todo:"A fazer",wait:"Aguardando"};
 const all=F.flatMap(f=>f[2]);const n=s=>all.filter(i=>i[0]===s).length;
 const p=Math.round((n("done")+n("doing")*.5)/all.length*100);
