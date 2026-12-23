@@ -26,10 +26,10 @@ header{background:linear-gradient(#0B1B2D99,#0B1B2D22 45%,#0B1B2Ddd),url(02_Carr
 nav{position:sticky;top:0;z-index:2;background:#142A43;overflow-x:auto;display:flex;gap:4px;padding:8px 16px}nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;white-space:nowrap;border-radius:8px;flex:none}nav a:hover{background:#ffffff22}
 section{max-width:1200px;margin:auto;padding:52px 20px 8px}h2{font-size:32px}section>p{color:var(--sub);margin:8px 0 0}article{padding:28px 0;border-bottom:1px solid var(--ln)}h3{font-size:20px;margin-bottom:14px}
 .t{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.t img{height:min(430px,96vw);width:auto;flex:none;scroll-snap-align:start;border-radius:10px;background:var(--ln)}
-.t img[src*=previa]{height:auto;width:min(420px,100%)}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 12px;max-width:66ch}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px 28px}.g article{display:flex;flex-direction:column}.g img{width:100%;height:auto;border-radius:10px;background:var(--ln)}.g pre{font-size:15px;flex:1}.g button{align-self:start}button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:#E77B59;color:#142A43;cursor:pointer}:focus-visible{outline:3px solid #E77B59;outline-offset:2px}button:focus-visible{outline-color:var(--ink)}</style></head><body>
+.t img[src*=previa]{height:auto;width:min(420px,100%)}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 12px;max-width:66ch}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px 28px}.g article{display:flex;flex-direction:column}.g video{width:100%;height:auto;border-radius:10px;background:#142A43}.g img{width:100%;height:auto;border-radius:10px;background:var(--ln)}.g pre{font-size:15px;flex:1}.g button{align-self:start}button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:#E77B59;color:#142A43;cursor:pointer}:focus-visible{outline:3px solid #E77B59;outline-offset:2px}button:focus-visible{outline-color:var(--ink)}</style></head><body>
 <header><div><h1>Instagram da Fama Turismo</h1><p>Para salvar no celular, segure o dedo na imagem. No computador, clique com o botão direito. Copie a legenda no botão de cada post.</p></div></header>
 <nav aria-label="Seções">'''
-H+=''.join(f'<a href="#{i}">{n}</a>' for i,n in [(x[0],x[1]) for x in S]+[('variados','40 posts variados'),('vendas','10 posts de vendas')])+'</nav><main>'
+H+=''.join(f'<a href="#{i}">{n}</a>' for i,n in [(x[0],x[1]) for x in S]+[('variados','40 posts variados'),('vendas','10 posts de vendas'),('videos','8 vídeos')])+'</nav><main>'
 for i,n,d,A in S:
     H+=f'<section id="{i}"><h2>{n}</h2><p>{d}</p>'
     for t,F,c in A:
@@ -43,5 +43,12 @@ for i,n,d,p in (('variados','40 posts variados','Dicas, enquetes, lugares, frase
         t,c=re.search(rf'\n\[{p[2:]} {k:02d} · ([^\]]+)\]\n(.*?)(?=\n\n\[|\n\n===|\Z)',K,re.S).groups()
         H+=f'<article><h3>{k:02d} · {t}</h3><img loading="lazy" src="{f}" width="1080" height="1350" alt="Post {k:02d}, {t}"><pre>{c.strip()}</pre><button>Copiar legenda</button></article>'
     H+='</div></section>'
+VD=os.path.dirname(R)+'/Videos_Instagram';os.makedirs(O+'/08_Videos',exist_ok=True)
+H+='<section id="videos"><h2>8 vídeos de 60 segundos</h2><p>Prontos para Reels, sem música. Para salvar, toque nos três pontinhos do vídeo e escolha baixar.</p><div class="g">'
+for f in sorted(glob.glob(VD+'/[1-8]_*.mp4')):
+    b=os.path.basename(f)[:-4];shutil.copy(f,O+'/08_Videos/');shutil.copy(f'{VD}/Capas/{b}.jpg',O+'/08_Videos/')
+    t,c=re.search(rf'\n\[({b[0]} · [^\]]+)\]\n(.*?)(?=\n\n\[|\Z)',open(VD+'/Legendas_videos.txt',encoding='utf-8').read(),re.S).groups()
+    H+=f'<article><h3>{t}</h3><video controls playsinline preload="none" poster="08_Videos/{b}.jpg" src="08_Videos/{b}.mp4" width="1080" height="1920" aria-label="Vídeo {t}"></video><pre>{c.strip()}</pre><button>Copiar legenda</button></article>'
+H+='</div></section>'
 H+='''</main><div style="height:60px"></div><script>{for(const b of document.querySelectorAll('button')){const t=b.textContent,p=b.previousElementSibling;b.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copiado'}catch(e){getSelection().selectAllChildren(p);b.textContent='Texto selecionado: copie'}setTimeout(()=>b.textContent=t,2000)}}}</script></body></html>'''
 open(O+'/index.html','w',encoding='utf-8').write(H);print(json.dumps([dict(**{'as':os.path.relpath(f,O),'path':f}) for f in sorted(glob.glob(O+'/**/*.*',recursive=True))]))

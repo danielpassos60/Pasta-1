@@ -104,7 +104,7 @@ const F=[
 ["done","Modelos de story, carrossel, “Últimas vagas”, “Promoção” e “Lançamento”"],
 ["done","Pacote de Instagram: posts de valores, 7 carrosséis, fotos com frase, capas de destaque, perfil, bio e legendas"],
 ["done","Posts do contrato (40 variados + 10 de vendas), com legendas"],
-["todo","Vídeos do contrato (8, de 60 segundos)"]]],
+["done","Vídeos do contrato (8, de 60 segundos)"]]],
 ["4 · Site: vitrine","Prioridade principal",[
 ["done","Página inicial com carrossel automático de fotos e campanhas"],
 ["done","Catálogo de viagens à venda, com preço, fotos e descrição"],
@@ -133,10 +133,10 @@ const F=[
 ["done","Lucro de cada viagem e histórico de viagens realizadas"]]],
 ["8 · Extras e entrega","Para fechar o projeto",[
 ["todo","Prompts de pesquisa no ChatGPT para o site"],
-["wait","Domínio agenciafamaturismo.com.br · site publicado no Netlify, aguardando o Luis trocar o DNS"],
+["wait","Domínio novo famaturismooficial.com.br · escolhido, falta registrar e apontar para o site"],
 ["todo","Rastreamento de anúncios (Meta Pixel e Google Analytics)"],
 ["todo","Testes completos e treinamento dos sócios"]]]];
-const NEXT=["Fase 3 · Conteúdo e Instagram","Os 50 posts do contrato estão prontos para aprovação. Falta dessa fase: os 8 vídeos de 60 segundos. Em paralelo: escolher o novo domínio e testar o login do painel dos sócios."];
+const NEXT=["Fase 3 concluída · Conteúdo e Instagram","Os 50 posts e os 8 vídeos do contrato estão prontos para aprovação. A seguir: cartões de viagem (10), globo do site, termos de uso, registrar o domínio famaturismooficial.com.br e testar o login do painel dos sócios."];
 const lab={done:"Concluído",doing:"Em andamento",todo:"A fazer",wait:"Aguardando"};
 const all=F.flatMap(f=>f[2]);const n=s=>all.filter(i=>i[0]===s).length;
 const p=Math.round((n("done")+n("doing")*.5)/all.length*100);

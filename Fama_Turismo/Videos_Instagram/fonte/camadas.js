@@ -1,0 +1,9 @@
+// Fotografa cada elemento de texto com fundo transparente (vira camada animada no render.py)
+const {chromium}=require('playwright'),fs=require('fs');const B=__dirname+'/build/';const J=JSON.parse(fs.readFileSync(B+'videos.json'));
+const L=J.flatMap(j=>j.cenas.map(c=>c.base));let k=0;
+(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});await Promise.all([0,1,2,3].map(async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});while(k<L.length){const f=L[k++];await p.goto('file://'+f+'.html');await p.evaluate(()=>document.fonts.ready);
+const E=await p.evaluate(()=>{const e=[...document.querySelectorAll('.el')];document.querySelectorAll('img').forEach(i=>{if(!i.naturalWidth)throw 'imagem '+i.src});return e.map(x=>{const r=x.getBoundingClientRect();return{x:r.left,y:r.top,w:r.width,h:r.height,d:+x.dataset.d,t:x.textContent.slice(0,30)}})});
+const o=[];for(let i=0;i<E.length;i++){const e=E[i];if(e.x<40||e.x+e.w>1040||e.y<330||e.y+e.h>1480)console.log('ATENÇÃO',f.split('/').pop(),e.t,Math.round(e.x),Math.round(e.y),Math.round(e.x+e.w),Math.round(e.y+e.h));
+await p.evaluate(i=>document.querySelectorAll('.el').forEach((x,j)=>x.style.visibility=i==j?'visible':'hidden'),i);const x=Math.max(0,Math.floor(e.x-36)),y=Math.max(0,Math.floor(e.y-30));const c={x,y,width:Math.min(1080-x,Math.ceil(e.w+72)),height:Math.min(1920-y,Math.ceil(e.h+66))};await p.screenshot({path:`${f}_${i}.png`,clip:c,omitBackground:true});o.push({png:`${f}_${i}.png`,x,y,d:e.d})}
+fs.writeFileSync(f+'.json',JSON.stringify(o))}}));
+const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+B+'fixos.html');await p.evaluate(()=>document.fonts.ready);for(const id of['logo','av','ilus'])await p.locator('#'+id).screenshot({path:B+id+'.png',omitBackground:true});await b.close();console.log(L.length+' cenas')})();

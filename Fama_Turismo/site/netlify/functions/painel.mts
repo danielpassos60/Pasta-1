@@ -11,9 +11,9 @@ type Colecao = Record<string, Doc>;
 type Conta = { id: string; email: string; app_metadata?: { roles?: string[] } };
 
 const VIAGENS_INICIAIS: Colecao = {
-  praiadosaco2027: { titulo: "Praia do Saco + Lagoa dos Tambaquis", curto: "Praia do Saco", preco: 175, ida: "2027-02-21", volta: "2027-02-21", lugares: null, status: "venda", embarque: "Terminal Rodoviário de Salvador", obs: "Casadinha (2 pessoas): R$ 300" },
-  xingo2027: { titulo: "Cânions do Xingó + Piranhas", curto: "Xingó", preco: 650, ida: "2027-03-11", volta: "2027-03-14", lugares: null, status: "venda", embarque: "", obs: "Crianças até 6 anos: R$ 50. Reserva: R$ 50" },
-  portoseguro2027: { titulo: "Porto Seguro + Eco Parque Arraial d'Ajuda", curto: "Porto Seguro", preco: 799, ida: "2027-04-29", volta: "2027-05-02", lugares: null, status: "venda", embarque: "", obs: "" },
+  praiadosaco2027: { titulo: "Praia do Saco + Lagoa dos Tambaquis", curto: "Praia do Saco", preco: 175, ida: "2027-02-21", volta: "2027-02-21", lugares: 42, status: "venda", embarque: "Terminal Rodoviário de Salvador", obs: "Casadinha (2 pessoas): R$ 300" },
+  xingo2027: { titulo: "Cânions do Xingó + Piranhas", curto: "Xingó", preco: 650, ida: "2027-03-11", volta: "2027-03-14", lugares: 42, status: "venda", embarque: "", obs: "Crianças até 6 anos: R$ 50. Reserva: R$ 50" },
+  portoseguro2027: { titulo: "Porto Seguro + Eco Parque Arraial d'Ajuda", curto: "Porto Seguro", preco: 799, ida: "2027-04-29", volta: "2027-05-02", lugares: 42, status: "venda", embarque: "", obs: "" },
 };
 
 const json = (corpo: unknown, status = 200) => Response.json(corpo, { status, headers: { "Cache-Control": "private, no-store" } });
