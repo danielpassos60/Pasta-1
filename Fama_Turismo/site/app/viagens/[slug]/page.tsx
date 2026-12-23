@@ -6,6 +6,8 @@ import { Reserva } from "@/components/Reserva";
 import { CardViagem } from "@/components/CardViagem";
 import { Icone } from "@/components/Icones";
 import { waSac, waGuia } from "@/lib/contato";
+import { ld, jsonLdViagem, jsonLdFaq, jsonLdMigalha, faqViagem } from "@/lib/seo";
+import { guiaDaViagem } from "@/lib/guias";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return VIAGENS.map((v) => ({ slug: v.slug })); }
@@ -13,7 +15,8 @@ export function generateStaticParams() { return VIAGENS.map((v) => ({ slug: v.sl
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const v = porSlug((await params).slug);
   if (!v) return {};
-  return { title: `${v.titulo} (${v.estado})`, description: v.destaque, openGraph: { images: [v.fotos[0]] } };
+  const desc = v.status === "disponivel" ? `${v.tipo} saindo de Salvador · ${v.dataTexto} · a partir de R$ ${v.precoDesde}. ${v.destaque}` : `${v.tipo} para ${v.curto} saindo de Salvador (em breve). ${v.destaque}`;
+  return { title: `${v.tipo} ${v.titulo} saindo de Salvador`, description: desc, alternates: { canonical: `/viagens/${v.slug}/` }, openGraph: { images: [v.fotos[0]] } };
 }
 
 export default async function PaginaViagem({ params }: { params: Promise<{ slug: string }> }) {
@@ -21,8 +24,13 @@ export default async function PaginaViagem({ params }: { params: Promise<{ slug:
   if (!v) notFound();
   const outras = disponiveis().filter((x) => x.slug !== v.slug);
   const disp = v.status === "disponivel";
+  const faq = faqViagem(v);
+  const guia = guiaDaViagem(v.slug);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdViagem(v))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdFaq(faq))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdMigalha([["Início", "/"], [disp ? "Viagens" : "Em breve", disp ? "/#viagens" : "/#em-breve"], [v.titulo, `/viagens/${v.slug}/`]]))} />
       <div className="wrap via__topo">
         <nav className="migalha" aria-label="Você está em"><a href="/">Início</a> / <a href={disp ? "/#viagens" : "/#em-breve"}>{disp ? "Viagens" : "Em breve"}</a> / <span>{v.curto}</span></nav>
         <span className="kicker">{v.tipo} · {v.estado}{v.selo ? ` · ${v.selo}` : ""}</span>
@@ -74,6 +82,12 @@ export default async function PaginaViagem({ params }: { params: Promise<{ slug:
               </div>
             </section>
           )}
+
+          <section>
+            <h2>Perguntas frequentes</h2>
+            <div className="faq">{faq.map(([p, r]) => <details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div>
+            {guia && <p className="via__guia">Quer saber mais sobre o destino? <a href={`/guias/${guia.slug}/`}>Leia o guia: {guia.titulo}</a></p>}
+          </section>
         </div>
         {disp && <Reserva v={v} />}
       </div>

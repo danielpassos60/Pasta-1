@@ -16,6 +16,7 @@ export function Footer() {
           <h2>Viagens</h2>
           {disponiveis().map((v) => <a key={v.slug} href={`/viagens/${v.slug}`}>{v.titulo}</a>)}
           <a href="/#em-breve">Próximos destinos</a>
+          <a href="/guias/">Guias de viagem</a>
         </div>
         <div>
           <h2>Atendimento</h2>

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsFlutuante } from "@/components/WhatsFlutuante";
+import { ld, jsonLdAgencia } from "@/lib/seo";
 
 const jakarta = localFont({
   src: [
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
   description: "Excursões e bate-voltas saindo de Salvador com ônibus confortável, guia local e coordenador. Xingó, Porto Seguro, Praia do Saco e muito mais. A experiência começa antes do embarque.",
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },
   openGraph: { type: "website", locale: "pt_BR", siteName: "Fama Turismo", images: ["/fotos/praia.jpg"] },
+  alternates: { canonical: "/" },
 };
 export const viewport: Viewport = { themeColor: "#142A43" };
 
@@ -38,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${jakarta.variable} ${inter.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdAgencia())} />
         <Header />
         <main>{children}</main>
         <Footer />

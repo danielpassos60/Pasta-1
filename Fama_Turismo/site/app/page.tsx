@@ -1,4 +1,5 @@
 import { Carrossel } from "@/components/Carrossel";
+import { ld, jsonLdFaq } from "@/lib/seo";
 import { CardViagem, CardEmBreve } from "@/components/CardViagem";
 import { Mapa } from "@/components/Mapa";
 import { Icone } from "@/components/Icones";
@@ -33,6 +34,7 @@ export default function Home() {
   const disp = disponiveis(), breve = emBreve();
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdFaq(FAQ as [string, string][]))} />
       <Carrossel viagens={disp} />
 
       <section className="faixa">

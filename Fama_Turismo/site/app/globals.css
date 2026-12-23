@@ -308,3 +308,21 @@ button { font: inherit; cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 .mapa__card .btn { white-space: normal; height: auto; min-height: 48px; padding: 12px 20px; text-align: center; }
+
+/* Guias de destino */
+.titulo h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin: 10px 0 12px; }
+.card__h { font-size: 21px; font-weight: 800; line-height: 1.25; }
+.guia { padding: 28px 0 72px; }
+.guia section { margin-top: 40px; }
+.guia h2 { font-size: clamp(24px, 3vw, 30px); font-weight: 800; margin-bottom: 12px; }
+.guia p { font-size: 17px; line-height: 1.7; margin-bottom: 12px; }
+.guia__foto { position: relative; margin-top: 28px; border-radius: 24px; overflow: hidden; aspect-ratio: 16/9; }
+.guia__foto img { width: 100%; height: 100%; object-fit: cover; }
+.guia__cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 44px; padding: 28px; border-radius: 24px; background: var(--marinho); color: #fff; }
+.guia__cta h2 { color: #fff; margin: 6px 0; }
+.guia__cta p { margin: 0; color: #DCE8F0; font-size: 16px; }
+.guia__cta b { color: #fff; }
+.guia__data { margin-top: 32px; color: var(--cinza); font-size: 14px !important; }
+.grade--1 { grid-template-columns: minmax(0, 420px); justify-content: center; }
+.via__guia { margin-top: 20px; }
+.via__guia a { color: var(--azul, #2864A5); font-weight: 600; text-decoration: underline; }
