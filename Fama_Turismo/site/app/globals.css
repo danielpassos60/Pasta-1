@@ -232,7 +232,7 @@ body:has(.topo) .header:not(.header--solido) .burger span { background: #fff; }
 .footer__base b { color: #fff; }
 
 /* whatsapp flutuante: 62px acima por causa do selo da Netlify (plano grátis) no canto */
-.wf { position: fixed; right: 22px; bottom:calc(22px + 62px); z-index: 60; }
+.wf { position: fixed; right: 22px; bottom: 84px; z-index: 60; }
 .wf__btn { width: 62px; height: 62px; border-radius: 50%; border: 0; background: #25D366; display: grid; place-items: center; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .35); }
 .wf__menu { position: absolute; right: 0; bottom: 76px; width: 300px; background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 24px 60px -16px rgba(20, 42, 67, .45); opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s; }
 .wf--aberto .wf__menu { opacity: 1; transform: none; pointer-events: auto; }
@@ -343,7 +343,7 @@ body:has(.topo) .header:not(.header--solido) .burger span { background: #fff; }
   .barra-mob { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; background: #fff; border-top: 1px solid var(--linha); padding: 10px 96px 10px 20px; justify-content: space-between; align-items: center; box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, .3); }
   .barra-mob small { display: block; font-size: 12px; color: var(--cinza); }
   .barra-mob b { font: 800 22px var(--t); color: var(--coral); }
-  .wf { bottom: 14px; right: 14px; }
+  .wf { bottom: 74px; right: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 .mapa__card .btn { white-space: normal; height: auto; min-height: 48px; padding: 12px 20px; text-align: center; }
