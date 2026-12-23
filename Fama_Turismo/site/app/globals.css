@@ -139,7 +139,16 @@ body:has(.topo) .header:not(.header--solido) .burger span { background: #fff; }
 /* mapa */
 .mapa { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
 .mapa__svg { width: 100%; height: auto; }
-.mapa__viz { fill: #E7EEF3; stroke: #fff; stroke-width: 1; }
+.mapa__viz { min-width: 0; }
+.mapa__abas { display: grid; grid-template-columns: 1fr 1fr; width: 220px; margin: 0 auto 16px; background: #fff; border-radius: 999px; padding: 4px; box-shadow: inset 0 0 0 1.5px var(--linha); }
+.mapa__abas button { height: 44px; border: 0; border-radius: 999px; background: none; color: var(--marinho); font: 700 15px var(--t); }
+.mapa__abas button[aria-pressed="true"] { background: var(--marinho); color: #fff; }
+.globo { position: relative; aspect-ratio: 1; border-radius: 24px; overflow: hidden; background: var(--marinho); }
+.globo__tela { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; font-family: var(--t); user-select: none; -webkit-user-select: none; }
+.globo__nota { position: absolute; inset: auto 24px 24px; margin: 0; text-align: center; color: #fff; font: 600 15px var(--t); }
+.globo__zoom { position: absolute; right: 14px; top: 14px; display: grid; gap: 8px; }
+.globo__zoom button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: #fff; color: var(--marinho); font: 700 22px/1 var(--t); }
+.globo__zoom button:hover { background: var(--nevoa); }
 .mapa__br { fill: #fff; stroke: #B9CADA; stroke-width: 1.4; }
 .mapa__rota { fill: none; stroke: #9FB5CA; stroke-width: 2; stroke-dasharray: .1 7; stroke-linecap: round; transition: stroke .2s; }
 .mapa__rota.disponivel { stroke: #F0A58C; }
@@ -154,6 +163,7 @@ body:has(.topo) .header:not(.header--solido) .burger span { background: #fff; }
 .mapa__pin.on circle:last-child { r: 9; }
 .mapa__card { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--sombra); }
 .mapa__card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; height: auto; }
+.mapa__foto { display: block; position: relative; }
 .mapa__card > div { padding: 22px 24px 8px; }
 .mapa__card h3 { font-size: 26px; font-weight: 800; margin: 10px 0 8px; }
 .mapa__card h3 small { font-size: 14px; color: var(--cinza); font-weight: 700; }

@@ -20,6 +20,15 @@ export function erroEmPortugues(e: unknown): string {
   return "Não conseguimos conectar agora. Confira sua internet e tente de novo.";
 }
 
+// Data de nascimento: conta é só para maiores de 18 (menor viaja na reserva do responsável).
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+export const limiteNascimento = () => { const d = new Date(); d.setFullYear(d.getFullYear() - 18); return iso(d); };
+export function erroNascimento(v: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v < "1900-01-01" || v > iso(new Date())) return "Confira a data de nascimento.";
+  if (v > limiteNascimento()) return "Para criar conta é preciso ter 18 anos. Menores viajam na reserva do responsável: fale com o SAC.";
+  return "";
+}
+
 // Só decide o que mostrar na tela. A permissão de verdade é conferida no servidor.
 export const ehSocio = (u: { roles?: string[]; appMetadata?: Record<string, unknown> } | null) =>
   Boolean(u && (u.roles ?? (u.appMetadata?.roles as string[] | undefined) ?? []).includes("socio"));

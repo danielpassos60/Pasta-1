@@ -45,7 +45,7 @@ export default function Home() {
           <div className="titulo">
             <span className="kicker">Para onde vamos</span>
             <h2>Saindo de Salvador para o Brasil</h2>
-            <p>Passe o mouse ou toque nos pontos para ver cada destino.</p>
+            <p>Gire o globo e toque nos pontos, ou escolha um destino na lista.</p>
           </div>
           <Mapa viagens={VIAGENS} />
         </div>

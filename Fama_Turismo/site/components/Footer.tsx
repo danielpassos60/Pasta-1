@@ -27,6 +27,7 @@ export function Footer() {
           <a href="/guias/">Guias de viagem</a>
           <a href="/duvidas/">Dúvidas frequentes</a>
           <a href="/entrar/">Entrar ou criar conta</a>
+          <a href="/termos/">Termos de uso</a>
           <a href="/privacidade/">Política de privacidade</a>
         </div>
         <div>

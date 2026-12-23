@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ehSocio, erroEmPortugues, identidade, logadoNesteAparelho, TOKEN_DO_EMAIL } from "@/lib/conta";
+import { ehSocio, erroEmPortugues, erroNascimento, identidade, logadoNesteAparelho, TOKEN_DO_EMAIL } from "@/lib/conta";
 
 type Modo = "entrar" | "criar" | "esqueci" | "nova-senha" | "convite";
 const TXT: Record<Modo, [string, string, string]> = {
@@ -43,12 +43,14 @@ export function Entrar() {
     e.preventDefault();
     const d = new FormData(e.currentTarget), g = (k: string) => String(d.get(k) ?? "");
     const email = g("email").trim(), senha = g("senha");
-    setErro(""); setAviso(""); setOcupado(true);
+    setErro(""); setAviso("");
+    if (modo === "criar") { const n = erroNascimento(g("nascimento")); if (n) { setErro(n); return; } }
+    setOcupado(true);
     try {
       const i = await identidade();
       if (modo === "entrar") { await i.login(email, senha); await irConta(); }
       else if (modo === "criar") {
-        await i.signup(email, senha, { full_name: g("nome").trim(), telefone: g("telefone").trim() });
+        await i.signup(email, senha, { full_name: g("nome").trim(), telefone: g("telefone").trim(), nascimento: g("nascimento") });
         if (logadoNesteAparelho()) await irConta();
         else { setModo("entrar"); setAviso(`Quase lá! Enviamos um link para ${email}. Toque nele para confirmar sua conta.`); }
       } else if (modo === "esqueci") {
@@ -78,6 +80,7 @@ export function Entrar() {
         {modo === "criar" && <>
           <label className="campo">Nome completo<input name="nome" autoComplete="name" required /></label>
           <label className="campo">WhatsApp<input name="telefone" type="tel" autoComplete="tel" placeholder="(71) 90000-0000" required /></label>
+          <label className="campo">Data de nascimento<input name="nascimento" type="date" autoComplete="bday" min="1900-01-01" required /></label>
         </>}
         {pedeEmail && <label className="campo">E-mail<input name="email" type="email" autoComplete="email" required /></label>}
         {pedeSenha && (
@@ -89,7 +92,7 @@ export function Entrar() {
             {senhaNova && <small id="dica-senha">Mínimo de 8 caracteres.</small>}
           </div>
         )}
-        {modo === "criar" && <label className="aceite"><input type="checkbox" required /><span>Li e aceito a <a href="/privacidade/">Política de privacidade</a>.</span></label>}
+        {modo === "criar" && <label className="aceite"><input type="checkbox" required /><span>Li e aceito os <a href="/termos/">Termos de uso</a> e a <a href="/privacidade/">Política de privacidade</a>.</span></label>}
         <button className="btn btn--coral btn--lg btn--full" disabled={ocupado}>{ocupado ? "Aguarde..." : botao}</button>
       </form>
       {modo === "entrar" && <button className="entrar__link" onClick={() => troca("esqueci")}>Esqueci a senha</button>}

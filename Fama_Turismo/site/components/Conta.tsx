@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { User } from "@netlify/identity";
-import { ehSocio, erroEmPortugues, identidade } from "@/lib/conta";
+import { ehSocio, erroEmPortugues, erroNascimento, identidade } from "@/lib/conta";
 import { Viagem } from "@/lib/viagens";
 import { waSac } from "@/lib/contato";
 import { Passagem } from "./Passagem";
@@ -20,12 +20,14 @@ export function Conta({ viagens }: { viagens: Viagem[] }) {
   const salvar = async (e: React.FormEvent<HTMLFormElement>, tipo: "dados" | "senha") => {
     e.preventDefault();
     const form = e.currentTarget, d = new FormData(form);
+    const nasc = String(d.get("nascimento") ?? ""), ruim = tipo === "dados" ? erroNascimento(nasc) : "";
+    if (ruim) { setNota({ ok: false, t: ruim }); return; }
     setOcupado(true); setNota(null);
     try {
       const i = await identidade();
       await i.hydrateSession();
       if (tipo === "dados") {
-        setU(await i.updateUser({ data: { full_name: String(d.get("nome")).trim(), telefone: String(d.get("telefone")).trim() } }));
+        setU(await i.updateUser({ data: { full_name: String(d.get("nome")).trim(), telefone: String(d.get("telefone")).trim(), nascimento: nasc } }));
         setNota({ ok: true, t: "Dados salvos." });
       } else {
         await i.updateUser({ password: String(d.get("senha")) }); form.reset();
@@ -55,6 +57,7 @@ export function Conta({ viagens }: { viagens: Viagem[] }) {
             <form className="form" onSubmit={(e) => salvar(e, "dados")}>
               <label className="campo">Nome completo<input name="nome" autoComplete="name" defaultValue={nome} required /></label>
               <label className="campo">WhatsApp<input name="telefone" type="tel" autoComplete="tel" defaultValue={dado(u, "telefone")} required /></label>
+              <label className="campo">Data de nascimento<input name="nascimento" type="date" autoComplete="bday" min="1900-01-01" defaultValue={dado(u, "nascimento")} required /></label>
               <button className="btn btn--marinho" disabled={ocupado}>Salvar dados</button>
             </form>
           </section>
