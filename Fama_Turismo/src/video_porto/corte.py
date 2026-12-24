@@ -23,7 +23,7 @@ C = [
  ("i16",1.0,4,.5,.5,1.3,1.0,1.06,"mar"),("r14",.6,2,.64,.62,1.6,1.25,1.15,"mar"),("i17",9.0,2,.42,.50,1.2,1.2,1.3,"mar"),("i21",32.0,2,.5,.5,1.2,1.0,1.05,"mar"),
  ("i21",40.0,2,.5,.5,1.2,1.0,1.05,"mar"),("r17",.8,2,.56,.56,1.6,1.25,1.15,"mar"),("r01",.5,2,.28,.34,1.6,1.0,1.05,"mar"),
  # Passarela do Álcool: fotos reais de Porto Seguro com movimento de câmera, depois vídeos ilustrativos
- ("p1",0,3,.74,.60,1,1.0,1.08,"noite"),("p2",0,3,.62,.50,1,1.0,1.08,"noite"),("p3",0,2,.52,.66,1,1.08,1.16,"noite"),("p4",0,2,.60,.72,1,1.06,1.14,"noite"),
+ ("p1",0,3,.82,.58,1,1.45,1.5,"noite"),("p2",0,3,.38,.66,1,1.35,1.42,"noite"),("p3",0,2,.30,.46,1,1.6,1.68,"noite"),("p2",0,2,.70,.82,1,1.45,1.55,"noite"),
  ("i22",3.0,2,.40,.46,1,1.0,1.05,"noite2"),("i23",13.0,2,.46,.46,1.2,1.0,1.05,"noite2"),("i24",2.6,2,.5,.5,1.3,1.0,1.05,"noite2"),("i20",.2,2,.5,.5,1,1.0,1.06,"noite2"),("i19",7.6,2,.46,.46,1,1.0,1.05,"noite2"),
  # recordação rápida
  ("i04",7.6,1,.5,.5,1.2,1.0,1.06,"fim"),("r16",1.0,1,.62,.62,1.6,1.25,1.2,"fim"),("i05",3.2,1,.5,.5,1,1.0,1.05,"fim"),("r08",12.0,1,.55,.55,1.6,1.0,1.05,"fim"),
@@ -46,9 +46,9 @@ def cor(x, bloco):  # um só tratamento: contraste leve e cor mais viva
     g = f.mean(2, keepdims=True); return (np.clip(g+(f-g)*s, 0, 1)*255).astype(np.uint8)
 def corte(k):
     n,ini,tp,x0,x1,vel,z0,z1,bl = C[k]; a,q,_,_ = tempos()[k]; N = q-a; p = fonte(n); foto = n[0]=="p"
-    if foto: ult = cv2.imread(p); ult = cv2.resize(ult,None,fx=2560/ult.shape[0],fy=2560/ult.shape[0],interpolation=cv2.INTER_AREA); w = ult.shape[1]; h = 2560
+    if foto: ult = cv2.imread(p); w = ult.shape[1]; h = ult.shape[0]
     else: ult = None; w,h = info(p)
-    alto = min(h, 2160 if w > h else 2560); lw = w if foto else round(w*alto/h/2)*2
+    alto = h if foto else min(h, 2160 if w > h else 2560); lw = w if foto else round(w*alto/h/2)*2
     ff = None if foto else subprocess.Popen(["ffmpeg","-v","error","-ss",str(ini),"-i",p,"-vf",f"setpts=(PTS-STARTPTS)/{vel},fps=30,scale={lw}:{alto}:flags=lanczos","-frames:v",str(N),"-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
     out = subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r","30","-i","-","-c:v","libx264","-preset","fast","-crf","13","-pix_fmt","yuv420p","-vf","scale=out_color_matrix=bt709:out_range=tv","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-threads","2",f"build/c/{k:03d}.tmp.mp4"],stdin=subprocess.PIPE)
     falta = 0
@@ -62,7 +62,7 @@ def corte(k):
         soco = (.10 if novo else .055)*np.exp(-i/3.2) if bl not in ("capa","marca","compra","fontes","frase") else 0
         z = z0+(z1-z0)*t+soco; ch = alto/z; cw = ch*W/H
         if cw > lw: cw = lw; ch = cw*H/W
-        cx = np.clip(lw*(x0+(x1-x0)*e), cw/2, lw-cw/2); cy = alto/2; s = W/cw
+        cx = np.clip(lw*(x0+(x1-x0)*e), cw/2, lw-cw/2); cy = min(alto*.72, alto-ch/2) if foto else alto/2; s = W/cw
         M = np.float32([[s,0,W/2-cx*s],[0,s,H/2-cy*s]])
         f = cv2.warpAffine(ult, M, (W,H), flags=cv2.INTER_AREA if s < .7 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         out.stdin.write(cor(f, bl).tobytes())

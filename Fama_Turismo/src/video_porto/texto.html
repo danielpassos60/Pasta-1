@@ -14,7 +14,7 @@
 .veu{position:absolute;inset:0;background:#142A43;opacity:0}
 #marca{top:0;bottom:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:64px}
 #marca img{height:640px}#marca p{font:700 46px/1.25 J}
-.tela{top:230px}.tela h2{font:800 96px/1.04 J;letter-spacing:-.03em}
+.tela{top:430px}.tela h2{font:800 96px/1.04 J;letter-spacing:-.03em}
 .data{font:700 46px/1.25 J;margin-top:22px;color:#DCE8F0}
 .preco{display:flex;align-items:baseline;gap:16px;margin:46px 0 44px;color:#E77B59;font:800 210px/.9 J;letter-spacing:-.05em}.preco small{font:800 64px J;letter-spacing:-.02em}.preco i{font:600 38px I;color:#fff;letter-spacing:0;font-style:normal}
 .li{display:flex;gap:26px;align-items:center;font:600 42px/1.25 I;padding:21px 0;border-top:2px solid rgba(220,232,240,.22)}.li svg{flex:none}
@@ -23,12 +23,16 @@
 .passo h3{font:700 48px/1.2 J}.passo p{font:500 38px/1.35 I;color:#DCE8F0;margin-top:8px}.passo strong{display:block;font:800 50px/1.25 J;color:#fff;letter-spacing:-.02em}
 #fontes{top:250px}#fontes h2{font:800 76px/1.1 J;letter-spacing:-.03em}#fontes h3{font:700 36px J;color:#F2A188;margin:48px 0 14px}#fontes p{font:500 35px/1.5 I}
 #fontes img{height:92px;margin-top:64px}
-#capa{position:absolute;inset:0;text-align:center;padding-top:300px;background:linear-gradient(180deg,rgba(12,30,50,.5),rgba(12,30,50,.38) 42%,rgba(12,30,50,0) 60%)}
+#capa{position:absolute;inset:0;text-align:center;padding-top:440px;background:linear-gradient(180deg,rgba(12,30,50,.5),rgba(12,30,50,.38) 42%,rgba(12,30,50,0) 60%)}
 .ct{font:700 62px/1.1 J;letter-spacing:-.01em}.cn{font:800 262px/.9 J;letter-spacing:-.05em;margin-top:34px;text-shadow:0 10px 60px rgba(10,24,40,.45)}
 .cd{display:inline-block;margin-top:58px;background:#E77B59;color:#142A43;font:800 46px/1 J;padding:26px 40px;border-radius:18px;letter-spacing:-.01em}
+#selo{position:absolute;left:64px;top:252px;display:flex;align-items:center;gap:16px}
+#nm{box-sizing:content-box;width:158px;height:72px;padding:12px 22px;margin-left:-4px;border-radius:20px;background:#142A43}
+#mal{position:relative;z-index:1;width:128px;height:146px;filter:drop-shadow(0 6px 12px rgba(10,24,40,.45))}#mal img{position:absolute;left:0;right:0;margin:auto;bottom:0;height:146px;opacity:0;transform-origin:50% 100%}
 </style><body>
 <div class="sombra" id="so"></div><div class="veu" id="veu"></div>
 <div id="capa"><div class="ct">Bem-vindo à Bahia</div><div class="cn">Porto<br>Seguro</div><div class="cd">29 de abril a 2 de maio de 2027</div></div>
+<div id="selo"><div id="mal"></div><img id="nm" src="../../Identidade_08/01_Logos/SVG/fama_vertical_negativa.svg#svgView(viewBox(-76.9,122,153.7,70))"></div>
 <div class="b" id="arraial" style="bottom:470px"><div class="t"><span class="l"><span>Arraial</span></span><span class="l"><span>d'Ajuda</span></span></div></div>
 <div class="b" id="parque" style="bottom:470px"><div class="t"><span class="l"><span>Eco Parque</span></span></div><div class="s">Um dia inteiro de toboáguas e piscinas</div></div>
 <div class="b" id="mar" style="bottom:470px"><div class="t"><span class="l"><span>Aventura</span></span><span class="l"><span>no mar</span></span></div></div>
@@ -57,5 +61,11 @@ let m=s("marca");L.set("#marca",{visibility:"visible"},m).fromTo("#marca img",{o
 const tela=(q,a,z)=>L.set(q,{visibility:"visible"},a).fromTo(q+" .x",{opacity:0,y:36},{opacity:1,y:0,duration:.45,ease:"power3.out",stagger:.09},a).to(q,{opacity:0,duration:.22},z-.22).set(q,{visibility:"hidden"},z);
 const c=s("compra"),meio=(c+e("compra"))/2;tela("#c1",c,meio);tela("#c2",meio,e("compra"));
 const f=s("fontes");L.set("#fontes",{visibility:"visible"},f).fromTo("#fontes",{opacity:0},{opacity:1,duration:.35},f).to("#fontes",{opacity:0,duration:.4},D.total/30-.45);
+// selo fixo: a Malinha troca de pose a cada compasso, com o nome da marca ao lado
+{const BT=60/105,P={capa:["oi"],abre:["comemora","pisca"],arraial:["aponta","oi","pisca","comemora"],parque:["praia","comemora","praia","pisca","praia","comemora","praia"],mar:["praia","comemora","oi","praia"],noite:["aponta","pisca","oi"],noite2:["comemora","pisca","comemora"],fim:["oi","comemora"],frase:["pisca"],compra:["embarque","embarque","embarque","celular","celular","celular"]},el={};
+let ult=null;for(const b in P)P[b].forEach((n,i)=>{const t=s(b)+i*4*BT;if(t>=e(b)-.05)return;if(!el[n]){el[n]=new Image();el[n].src="../../site/public/malinha/"+n+"-640.webp";mal.append(el[n])}
+if(n!==ult){if(ult)L.set(el[ult],{opacity:0},t);if(t===0)el[n].style.opacity=1;else L.set(el[n],{opacity:1},t);if(t>0)L.fromTo(el[n],{scaleY:.8,scaleX:1.12,y:0},{scaleY:1,scaleX:1,duration:.42,ease:"back.out(3)",immediateRender:false},t)}ult=n});
+L.set("#selo",{autoAlpha:1},0).to("#selo",{autoAlpha:0,duration:.2},s("marca")-.1).to("#selo",{autoAlpha:1,duration:.3},s("compra")).to("#selo",{autoAlpha:0,duration:.25},e("compra")-.25);
+for(let t=BT*2;t<D.total/30;t+=BT*2)L.to("#mal",{y:-7,duration:.12,yoyo:true,repeat:1,ease:"sine.out"},t)}
 window.seek=t=>{L.seek(t,false)};window.pronto=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode())));
 </script>
