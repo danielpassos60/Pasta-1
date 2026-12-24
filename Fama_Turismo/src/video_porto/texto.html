@@ -32,7 +32,7 @@
 <div class="b" id="roda" style="bottom:470px"><div class="t"><span class="l"><span>Cultura</span></span><span class="l"><span>da Bahia</span></span></div></div>
 <div class="b" id="noite" style="bottom:470px"><div class="t" style="font-size:118px"><span class="l"><span>Passarela</span></span><span class="l"><span>do Álcool</span></span></div><div class="s">E as noites são livres para curtir</div></div>
 <div class="b" id="frase" style="top:780px;text-align:center"><div class="t" style="font-size:116px"><span class="l"><span>Quatro dias</span></span><span class="l"><span>para viver</span></span><span class="l"><span>tudo isso</span></span></div></div>
-<div class="tag" id="tg1">Imagens ilustrativas</div><div class="tag" id="tg2">Passeios opcionais. Imagens ilustrativas</div><div class="tag" id="tg3">Imagens ilustrativas</div>
+<div class="tag" id="tg1">Imagens ilustrativas</div><div class="tag" id="tg2">Passeios opcionais. Imagens ilustrativas</div><div class="tag" id="tg3">Imagens ilustrativas</div><div class="tag" id="tg0">Imagens ilustrativas</div><div class="tag" id="tg4">Imagens ilustrativas</div>
 <div class="b" id="marca"><img src="../../Identidade_08/01_Logos/SVG/fama_vertical_negativa.svg"><p>A experiência começa<br>antes do embarque</p></div>
 <div class="b tela" id="c1"><h2 class="x">Porto Seguro +<br>Eco Parque</h2><div class="data x">29 de abril a 2 de maio de 2027<br>Saída de Salvador</div><div class="preco x"><small>R$</small>799<i>por pessoa</i></div>
 <div class="li x">Hotel com café da manhã</div><div class="li x">Ônibus de luxo double deck</div><div class="li x">Guia local e coordenador de grupo</div><div class="li x">Centro Histórico, Coroa Vermelha e Arraial d'Ajuda</div><div class="nota x">Ingresso do Eco Parque, almoço e jantar não inclusos.</div></div>
@@ -49,11 +49,11 @@ f1.textContent=D.f1.join(", ")+".";f2.textContent=D.f2.join(", ")+".";
 const tit=(id,ini,fim)=>{const q="#"+id;L.set(q,{visibility:"visible"},ini).to("#so",{opacity:1,duration:.2},ini).fromTo(q+" .l>span",{yPercent:115},{yPercent:0,duration:.5,ease:"expo.out",stagger:.08},ini+.02);if(document.querySelector(q+" .s"))L.fromTo(q+" .s",{opacity:0,y:20},{opacity:1,y:0,duration:.35},ini+.3);L.to(q,{opacity:0,duration:.18},fim-.18).to("#so",{opacity:0,duration:.18},fim-.18).set(q,{visibility:"hidden"},fim)};
 const tag=(id,a,z)=>L.set(id,{visibility:"visible"},a).fromTo(id,{opacity:0},{opacity:1,duration:.25},a).to(id,{opacity:0,duration:.15},z-.15).set(id,{visibility:"hidden"},z);
 tit("titulo",s("titulo"),e("titulo"));tit("arraial",s("arraial"),s("arraial")+2.4);tit("parque",s("parque"),s("parque")+2.4);tit("mar",s("mar"),s("mar")+2.4);tit("roda",s("roda"),e("roda"));tit("noite",s("noite"),s("noite")+3);tit("frase",s("frase"),e("frase"));
-tag("#tg1",s("parque"),e("parque"));tag("#tg2",s("mar"),e("mar"));tag("#tg3",s("roda"),e("noite"));
+tag("#tg0",s("abre"),e("abre"));tag("#tg4",s("fim"),e("fim"));tag("#tg1",s("parque"),e("parque"));tag("#tg2",s("mar"),e("mar"));tag("#tg3",s("roda"),e("noite"));
 L.to("#veu",{opacity:.8,duration:.4},s("marca")).to("#veu",{opacity:.86,duration:.4},s("compra")).to("#veu",{opacity:.9,duration:.3},s("fontes")).to("#veu",{opacity:1,duration:.5},D.total/30-.5);
 let m=s("marca");L.set("#marca",{visibility:"visible"},m).fromTo("#marca img",{opacity:0,scale:.82,y:40},{opacity:1,scale:1,y:0,duration:.8,ease:"expo.out"},m+.1).fromTo("#marca p",{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:"power2.out"},m+.7).to("#marca",{opacity:0,duration:.25},e("marca")-.25).set("#marca",{visibility:"hidden"},e("marca"));
 const tela=(q,a,z)=>L.set(q,{visibility:"visible"},a).fromTo(q+" .x",{opacity:0,y:36},{opacity:1,y:0,duration:.45,ease:"power3.out",stagger:.09},a).to(q,{opacity:0,duration:.22},z-.22).set(q,{visibility:"hidden"},z);
-const c=s("compra"),meio=c+6;tela("#c1",c,meio);tela("#c2",meio,e("compra"));
+const c=s("compra"),meio=(c+e("compra"))/2;tela("#c1",c,meio);tela("#c2",meio,e("compra"));
 const f=s("fontes");L.set("#fontes",{visibility:"visible"},f).fromTo("#fontes",{opacity:0},{opacity:1,duration:.35},f).to("#fontes",{opacity:0,duration:.4},D.total/30-.45);
 window.seek=t=>{L.seek(t,false)};window.pronto=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode())));
 </script>
