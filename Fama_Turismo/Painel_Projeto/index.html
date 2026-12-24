@@ -93,7 +93,8 @@ const F=[
 ["done","Versões da logo: vertical, horizontal (para o topo do site), símbolo, negativa e monocromática"],
 ["done","Arquivos finais: SVG, PNG, PDF e ícones de app e favicon"],
 ["done","Manual da marca: cores, fontes, espaçamentos e usos proibidos"],
-["done","Foto de perfil e destaques do Instagram e WhatsApp"]]],
+["done","Foto de perfil e destaques do Instagram e WhatsApp"],
+["done","Mascote Malinha: 10 poses em 3D, no Drive e no site"]]],
 ["2 · Uniforme e identificação","Serviço adicional",[
 ["done","Uniforme refeito: polo marinho da equipe e camiseta branca de passeio, com logo na frente e lema nas costas"],
 ["done","Fotos em 3D, ficha técnica com medidas e arquivos para a gráfica"],
@@ -134,9 +135,10 @@ const F=[
 ["8 · Extras e entrega","Para fechar o projeto",[
 ["done","Prompts de pesquisa no ChatGPT para o site"],
 ["done","Domínio novo famaturismooficial.com.br, no ar com cadeado de segurança"],
+["done","Vídeo de apresentação para os sócios, com a Malinha"],
 ["todo","Rastreamento de anúncios (Meta Pixel e Google Analytics)"],
 ["doing","Testes completos e treinamento dos sócios · guia pronto, falta fazer o treino com eles"]]]];
-const NEXT=["Site no ar em famaturismooficial.com.br","A arte do ônibus e a papelaria já estão com o endereço novo. Login do painel testado. A seguir: criar o acesso dos sócios, rastreamento de anúncios e o treino com os sócios, com o guia já pronto."];
+const NEXT=["Enviar o vídeo aos sócios","O vídeo está pronto e a Malinha já está no site. A seguir: testar o cadastro de cliente, preparar o rastreamento de anúncios e receber as respostas dos sócios para criar os acessos, ligar o Mercado Pago e marcar o treino."];
 const lab={done:"Concluído",doing:"Em andamento",todo:"A fazer",wait:"Aguardando"};
 const all=F.flatMap(f=>f[2]);const n=s=>all.filter(i=>i[0]===s).length;
 const p=Math.round((n("done")+n("doing")*.5)/all.length*100);
