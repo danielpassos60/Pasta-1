@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><script src="build/gs/gsap.min.js"></script><script src="build/dados.js"></script>
+<style>
+@font-face{font-family:J;src:url(../../site/app/fonts/PlusJakartaSansExtraBold.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../../site/app/fonts/PlusJakartaSansBold.woff2);font-weight:700}
+@font-face{font-family:I;src:url(../../site/app/fonts/InterMedium.woff2);font-weight:500}
+@font-face{font-family:I;src:url(../../site/app/fonts/InterSemiBold.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:I;font-weight:500;color:#fff;background:transparent}
+.b{position:absolute;left:80px;right:80px;visibility:hidden}
+.t{font:800 128px/1.02 J;letter-spacing:-.035em;text-shadow:0 6px 40px rgba(10,24,40,.55),0 2px 8px rgba(10,24,40,.35)}
+.t .l{display:block;overflow:hidden;padding:.06em .06em .14em 0;margin-bottom:-.12em}.t .l>span{display:inline-block}
+.s{font:600 42px/1.3 I;margin-top:22px;text-shadow:0 2px 18px rgba(10,24,40,.8)}
+.tag{position:absolute;left:80px;top:1500px;font:600 28px/1 I;padding:14px 20px;border-radius:12px;background:rgba(20,42,67,.72);visibility:hidden}
+.sombra{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(12,28,46,.62) 78%,rgba(12,28,46,.45));opacity:0}
+.veu{position:absolute;inset:0;background:#142A43;opacity:0}
+#marca{top:0;bottom:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:64px}
+#marca img{height:640px}#marca p{font:700 46px/1.25 J}
+.tela{top:230px}.tela h2{font:800 96px/1.04 J;letter-spacing:-.03em}
+.data{font:700 46px/1.25 J;margin-top:22px;color:#DCE8F0}
+.preco{display:flex;align-items:baseline;gap:16px;margin:46px 0 44px;color:#E77B59;font:800 210px/.9 J;letter-spacing:-.05em}.preco small{font:800 64px J;letter-spacing:-.02em}.preco i{font:600 38px I;color:#fff;letter-spacing:0;font-style:normal}
+.li{display:flex;gap:26px;align-items:center;font:600 42px/1.25 I;padding:21px 0;border-top:2px solid rgba(220,232,240,.22)}.li svg{flex:none}
+.nota{font:500 31px/1.4 I;color:#DCE8F0;margin-top:26px}
+.passo{display:grid;grid-template-columns:104px 1fr;gap:34px;margin-top:58px;align-items:start}.passo b{width:104px;height:104px;border-radius:50%;background:#E77B59;display:grid;place-items:center;font:800 54px J}
+.passo h3{font:700 48px/1.2 J}.passo p{font:500 38px/1.35 I;color:#DCE8F0;margin-top:8px}.passo strong{display:block;font:800 50px/1.25 J;color:#fff;letter-spacing:-.02em}
+#fontes{top:250px}#fontes h2{font:800 76px/1.1 J;letter-spacing:-.03em}#fontes h3{font:700 36px J;color:#F2A188;margin:48px 0 14px}#fontes p{font:500 35px/1.5 I}
+#fontes img{height:92px;margin-top:64px}
+</style><body>
+<div class="sombra" id="so"></div><div class="veu" id="veu"></div>
+<div class="b" id="titulo" style="top:760px;text-align:center"><div class="t" style="font-size:196px"><span class="l"><span>Porto</span></span><span class="l"><span>Seguro</span></span></div></div>
+<div class="b" id="arraial" style="bottom:470px"><div class="t"><span class="l"><span>Arraial</span></span><span class="l"><span>d'Ajuda</span></span></div></div>
+<div class="b" id="parque" style="bottom:470px"><div class="t"><span class="l"><span>Eco Parque</span></span></div><div class="s">Um dia inteiro de toboáguas e piscinas</div></div>
+<div class="b" id="mar" style="bottom:470px"><div class="t"><span class="l"><span>Aventura</span></span><span class="l"><span>no mar</span></span></div></div>
+<div class="b" id="roda" style="bottom:470px"><div class="t"><span class="l"><span>Cultura</span></span><span class="l"><span>da Bahia</span></span></div></div>
+<div class="b" id="noite" style="bottom:470px"><div class="t" style="font-size:118px"><span class="l"><span>Passarela</span></span><span class="l"><span>do Álcool</span></span></div><div class="s">E as noites são livres para curtir</div></div>
+<div class="b" id="frase" style="top:780px;text-align:center"><div class="t" style="font-size:116px"><span class="l"><span>Quatro dias</span></span><span class="l"><span>para viver</span></span><span class="l"><span>tudo isso</span></span></div></div>
+<div class="tag" id="tg1">Imagens ilustrativas</div><div class="tag" id="tg2">Passeios opcionais. Imagens ilustrativas</div><div class="tag" id="tg3">Imagens ilustrativas</div>
+<div class="b" id="marca"><img src="../../Identidade_08/01_Logos/SVG/fama_vertical_negativa.svg"><p>A experiência começa<br>antes do embarque</p></div>
+<div class="b tela" id="c1"><h2 class="x">Porto Seguro +<br>Eco Parque</h2><div class="data x">29 de abril a 2 de maio de 2027<br>Saída de Salvador</div><div class="preco x"><small>R$</small>799<i>por pessoa</i></div>
+<div class="li x">Hotel com café da manhã</div><div class="li x">Ônibus de luxo double deck</div><div class="li x">Guia local e coordenador de grupo</div><div class="li x">Centro Histórico, Coroa Vermelha e Arraial d'Ajuda</div><div class="nota x">Ingresso do Eco Parque, almoço e jantar não inclusos.</div></div>
+<div class="b tela" id="c2"><h2 class="x">Como comprar</h2>
+<div class="passo x"><b>1</b><div><h3>Veja a viagem no site</h3><strong>famaturismooficial.com.br</strong></div></div>
+<div class="passo x"><b>2</b><div><h3>Chame o SAC no WhatsApp</h3><strong>(71) 98112-7676</strong></div></div>
+<div class="passo x"><b>3</b><div><h3>Pague por Pix</h3><p>O SAC confirma sua vaga e envia o comprovante.</p></div></div>
+<div class="nota x" style="margin-top:70px">Dúvidas sobre o passeio? Fale com o guia: (71) 99101-2641</div></div>
+<div class="b" id="fontes"><h2>Fontes dos vídeos</h2><p style="margin-top:20px">Pexels, com licença gratuita para uso comercial.</p><h3>Arraial d'Ajuda e litoral da Bahia</h3><p id="f1"></p><h3>Imagens ilustrativas</h3><p id="f2"></p><img src="../../Identidade_08/01_Logos/SVG/fama_horizontal_negativa.svg"></div>
+<script>
+const Z=D.blocos,s=k=>Z[k][0]/30,e=k=>Z[k][1]/30,L=gsap.timeline({paused:true});
+document.querySelectorAll(".li").forEach(l=>l.insertAdjacentHTML("afterbegin",'<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#E77B59"/><path d="M13 23l6.5 6.5L32 16.5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'));
+f1.textContent=D.f1.join(", ")+".";f2.textContent=D.f2.join(", ")+".";
+const tit=(id,ini,fim)=>{const q="#"+id;L.set(q,{visibility:"visible"},ini).to("#so",{opacity:1,duration:.2},ini).fromTo(q+" .l>span",{yPercent:115},{yPercent:0,duration:.5,ease:"expo.out",stagger:.08},ini+.02);if(document.querySelector(q+" .s"))L.fromTo(q+" .s",{opacity:0,y:20},{opacity:1,y:0,duration:.35},ini+.3);L.to(q,{opacity:0,duration:.18},fim-.18).to("#so",{opacity:0,duration:.18},fim-.18).set(q,{visibility:"hidden"},fim)};
+const tag=(id,a,z)=>L.set(id,{visibility:"visible"},a).fromTo(id,{opacity:0},{opacity:1,duration:.25},a).to(id,{opacity:0,duration:.15},z-.15).set(id,{visibility:"hidden"},z);
+tit("titulo",s("titulo"),e("titulo"));tit("arraial",s("arraial"),s("arraial")+2.4);tit("parque",s("parque"),s("parque")+2.4);tit("mar",s("mar"),s("mar")+2.4);tit("roda",s("roda"),e("roda"));tit("noite",s("noite"),s("noite")+3);tit("frase",s("frase"),e("frase"));
+tag("#tg1",s("parque"),e("parque"));tag("#tg2",s("mar"),e("mar"));tag("#tg3",s("roda"),e("noite"));
+L.to("#veu",{opacity:.8,duration:.4},s("marca")).to("#veu",{opacity:.86,duration:.4},s("compra")).to("#veu",{opacity:.9,duration:.3},s("fontes")).to("#veu",{opacity:1,duration:.5},D.total/30-.5);
+let m=s("marca");L.set("#marca",{visibility:"visible"},m).fromTo("#marca img",{opacity:0,scale:.82,y:40},{opacity:1,scale:1,y:0,duration:.8,ease:"expo.out"},m+.1).fromTo("#marca p",{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:"power2.out"},m+.7).to("#marca",{opacity:0,duration:.25},e("marca")-.25).set("#marca",{visibility:"hidden"},e("marca"));
+const tela=(q,a,z)=>L.set(q,{visibility:"visible"},a).fromTo(q+" .x",{opacity:0,y:36},{opacity:1,y:0,duration:.45,ease:"power3.out",stagger:.09},a).to(q,{opacity:0,duration:.22},z-.22).set(q,{visibility:"hidden"},z);
+const c=s("compra"),meio=c+6;tela("#c1",c,meio);tela("#c2",meio,e("compra"));
+const f=s("fontes");L.set("#fontes",{visibility:"visible"},f).fromTo("#fontes",{opacity:0},{opacity:1,duration:.35},f).to("#fontes",{opacity:0,duration:.4},D.total/30-.45);
+window.seek=t=>{L.seek(t,false)};window.pronto=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode())));
+</script>
