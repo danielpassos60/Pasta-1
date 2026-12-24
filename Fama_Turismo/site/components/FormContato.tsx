@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { VIAGENS } from "@/lib/viagens";
+import { rastrear } from "@/lib/rastreio";
 import { waSac, waGuia } from "@/lib/contato";
 
 // Monta a mensagem e abre o WhatsApp certo: compra vai para o SAC, dúvida vai para o guia. Nada é guardado no site.
@@ -10,6 +11,7 @@ export function FormContato() {
     e.preventDefault();
     const d = new FormData(e.currentTarget), g = (k: string) => String(d.get(k) ?? "").trim();
     const t = `Olá! Meu nome é ${g("nome")}.${g("viagem") ? `\nViagem: *${g("viagem")}*` : ""}\n${g("mensagem")}`;
+    rastrear("contato", { canal: assunto === "compra" ? "sac" : "guia" });
     window.open(assunto === "compra" ? waSac(t) : waGuia(t), "_blank", "noopener");
   };
   return (

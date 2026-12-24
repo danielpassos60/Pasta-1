@@ -706,3 +706,14 @@ body:has(.topo) .header:not(.header--solido) .burger { color: #fff; }
   .cta__malinha { grid-row: 1 / 3; align-self: center; }
 }
 @media print { .malinha { display: none; } }
+
+/* aviso de cookies: só existe quando a medição está ativada em lib/rastreio.ts */
+.cookies { position: fixed; left: 20px; bottom: 20px; z-index: 70; width: min(440px, 100% - 40px); background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 24px 60px -16px rgba(20, 42, 67, .45); font-size: 15px; line-height: 1.5; }
+.cookies b { display: block; font: 700 17px var(--t); margin-bottom: 4px; }
+.cookies a { text-decoration: underline; }
+.cookies > div { display: flex; gap: 10px; margin-top: 14px; }
+.cookies .btn { flex: 1; height: 46px; }
+.link-cookies { background: none; border: 0; padding: 0; color: #DCE5ED; text-align: left; font: inherit; font-size: 15px; }
+.link-cookies:hover { color: #fff; }
+@media (max-width: 700px) { .cookies { left: 12px; bottom: 12px; width: calc(100% - 24px); } }
+@media print { .cookies { display: none; } }

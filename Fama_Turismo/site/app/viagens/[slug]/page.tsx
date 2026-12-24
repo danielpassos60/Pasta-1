@@ -6,6 +6,7 @@ import { Galeria } from "@/components/Galeria";
 import { Cabeca } from "@/components/Cabeca";
 import { Contagem } from "@/components/Contagem";
 import { Destino } from "@/components/Destino";
+import { ViuViagem } from "@/components/Cookies";
 import { Reserva } from "@/components/Reserva";
 import { CardViagem } from "@/components/CardViagem";
 import { Icone } from "@/components/Icones";
@@ -35,6 +36,7 @@ export default async function PaginaViagem({ params }: { params: Promise<{ slug:
   const guia = guiaDaViagem(v.slug);
   return (
     <>
+      <ViuViagem viagem={v.titulo} valor={v.precoDesde} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdViagem(v))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdFaq(faq))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdMigalha([["Início", "/"], disp ? ["Viagens", "/viagens/"] : ["Destinos", "/destinos/"], [v.titulo, `/viagens/${v.slug}/`]]))} />

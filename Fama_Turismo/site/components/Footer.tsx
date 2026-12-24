@@ -1,5 +1,6 @@
 import { CONTATO, waSac, waGuia } from "@/lib/contato";
 import { disponiveis } from "@/lib/viagens";
+import { LinkCookies } from "./Cookies";
 import { Logo } from "./Logo";
 import { Icone } from "./Icones";
 
@@ -30,6 +31,7 @@ export function Footer() {
           <a href="/entrar/">Entrar ou criar conta</a>
           <a href="/termos/">Termos de uso</a>
           <a href="/privacidade/">Política de privacidade</a>
+          <LinkCookies />
         </div>
         <div>
           <h2>Atendimento</h2>

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsFlutuante } from "@/components/WhatsFlutuante";
+import { Cookies } from "@/components/Cookies";
 import { ld, jsonLdAgencia } from "@/lib/seo";
 
 const jakarta = localFont({
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <WhatsFlutuante />
+        <Cookies />
       </body>
     </html>
   );

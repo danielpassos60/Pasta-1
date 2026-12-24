@@ -37,7 +37,7 @@ export function Reserva({ v }: { v: Viagem }) {
       </div>
       <div className="reserva__total"><span>Total</span><b>R$ {brl(total)},00</b></div>
       {v.reserva && <p className="reserva__nota">{v.reserva}</p>}
-      <a className={`btn btn--coral btn--lg btn--full ${total ? "" : "btn--off"}`} href={total ? waSac(msg) : undefined} target="_blank" rel="noopener">
+      <a className={`btn btn--coral btn--lg btn--full ${total ? "" : "btn--off"}`} data-reserva={v.titulo} data-valor={total} href={total ? waSac(msg) : undefined} target="_blank" rel="noopener">
         <Icone nome="whatsapp" a="#fff" b="#fff" size={22} />Reservar pelo WhatsApp
       </a>
       <a className="btn btn--linha btn--full" href={waGuia(`Olá! Tenho uma dúvida sobre a viagem *${v.titulo}* (${v.dataTexto}).`)} target="_blank" rel="noopener">

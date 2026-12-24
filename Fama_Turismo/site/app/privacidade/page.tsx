@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TEM_RASTREIO, GA4, META } from "@/lib/rastreio";
 import { CONTATO } from "@/lib/contato";
 
 export const metadata: Metadata = {
@@ -20,6 +21,11 @@ export default function Privacidade() {
       <p>O formulário de contato só monta a mensagem e abre o WhatsApp. O texto não fica guardado no site.</p>
       <h2>Se você usa o Pergunte ao ChatGPT</h2>
       <p>A pergunta é montada no seu aparelho e não fica guardada no site. Ela só é enviada quando você toca em Abrir no ChatGPT. A partir daí, vale a política de privacidade da OpenAI, dona do serviço.</p>
+      {TEM_RASTREIO && <>
+        <h2 id="cookies">Se você aceita os cookies de medição</h2>
+        <p>Usamos {[GA4 && "o Google Analytics", META && "o Meta Pixel (Facebook e Instagram)"].filter(Boolean).join(" e ")} para saber quais páginas e viagens são mais vistas, quantas pessoas pedem reserva ou criam conta e quais anúncios trazem visitas. Essas empresas recebem dados técnicos, como o tipo de aparelho, o endereço de internet e as páginas visitadas. Não enviamos seu nome, e-mail, telefone nem data de nascimento.</p>
+        <p>Isso só acontece depois que você toca em Aceitar. Para mudar de ideia, toque em Escolher cookies, no fim de qualquer página, e depois em Recusar.</p>
+      </>}
       <h2>Seus direitos</h2>
       <p>Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para ver, corrigir ou apagar seus dados. Escreva para <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>.</p>
       <h2>Responsável pelos dados</h2>

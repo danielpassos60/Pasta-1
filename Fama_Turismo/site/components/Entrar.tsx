@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { rastrear } from "@/lib/rastreio";
 import { ehSocio, podeAbrirPainel, erroEmPortugues, erroNascimento, identidade, logadoNesteAparelho, TOKEN_DO_EMAIL } from "@/lib/conta";
 
 type Modo = "entrar" | "criar" | "esqueci" | "nova-senha" | "convite";
@@ -57,6 +58,7 @@ export function Entrar() {
       if (modo === "entrar") { await i.login(email, senha); await irConta(); }
       else if (modo === "criar") {
         await i.signup(email, senha, { full_name: g("nome").trim(), telefone: g("telefone").trim(), nascimento: g("nascimento") });
+        rastrear("cadastro");
         if (logadoNesteAparelho()) await irConta();
         else { setModo("entrar"); setAviso(`Quase lá! Enviamos um link para ${email}. Toque nele para confirmar sua conta.`); }
       } else if (modo === "esqueci") {
