@@ -48,7 +48,7 @@ export function Reserva({ v }: { v: Viagem }) {
       <div className="reserva__ops">
         {ops.map((o, k) => (
           <div key={o.nome} className="op">
-            <span><b>{o.nome}</b><small>R$ {brl(o.preco)}{o.detalhe ? ` · ${o.detalhe}` : ""}{(o.pessoas ?? 1) > 1 ? `, R$ ${brl(o.preco / o.pessoas!)} cada` : ""}</small></span>
+            <span><b>{o.nome}</b><small>R$ {brl(o.preco)}{o.detalhe ? ` · ${o.detalhe}` : ""}{(o.pessoas ?? 1) > 1 ? ` (R$\u00a0${brl(o.preco / o.pessoas!)} cada)` : ""}</small></span>
             <div className="qtd">
               <button onClick={() => mudar(k, -1)} aria-label={`Menos ${o.nome}`}>−</button>
               <output aria-live="polite">{qtd[k]}</output>

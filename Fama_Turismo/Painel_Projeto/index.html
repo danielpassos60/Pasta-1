@@ -98,6 +98,7 @@ const F=[
 ["2 · Uniforme e identificação","Serviço adicional",[
 ["done","Uniforme refeito: polo marinho da equipe e camiseta branca de passeio, com logo na frente e lema nas costas"],
 ["done","Fotos em 3D, ficha técnica com medidas e arquivos para a gráfica"],
+["done","Polo do coordenador, com a função e o Instagram nas costas: artes, ficha A3 e apresentação"],
 ["done","Crachás (guia, coordenador e equipe) com cordão personalizado"],
 ["done","Cartões de viagem (10): cartão de embarque com canhoto, frente e verso"]]],
 ["3 · Conteúdo e Instagram","Inspirado na Azevedo, com a nossa cara",[
@@ -105,7 +106,8 @@ const F=[
 ["done","Modelos de story, carrossel, “Últimas vagas”, “Promoção” e “Lançamento”"],
 ["done","Pacote de Instagram: posts de valores, 7 carrosséis, fotos com frase, capas de destaque, perfil, bio e legendas"],
 ["done","Posts do contrato (40 variados + 10 de vendas), com legendas"],
-["done","Vídeos do contrato (8, de 60 segundos)"]]],
+["done","Vídeos do contrato (8, de 60 segundos)"],
+["done","Vídeo de venda da excursão de Porto Seguro, com legenda"]]],
 ["4 · Site: vitrine","Prioridade principal",[
 ["done","Página inicial com carrossel automático de fotos e campanhas"],
 ["done","Catálogo de viagens à venda, com preço, fotos e descrição"],
@@ -113,7 +115,8 @@ const F=[
 ["done","Próximas viagens, antes de abrir as vendas"],
 ["done","Globo interativo e mapa com os destinos"],
 ["wait","Depoimentos de clientes (só reais) · aguardando autorização dos clientes"],
-["done","Botões de WhatsApp com mensagem automática por viagem"]]],
+["done","Botões de WhatsApp com mensagem automática por viagem"],
+["doing","Evolução para vender mais: reserva, busca por interesse, feriados e convite para amigos · pronta e testada, falta publicar"]]],
 ["5 · Contas e pagamento","Cadastro, login e Mercado Pago",[
 ["doing","Cadastro com e-mail, senha e data de nascimento · ativado, falta testar uma conta de cliente"],
 ["doing","Login de cliente separado do acesso dos 2 sócios · conta do Daniel testada, faltam as dos 2 sócios"],
@@ -138,7 +141,7 @@ const F=[
 ["done","Vídeo de apresentação para os sócios, com a Malinha"],
 ["wait","Rastreamento de anúncios (Meta Pixel e Google Analytics) · pronto e testado, aguardando os códigos das contas"],
 ["doing","Testes completos e treinamento dos sócios · guia pronto, falta fazer o treino com eles"]]]];
-const NEXT=["Enviar o vídeo aos sócios","O vídeo está pronto e a Malinha já está no site. A seguir: testar o cadastro de cliente, criar as contas do Google Analytics e do Meta e receber as respostas dos sócios para criar os acessos, ligar o Mercado Pago e marcar o treino."];
+const NEXT=["Publicar a nova versão do site","A evolução do site está pronta e testada. Falta aprovar a prévia e ligar o computador da publicação. Depois: testar o cadastro de cliente, criar as contas do Google Analytics e do Meta e receber as respostas dos sócios para criar os acessos, ligar o Mercado Pago e marcar o treino."];
 const lab={done:"Concluído",doing:"Em andamento",todo:"A fazer",wait:"Aguardando"};
 const all=F.flatMap(f=>f[2]);const n=s=>all.filter(i=>i[0]===s).length;
 const p=Math.round((n("done")+n("doing")*.5)/all.length*100);

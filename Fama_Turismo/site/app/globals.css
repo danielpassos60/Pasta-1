@@ -308,7 +308,7 @@ body:has(.topo) .header:not(.header--solido) .burger { color: #fff; }
 .qtd button { width: 38px; height: 38px; border: 0; background: none; font-size: 20px; color: var(--marinho); }
 .qtd output { min-width: 22px; text-align: center; font: 800 16px var(--t); }
 .reserva__total { display: flex; justify-content: space-between; align-items: baseline; background: var(--nevoa-2); border-radius: 14px; padding: 14px 16px; font: 700 15px var(--t); }
-.reserva__total b { font-size: 26px; font-weight: 800; color: var(--marinho); }
+.reserva__total b { white-space: nowrap; font-size: 26px; font-weight: 800; color: var(--marinho); }
 .reserva__nota { font: 700 14px var(--t); color: var(--tijolo); text-align: center; }
 .reserva__pix { font-size: 13px; color: var(--cinza); line-height: 1.5; }
 .barra-mob { display: none; }
@@ -353,6 +353,7 @@ body:has(.topo) .header:not(.header--solido) .burger { color: #fff; }
   body:has(.barra-mob) .wf { bottom: 84px; }
   .wf { transition: opacity .2s, visibility .2s; }
   .wf--topo:not(.wf--aberto) { opacity: 0; visibility: hidden; }
+  body:has(.barra-mob--some) .wf:not(.wf--aberto) { opacity: 0; visibility: hidden; }
   .topo > .legenda { top: 82px; }
   .wf__btn { width: 56px; height: 56px; }
   .barra-mob { padding-right: 20px; transition: transform .25s; }
