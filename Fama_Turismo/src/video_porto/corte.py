@@ -30,7 +30,7 @@ C = [
  ("i11",5.0,1,.5,.5,1.2,1.0,1.05,"fim"),("i23",6.0,1,.46,.46,1.2,1.0,1.05,"fim"),("i21",25.0,1,.5,.5,1.2,1.0,1.05,"fim"),("i15",10.8,1,.5,.5,1,1.0,1.04,"fim"),
  ("r10",.2,4,.16,.24,1.5,1.0,1.05,"frase"),
  # fundo da empresa e das fontes
- ("r08",.3,8,.62,.62,.85,1.0,1.06,"marca"),("r07",30,24,.45,.62,1.0,1.0,1.05,"compra"),("r12",20,11,.55,.60,.8,1.0,1.05,"fontes"),
+ ("r07",30,24,.45,.62,1.0,1.0,1.05,"compra"),("r08",.3,8,.62,.62,.85,1.0,1.06,"marca"),("r12",20,11,.55,.60,.8,1.0,1.05,"fontes"),
 ]
 W, H = 1080, 1920
 A = {l.split()[0]: l.split()[1].split("/")[-1] for l in open("clipes.txt") if l[0]=="p"}
@@ -38,8 +38,8 @@ def fonte(n):
     if n[0]=="p": return f"build/foto/{A[n]}.jpg"
     return next(p for p in (f"build/k/{n}.mp4", f"build/v/{n}.mp4") if os.path.exists(p))
 def info(p):
-    j = json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v","-show_entries","stream=width,height","-of","json",p]))["streams"][0]
-    return j["width"], j["height"]
+    j = json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v","-show_entries","stream=width,height,avg_frame_rate,duration","-of","json",p]))["streams"][0]
+    n,d = map(int, j["avg_frame_rate"].split("/")); return j["width"], j["height"], n/d, float(j["duration"])
 def cor(x, bloco):  # um só tratamento: contraste leve e cor mais viva
     f = x.astype(np.float32)/255; f = np.clip((f-.5)*1.07+.505, 0, 1)
     s = 1.0 if bloco in ("noite","noite2") else 1.16
@@ -47,9 +47,11 @@ def cor(x, bloco):  # um só tratamento: contraste leve e cor mais viva
 def corte(k):
     n,ini,tp,x0,x1,vel,z0,z1,bl = C[k]; a,q,_,_ = tempos()[k]; N = q-a; p = fonte(n); foto = n[0]=="p"
     if foto: ult = cv2.imread(p); w = ult.shape[1]; h = ult.shape[0]
-    else: ult = None; w,h = info(p)
+    else: ult = None; w,h,qps,dur = info(p)
     alto = h if foto else min(h, 2160 if w > h else 2560); lw = w if foto else round(w*alto/h/2)*2
-    ff = None if foto else subprocess.Popen(["ffmpeg","-v","error","-ss",str(ini),"-i",p,"-vf",f"setpts=(PTS-STARTPTS)/{vel},fps=30,scale={lw}:{alto}:flags=lanczos","-frames:v",str(N),"-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
+    if not foto:  # passo inteiro: cada quadro do vídeo pula sempre o mesmo número de quadros do original (sem engasgo)
+        passo = max(1, int(vel*qps/30+.5)); ini = max(0, min(ini, dur-(N+3)*passo/qps))
+    ff = None if foto else subprocess.Popen(["ffmpeg","-v","error","-ss",str(ini),"-i",p,"-vf",f"select=not(mod(n\\,{passo})),scale={lw}:{alto}:flags=lanczos","-frames:v",str(N),"-fps_mode","passthrough","-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
     out = subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r","30","-i","-","-c:v","libx264","-preset","fast","-crf","13","-pix_fmt","yuv420p","-vf","scale=out_color_matrix=bt709:out_range=tv","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-threads","2",f"build/c/{k:03d}.tmp.mp4"],stdin=subprocess.PIPE)
     falta = 0
     novo = k == 0 or C[k-1][8] != bl
@@ -59,7 +61,7 @@ def corte(k):
         elif len(b) == lw*alto*3: ult = np.frombuffer(b, np.uint8).reshape(alto, lw, 3)
         else: falta += 1
         t = i/max(1, N-1); e = t*t*(3-2*t) if tp >= 4 or foto else t
-        soco = (.10 if novo else .055)*np.exp(-i/3.2) if bl not in ("capa","marca","compra","fontes","frase") else 0
+        soco = (.05 if novo else .03)*np.exp(-i/7) if bl not in ("capa","marca","compra","fontes","frase") else 0
         z = z0+(z1-z0)*t+soco; ch = alto/z; cw = ch*W/H
         if cw > lw: cw = lw; ch = cw*H/W
         cx = np.clip(lw*(x0+(x1-x0)*e), cw/2, lw-cw/2); cy = min(alto*.72, alto-ch/2) if foto else alto/2; s = W/cw
@@ -67,7 +69,7 @@ def corte(k):
         f = cv2.warpAffine(ult, M, (W,H), flags=cv2.INTER_AREA if s < .7 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         out.stdin.write(cor(f, bl).tobytes())
     out.stdin.close(); out.wait(); ff and ff.kill(); os.replace(f"build/c/{k:03d}.tmp.mp4", f"build/c/{k:03d}.mp4")
-    if falta > 1: print("corte", k, n, "faltaram", falta, "quadros")
+    if falta: print("corte", k, n, "faltaram", falta, "quadros")
 def tempos():
     t = 0; r = []
     for c in C: r.append((round(t*B), round((t+c[2])*B), c[8], c[0])); t += c[2]

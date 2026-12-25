@@ -58,7 +58,7 @@ const tit=(id,ini,fim)=>{const q="#"+id;L.set(q,{visibility:"visible"},ini).to("
 const tag=(id,a,z)=>L.set(id,{visibility:"visible"},a).fromTo(id,{opacity:0},{opacity:1,duration:.25},a).to(id,{opacity:0,duration:.15},z-.15).set(id,{visibility:"hidden"},z);
 L.to("#capa",{opacity:0,duration:.18},e("capa")-.18).set("#capa",{visibility:"hidden"},e("capa"));tit("arraial",s("arraial"),s("arraial")+2.4);tit("parque",s("parque"),s("parque")+2.4);tit("mar",s("mar"),s("mar")+2.4);tit("noite",s("noite"),s("noite")+3.4);tit("frase",s("frase"),e("frase"));
 tag("#tg0",s("abre"),e("abre"));tag("#tg4",s("fim"),e("fim"));tag("#tg1",s("parque"),e("parque"));tag("#tg2",s("mar"),e("mar"));tag("#tg3",s("noite2"),e("noite2"));
-L.to("#veu",{opacity:.8,duration:.4},s("marca")).to("#veu",{opacity:.86,duration:.4},s("compra")).to("#veu",{opacity:.9,duration:.3},s("fontes")).to("#veu",{opacity:1,duration:.5},D.total/30-.5);
+L.to("#veu",{opacity:.86,duration:.4},s("compra")).to("#veu",{opacity:.8,duration:.4},s("marca")).to("#veu",{opacity:.9,duration:.3},s("fontes")).to("#veu",{opacity:1,duration:.5},D.total/30-.5);
 let m=s("marca");L.set("#marca",{visibility:"visible"},m).fromTo("#marca img",{opacity:0,scale:.82,y:40},{opacity:1,scale:1,y:0,duration:.8,ease:"expo.out"},m+.1).fromTo("#marca p",{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:"power2.out"},m+.7).to("#marca",{opacity:0,duration:.25},e("marca")-.25).set("#marca",{visibility:"hidden"},e("marca"));
 const tela=(q,a,z)=>L.set(q,{visibility:"visible"},a).fromTo(q+" .x",{opacity:0,y:36},{opacity:1,y:0,duration:.45,ease:"power3.out",stagger:.09},a).to(q,{opacity:0,duration:.22},z-.22).set(q,{visibility:"hidden"},z);
 const c=s("compra"),meio=(c+e("compra"))/2;tela("#c1",c,meio);tela("#c2",meio,e("compra"));
@@ -66,8 +66,8 @@ const f=s("fontes");L.set("#fontes",{visibility:"visible"},f).fromTo("#fontes",{
 // selo fixo: a Malinha troca de pose a cada compasso, com o nome da marca ao lado
 {const BT=60/105,P={capa:["oi"],abre:["comemora","pisca"],arraial:["aponta","oi","pisca","comemora"],parque:["praia","comemora","praia","pisca","praia","comemora","praia"],mar:["praia","comemora","oi","praia"],noite:["aponta","pisca","oi"],noite2:["comemora","pisca","comemora"],fim:["oi","comemora"],frase:["pisca"],compra:["embarque","embarque","embarque","celular","celular","celular"]},el={};
 let ult=null;for(const b in P)P[b].forEach((n,i)=>{const t=s(b)+i*4*BT;if(t>=e(b)-.05)return;if(!el[n]){el[n]=new Image();el[n].src="../../site/public/malinha/"+n+"-640.webp";mal.append(el[n])}
-if(n!==ult){if(ult)L.set(el[ult],{opacity:0},t);if(t===0)el[n].style.opacity=1;else L.set(el[n],{opacity:1},t);if(t>0)L.fromTo(el[n],{scaleY:.8,scaleX:1.12,y:0},{scaleY:1,scaleX:1,duration:.42,ease:"back.out(3)",immediateRender:false},t)}ult=n});
-L.set("#selo",{autoAlpha:1},0).to("#selo",{autoAlpha:0,duration:.2},s("marca")-.1).to("#selo",{autoAlpha:1,duration:.3},s("compra")).to("#selo",{autoAlpha:0,duration:.25},e("compra")-.25);
-for(let t=BT*2;t<D.total/30;t+=BT*2)L.to("#mal",{y:-7,duration:.12,yoyo:true,repeat:1,ease:"sine.out"},t)}
+if(n!==ult){if(ult)L.set(el[ult],{opacity:0},t);if(t===0)el[n].style.opacity=1;else L.set(el[n],{opacity:1},t);if(t>0)L.fromTo(el[n],{scaleY:.9,scaleX:1.06,y:0},{scaleY:1,scaleX:1,duration:.45,ease:"back.out(2)",immediateRender:false},t)}ult=n});
+L.set("#selo",{autoAlpha:1},0).to("#selo",{autoAlpha:0,duration:.25},e("compra")-.25);
+for(let t=BT*2;t<D.total/30;t+=BT*2)L.to("#mal",{y:-6,duration:.24,yoyo:true,repeat:1,ease:"sine.out"},t)}
 window.seek=t=>{L.seek(t,false)};window.pronto=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode())));
 </script>
