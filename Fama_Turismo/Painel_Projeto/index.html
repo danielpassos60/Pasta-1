@@ -116,7 +116,7 @@ const F=[
 ["done","Globo interativo e mapa com os destinos"],
 ["wait","Depoimentos de clientes (só reais) · aguardando autorização dos clientes"],
 ["done","Botões de WhatsApp com mensagem automática por viagem"],
-["doing","Evolução para vender mais: reserva, busca por interesse, feriados e convite para amigos · pronta e testada, falta publicar"]]],
+["done","Evolução para vender mais, no ar: reserva, busca por interesse, feriados e convite para amigos"]]],
 ["5 · Contas e pagamento","Cadastro, login e Mercado Pago",[
 ["doing","Cadastro com e-mail, senha e data de nascimento · ativado, falta testar uma conta de cliente"],
 ["doing","Login de cliente separado do acesso dos 2 sócios · conta do Daniel testada, faltam as dos 2 sócios"],
@@ -141,7 +141,7 @@ const F=[
 ["done","Vídeo de apresentação para os sócios, com a Malinha"],
 ["wait","Rastreamento de anúncios (Meta Pixel e Google Analytics) · pronto e testado, aguardando os códigos das contas"],
 ["doing","Testes completos e treinamento dos sócios · guia pronto, falta fazer o treino com eles"]]]];
-const NEXT=["Publicar a nova versão do site","A evolução do site está pronta e testada. Falta aprovar a prévia e ligar o computador da publicação. Depois: testar o cadastro de cliente, criar as contas do Google Analytics e do Meta e receber as respostas dos sócios para criar os acessos, ligar o Mercado Pago e marcar o treino."];
+const NEXT=["Receber as respostas dos sócios","A nova versão do site está no ar. A seguir: testar o cadastro de cliente, criar as contas do Google Analytics e do Meta e receber as respostas dos sócios para criar os acessos, ligar o Mercado Pago e marcar o treino."];
 const lab={done:"Concluído",doing:"Em andamento",todo:"A fazer",wait:"Aguardando"};
 const all=F.flatMap(f=>f[2]);const n=s=>all.filter(i=>i[0]===s).length;
 const p=Math.round((n("done")+n("doing")*.5)/all.length*100);
