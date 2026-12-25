@@ -29,10 +29,21 @@ def costas_cam(ct,cp):
     L=['A experiência','começa antes','do embarque'];tam=270/max(texto(l,1,0,0,'x',"ExtraBold",PF,-.03)[1] for l in L);g=''
     for i,l in enumerate(L):g+=tx(l,tam,0,tam*(.78+1.12*i),ct,k=-.03)
     y=tam*(.78+2.24)+18;return g+rota([(4,y+44),(90,y+44),(130,y+8),(254,y+10)],8.6,1.9,cp,cp,32),y+48
+def insta(x,y,t,c):
+    k=t/24;return f'<g transform="translate({x} {y}) scale({k})" fill="none" stroke="{c}" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.7"/><circle cx="17.6" cy="6.4" r="1.35" fill="{c}" stroke="none"/></g>'
+def costas_coord(ct=BRA,cc=COR,ln='horizontal_negativa',W=280):
+    """costas do coordenador: logo e lema, função em destaque, rastro do avião e Instagram (mm)"""
+    g,h=lg(ln,176,W/2,0,True);le='A experiência começa antes do embarque';k=176/texto(le,1,0,0,'x','SemiBold',PF,0)[1]
+    y=h+11+k*.75;g+=tx(le,k,W/2,y,ct,'SemiBold',PF,0,'meio')
+    t=W/texto('COORDENADOR',1,0,0,'x','ExtraBold',PF,0)[1];y+=20+t*.71;g+=tx('COORDENADOR',t,0,y,ct,'ExtraBold',PF,0)
+    y+=19;g+=rota([(2,y+5),(90,y+5),(150,y-3),(W-13,y+3)],7.4,1.55,cc,cc,24)
+    a='@famaturismo_';q=22;la=texto(a,q,0,0,'x','Bold',PF,-.01)[1];x=(W-la-29)/2;y+=36
+    return g+insta(x,y-17.6,21,cc)+tx(a,q,x+29,y,ct,'Bold',PF,-.01),y+7
 # ------ estampa das peças para o 3D (cm): frente x 0..80, costas x 80..160, y = 4 - z
 def par(f,c):return f'<g>{f}</g><g transform="translate(135 0) scale(-1 1)">{c}</g>'
 def pecas(tipo):
     q=lambda x,z:(x,4-z)
+    coord=tipo=='coordenador';tipo='polo' if coord else tipo
     if tipo=='polo':
         base,tom,pun=MAR,'#1B3757',(COR,BRA)
     else:base,tom,pun='#F6F9FB','#E3ECF3',(COR,COR)
@@ -52,6 +63,7 @@ def pecas(tipo):
         rt=rota([(-24,72),(-2,70),(-6,44),(17,32)],1.5,.3,tom,tom,8);rc=rota([(-24,74),(6,72),(2,50),(19,40)],1.5,.3,tom,tom,8)
         l,h=lg('horizontal_negativa',8.6,7.6,19.6);cp,hh=costas_polo(BRA,'horizontal_negativa')
         fr=com+rt+l;co=com+rc+f'<g transform="translate(-13 13.5) scale(.1)">{cp}</g>'
+        if coord:co=com+f'<g transform="translate(-14 12.6) scale(.1)">{costas_coord()[0]}</g>'
     else:
         l,h=lg('horizontal_positiva',8.6,6.3,18.6);cp,hh=costas_cam(MAR,COR)
         fr=com+rota([(-19,72),(-4,70),(-8,48),(13,38)],1.5,.3,tom,tom,8)+l;co=com+f'<g transform="translate(-13.5 14.5) scale(.1)">{cp}</g>'
@@ -88,12 +100,13 @@ def cordao():
     return g
 CARG=[('guia','GUIA DE TURISMO',COR,MAR),('coordenador','COORDENADOR',AZU,BRA),('equipe','EQUIPE FAMA',NEV,MAR)]
 if __name__=='__main__':
-    for t in('polo','camiseta'):
+    for t in('polo','camiseta','coordenador'):
         c,r=pecas(t);salva(f'{TX}/{t}_cor',svg(180,80,c,'px'),180,80,40);salva(f'{TX}/{t}_relevo',svg(180,80,r,'px'),180,80,40)
     P=OUT+'/Para_a_grafica/'
     for n,ln,w in(('polo_marinho_peito_86mm','horizontal_negativa',86),('camiseta_branca_peito_86mm','horizontal_positiva',86)):
         g,h=logo(ln,w);salva(P+n,svg(w,round(h,1),g),w,round(h,1),12,True)
     g,h=costas_polo(BRA,'horizontal_negativa');salva(P+'polo_marinho_costas_260mm',svg(260,round(h+2,1),g),260,round(h+2,1),12,True)
+    g,h=costas_coord();salva(P+'polo_coordenador_costas_280mm',svg(280,round(h,1),g),280,round(h,1),12,True);print('costas coordenador',h)
     g,h=costas_cam(MAR,COR);salva(P+'camiseta_branca_costas_270mm',svg(270,round(h,1),g),270,round(h,1),12,True)
     for k,t,c,ct in CARG:salva(P+f'cracha_{k}_frente_54x86mm',svg(60,92,frente(t,c,ct)),60,92,20,True)
     salva(P+'cracha_verso_54x86mm',svg(60,92,verso()),60,92,20,True);salva(P+'cordao_20x900mm',svg(900,20,cordao()),900,20,8,True)
