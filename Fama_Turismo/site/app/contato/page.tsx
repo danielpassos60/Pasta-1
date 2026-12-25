@@ -19,7 +19,7 @@ export default function Contato() {
           <div className="canais">
             <a href={waSac("Olá! Vim pelo site da Fama Turismo.")} target="_blank" rel="noopener"><Icone nome="whatsapp" size={40} /><span><b>SAC {CONTATO.sac.exibir}</b>Compras, reservas e pagamento</span></a>
             {GUIA_NO_SITE && <a href={waGuia("Olá! Tenho uma dúvida sobre uma viagem.")} target="_blank" rel="noopener"><Icone nome="guia" size={40} /><span><b>Guia {CONTATO.guia.exibir}</b>Dúvidas sobre roteiro e destino</span></a>}
-            <a href={`mailto:${CONTATO.email}`}><Icone nome="email" size={40} /><span><b>{CONTATO.email}</b>Documentos e outros assuntos</span></a>
+            <a href={`mailto:${CONTATO.email}`}><Icone nome="email" size={40} /><span><b>{CONTATO.email.split("@")[0]}@<wbr />{CONTATO.email.split("@")[1]}</b>Documentos e outros assuntos</span></a>
             <a href={CONTATO.instagram.url} target="_blank" rel="noopener"><Icone nome="instagram" size={40} /><span><b>{CONTATO.instagram.usuario}</b>Novas datas, fotos e bastidores no Instagram</span></a>
           </div>
           <div><h2 className="sub sub--topo">Escreva sua mensagem</h2><FormContato /></div>
