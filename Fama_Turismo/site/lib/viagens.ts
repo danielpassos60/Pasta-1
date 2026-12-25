@@ -3,6 +3,8 @@
 // Onde está `ilustrativas: true` a foto não é do lugar exato. Troque pelas fotos reais da Fama
 // colocando os arquivos em public/fotos/ e atualizando o campo `fotos`.
 
+import { DOC_CRIANCA, DOC_LEVE } from "./documentos";
+
 export type Opcao = { nome: string; preco: number; detalhe?: string; pessoas?: number }; // pessoas: quantas vão nesse preço (padrão 1)
 export type DiaRoteiro = { dia: string; titulo: string; texto: string };
 
@@ -52,7 +54,7 @@ export const VIAGENS: Viagem[] = [
     destaque: "Um dia inteiro de mar calmo, coqueiral e lagoa no litoral sul de Sergipe.",
     descricao: [
       "A Praia do Saco fica no litoral sul de Sergipe, perto da divisa com a Bahia. O mar é calmo, a faixa de areia é larga e o visual é de coqueiral e dunas.",
-      "No mesmo dia visitamos a Lagoa dos Tambaquis, ótima para relaxar. É um bate-volta saindo de Salvador: você aproveita o dia todo e volta para casa à noite.",
+      "No mesmo dia visitamos a Lagoa dos Tambaquis, ótima para relaxar. É um bate-volta: saímos de Salvador às 5h da manhã e começamos a volta às 17h.",
     ],
     selo: "Vagas limitadas",
     fotos: ["/fotos/litoral-coqueiral.jpg", "/fotos/coqueiral-aereo.jpg", "/fotos/praia.jpg", "/fotos/por_do_sol.jpg"],
@@ -60,6 +62,7 @@ export const VIAGENS: Viagem[] = [
     dataIda: "2027-02-21",
     dataVolta: "2027-02-21",
     dataTexto: "Domingo, 21 de fevereiro de 2027",
+    saida: "Saída às 5h da manhã",
     embarque: "Terminal Rodoviário de Salvador",
     transporte: "Ônibus executivo com ar-condicionado",
     precoDesde: 175,
@@ -76,12 +79,12 @@ export const VIAGENS: Viagem[] = [
       "Coordenador de grupo",
       "Pulseira de identificação",
     ],
-    naoInclui: ["Alimentação e bebidas", "Despesas pessoais"],
+    naoInclui: ["Day use em ponto de apoio", "Passeio de buggy", "Alimentação e bebidas", "Despesas pessoais"],
     roteiro: [
-      { dia: "Madrugada", titulo: "Embarque em Salvador", texto: "Saída do Terminal Rodoviário de Salvador. Confirme o horário com o coordenador do grupo." },
-      { dia: "Manhã", titulo: "Praia do Saco", texto: "Chegada e tempo livre para banho de mar, caminhada no coqueiral e almoço nas barracas." },
+      { dia: "5h", titulo: "Embarque em Salvador", texto: "Saída às 5h da manhã do Terminal Rodoviário de Salvador. Confirme com o coordenador do grupo a que horas chegar." },
+      { dia: "Manhã", titulo: "Praia do Saco", texto: "Chegada e passeio de buggy (não incluso)." },
       { dia: "Tarde", titulo: "Lagoa dos Tambaquis", texto: "Transfer até a lagoa para curtir o fim de tarde." },
-      { dia: "Noite", titulo: "Retorno", texto: "Volta para Salvador com chegada à noite." },
+      { dia: "17h", titulo: "Retorno", texto: "Volta para Salvador." },
     ],
     pontos: [
       { nome: "Praia do Saco", texto: "Mar calmo, areia larga e coqueiral, no litoral sul de Sergipe." },
@@ -92,7 +95,8 @@ export const VIAGENS: Viagem[] = [
       { nome: "Sabores de Sergipe", texto: "Experimente a queijadinha e o amendoim cozido vendidos na região." },
     ],
     informacoes: [
-      "Leve documento oficial com foto.",
+      DOC_LEVE,
+      DOC_CRIANCA,
       "Pagamento por Pix para o CNPJ 68.582.992/0001-46 (Fama Turismo).",
       "Leve protetor solar, roupa de banho, toalha e uma muda de roupa para a volta.",
     ],
@@ -108,7 +112,7 @@ export const VIAGENS: Viagem[] = [
     destaque: "Paredões de pedra sobre o Rio São Francisco e a cidade histórica de Piranhas, na Rota do Cangaço.",
     descricao: [
       "Os Cânions do Xingó são um dos cenários mais bonitos do Nordeste: paredões de pedra e água verde-esmeralda no Rio São Francisco.",
-      "A viagem inclui a cidade histórica de Piranhas, às margens do rio, e a Rota do Cangaço, que conta a história de Lampião e Maria Bonita.",
+      "A viagem inclui hospedagem com café da manhã na cidade histórica de Piranhas, às margens do rio, e transfer para os passeios: a Rota do Cangaço, que conta a história de Lampião e Maria Bonita, e os Cânions do Xingó.",
     ],
     selo: "Reserve já",
     fotos: ["/fotos/rio-sao-francisco.jpg", "/fotos/canion-paulo-afonso.jpg"],
@@ -154,7 +158,8 @@ export const VIAGENS: Viagem[] = [
       { nome: "Comida sertaneja", texto: "Carne de sol, macaxeira e queijo coalho." },
     ],
     informacoes: [
-      "Leve documento oficial com foto. Crianças precisam de certidão de nascimento ou RG.",
+      DOC_LEVE,
+      DOC_CRIANCA,
       "Crianças até 6 anos pagam R$ 50.",
       "Use tênis confortável para a Rota do Cangaço e leve boné e protetor solar.",
     ],
@@ -189,7 +194,7 @@ export const VIAGENS: Viagem[] = [
       "Coordenador de grupo",
       "Pulseira de identificação",
     ],
-    naoInclui: ["Ingresso do Eco Parque", "Almoço e jantar", "Despesas pessoais"],
+    naoInclui: ["Ingresso do Eco Parque", "Travessia de balsa", "Transporte local", "Almoço e jantar", "Despesas pessoais"],
     roteiro: [
       { dia: "29/04", titulo: "Embarque", texto: "Saída de Salvador rumo a Porto Seguro." },
       { dia: "30/04", titulo: "Eco Parque e Arraial d'Ajuda", texto: "Dia no Eco Parque de Arraial d'Ajuda (ingresso não incluso) e visita à igreja de Arraial." },
@@ -207,9 +212,10 @@ export const VIAGENS: Viagem[] = [
       { nome: "Passarela do Álcool", texto: "Capeta, a bebida típica, e barraquinhas de comida a noite toda." },
     ],
     informacoes: [
-      "Leve documento oficial com foto.",
+      DOC_LEVE,
+      DOC_CRIANCA,
       "As noites são livres para aproveitar a Passarela do Álcool.",
-      "O ingresso do Eco Parque é comprado à parte.",
+      "O ingresso do Eco Parque, a travessia de balsa e o transporte local são pagos à parte.",
     ],
     icones: ["onibus", "hospedagem", "cafe", "guia", "coordenador"],
   },

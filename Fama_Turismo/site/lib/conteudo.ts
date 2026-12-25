@@ -1,5 +1,6 @@
 // Textos usados em mais de uma página (home, Como funciona, Dúvidas, Sobre).
 import { CONTATO, GUIA_NO_SITE } from "./contato";
+import { DOC_CRIANCA, DOC_LEVE } from "./documentos";
 
 export const DIFERENCIAIS: [string, string, string][] = [
   ["onibus", "Ônibus confortável", "Executivo, semi-leito ou double deck, sempre com ar-condicionado."],
@@ -40,7 +41,7 @@ export const DUVIDAS: { tema: string; itens: Pergunta[] }[] = [
     tema: "Embarque e viagem",
     itens: [
       ["De onde saem as viagens?", "As viagens saem de Salvador. O local e o horário exatos de embarque estão na página de cada viagem e são confirmados pelo coordenador. Atenção: desde janeiro de 2026 a rodoviária de Salvador funciona em Águas Claras, ao lado do metrô."],
-      ["Quais documentos levar?", "Documento oficial com foto. Crianças precisam de certidão de nascimento ou RG."],
+      ["Quais documentos levar?", `${DOC_LEVE} ${DOC_CRIANCA}`],
       ["Para que serve a pulseira?", "Ela identifica quem é do grupo. Ajuda o guia e o coordenador nas paradas, nos passeios e na volta ao ônibus."],
       ["O que levar na mala?", "Use a página Monte sua mala: escolha a viagem, marque o que já separou e mande a lista para o seu WhatsApp."],
     ],

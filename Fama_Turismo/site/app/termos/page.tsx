@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CONTATO, waSac } from "@/lib/contato";
+import { DOC_CRIANCA, DOC_LEVE } from "@/lib/documentos";
 
 export const metadata: Metadata = {
   title: "Termos de uso",
@@ -11,7 +12,7 @@ export default function Termos() {
   return (
     <article className="wrap wrap--estreito prosa prosa--pag">
       <h1>Termos de uso</h1>
-      <p>Estas são as regras para usar o site e reservar viagens com a Fama Turismo. Atualizado em 23 de dezembro de 2026.</p>
+      <p>Estas são as regras para usar o site e reservar viagens com a Fama Turismo. Atualizado em 25 de dezembro de 2026.</p>
       <h2>Quem somos</h2>
       <p>{CONTATO.razao}, CNPJ {CONTATO.cnpj}. Atendimento pelo WhatsApp {CONTATO.sac.exibir} e pelo e‑mail <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>.</p>
       <h2>Sua conta</h2>
@@ -25,9 +26,10 @@ export default function Termos() {
       <h2>Mudanças na viagem</h2>
       <p>Se a Fama precisar mudar a data, o roteiro ou cancelar a viagem, avisamos pelo WhatsApp que você cadastrou. Os seus direitos seguem o Código de Defesa do Consumidor, inclusive a devolução do valor pago quando a viagem é cancelada por nós.</p>
       <h2>No dia do embarque</h2>
-      <p>Leve documento oficial com foto e chegue no horário combinado com o coordenador. Quem chega depois da saída do ônibus pode perder a viagem.</p>
+      <p>{DOC_LEVE} {DOC_CRIANCA}</p>
+      <p>Chegue no horário combinado com o coordenador. Quem chega depois da saída do ônibus pode perder a viagem.</p>
       <h2>Crianças e adolescentes</h2>
-      <p>Menores de 16 anos viajam com o pai, a mãe, o responsável legal ou um parente adulto próximo, como avós, irmãos e tios, com documento que prove o parentesco. Com outro adulto, é preciso levar autorização escrita dos pais ou do responsável. Fale com o SAC antes de reservar.</p>
+      <p>Menores de 16 anos viajam com o pai, a mãe, o responsável legal ou um parente adulto próximo, como avós, irmãos e tios, com documento que prove o parentesco. Com outro adulto, é preciso levar autorização escrita dos pais ou do responsável, com firma reconhecida em cartório, e cópia dos documentos deles. Fale com o SAC antes de reservar.</p>
       <h2>Fotos e textos do site</h2>
       <p>A marca, os textos e as artes são da Fama Turismo e não podem ser usados sem autorização. Fotos com o aviso de ilustrativa não mostram o lugar exato da viagem.</p>
       <h2>Privacidade</h2>

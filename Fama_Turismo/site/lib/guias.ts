@@ -20,7 +20,7 @@ export const GUIAS: Guia[] = [
     titulo: "Cânions do Xingó saindo de Salvador: guia completo",
     resumo: "Como ir aos Cânions do Xingó e a Piranhas saindo de Salvador, o que fazer, quando ir, o que levar e quanto custa a excursão.",
     foto: "/fotos/rio-sao-francisco.jpg",
-    atualizado: "2026-12-23",
+    atualizado: "2026-12-25",
     secoes: [
       {
         titulo: "Onde ficam os Cânions do Xingó",
@@ -48,7 +48,7 @@ export const GUIAS: Guia[] = [
         titulo: "Quando ir e o que levar",
         paragrafos: [
           "A região é de clima semiárido: chove pouco e faz sol e calor quase o ano inteiro, então dá para ir em qualquer época.",
-          "Leve protetor solar, boné, roupa de banho, tênis confortável para a trilha da Rota do Cangaço e documento oficial com foto.",
+          "Leve protetor solar, boné, roupa de banho, tênis confortável para a trilha da Rota do Cangaço e documento original (RG ou identidade profissional).",
         ],
       },
     ],
@@ -64,7 +64,7 @@ export const GUIAS: Guia[] = [
     titulo: "Praia do Saco (SE): bate-volta saindo de Salvador",
     resumo: "Guia da Praia do Saco, no litoral sul de Sergipe: como é a praia, o que fazer, o que levar e o bate-volta saindo de Salvador.",
     foto: "/fotos/litoral-coqueiral.jpg",
-    atualizado: "2026-12-23",
+    atualizado: "2026-12-25",
     secoes: [
       {
         titulo: "Como é a Praia do Saco",
@@ -76,15 +76,15 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Bate-volta saindo de Salvador",
         paragrafos: [
-          "Dá para conhecer a Praia do Saco em um dia: o ônibus sai de madrugada de Salvador, você aproveita a praia o dia inteiro e volta à noite.",
+          "Dá para conhecer a Praia do Saco em um dia: no bate-volta da Fama, o ônibus sai de Salvador às 5h da manhã e começa a volta às 17h.",
           "No bate-volta da Fama Turismo o dia inclui também a Lagoa dos Tambaquis, com ônibus executivo com ar-condicionado, guia local e coordenador de grupo.",
         ],
       },
       {
         titulo: "O que levar",
         paragrafos: [
-          "Protetor solar, roupa de banho, toalha, chapéu ou boné, uma muda de roupa para a volta e documento oficial com foto.",
-          "Nas barracas da praia há peixe frito, moqueca e caranguejo. Alimentação não está inclusa no bate-volta.",
+          "Protetor solar, roupa de banho, toalha, chapéu ou boné, uma muda de roupa para a volta e documento original (RG ou identidade profissional).",
+          "Nas barracas da praia há peixe frito, moqueca e caranguejo. Alimentação, day use em ponto de apoio e passeio de buggy não estão inclusos no bate-volta.",
         ],
       },
     ],
@@ -100,7 +100,7 @@ export const GUIAS: Guia[] = [
     titulo: "Porto Seguro e Arraial d'Ajuda saindo de Salvador: guia da excursão",
     resumo: "O que fazer em Porto Seguro e Arraial d'Ajuda, quando ir, onde comer e como é a excursão de ônibus saindo de Salvador.",
     foto: "/fotos/trancoso-aerea.jpg",
-    atualizado: "2026-12-23",
+    atualizado: "2026-12-25",
     secoes: [
       {
         titulo: "Por que ir a Porto Seguro",
@@ -133,7 +133,7 @@ export const GUIAS: Guia[] = [
     ],
     faq: [
       ["O ingresso do Eco Parque está incluso?", "Não. Na excursão da Fama Turismo o ingresso do Eco Parque de Arraial d'Ajuda é comprado à parte."],
-      ["Como chegar de Porto Seguro a Arraial d'Ajuda?", "De balsa, atravessando o Rio Buranhém. A travessia é curta. A visita a Arraial d'Ajuda faz parte do roteiro da excursão da Fama Turismo."],
+      ["Como chegar de Porto Seguro a Arraial d'Ajuda?", "De balsa, atravessando o Rio Buranhém. A travessia é curta e não está inclusa na excursão. A visita a Arraial d'Ajuda faz parte do roteiro da excursão da Fama Turismo."],
       ["Quanto custa a excursão para Porto Seguro saindo de Salvador?", "Na Fama Turismo, R$ 799 por pessoa, com hotel e café da manhã, ônibus double deck, guia e coordenador."],
     ],
   },
