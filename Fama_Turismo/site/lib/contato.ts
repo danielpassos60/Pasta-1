@@ -14,8 +14,8 @@ export const wa = (numero: string, texto: string) =>
 export const waSac = (t: string) => wa(CONTATO.sac.numero, t);
 // Convite para mandar a viagem aos amigos: abre o WhatsApp para a pessoa escolher com quem falar.
 export const waAmigos = (t: string) => `https://wa.me/?text=${encodeURIComponent(t)}`;
-// Para atender só pelo SAC, troque para false: o número do guia sai do site inteiro e as dúvidas passam a ir para o SAC.
-export const GUIA_NO_SITE: boolean = true;
+// Atendimento só pelo SAC. Trocar para true mostra o número do guia no site de novo.
+export const GUIA_NO_SITE: boolean = false;
 export const waGuia = (t: string) => wa(GUIA_NO_SITE ? CONTATO.guia.numero : CONTATO.sac.numero, t);
 export const FALAR_COM_GUIA = GUIA_NO_SITE ? "Falar com o guia" : "Tirar uma dúvida";
 

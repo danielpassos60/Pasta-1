@@ -18,7 +18,7 @@ export function Cookies() {
       const a = (ev.target as Element | null)?.closest?.("a");
       if (!a?.href.startsWith("https://wa.me/")) return;
       if (a.dataset.reserva) rastrear("reserva", { viagem: a.dataset.reserva, valor: Number(a.dataset.valor) || undefined });
-      else rastrear("contato", { canal: a.href.startsWith("https://wa.me/?") ? "convite" : a.href.includes(CONTATO.guia.numero) ? "guia" : "sac" });
+      else rastrear("contato", { canal: a.href.startsWith("https://wa.me/?") ? "convite" : !a.href.includes(CONTATO.sac.numero) ? "guia" : "sac" });
     };
     window.addEventListener(REABRIR, abre);
     document.addEventListener("click", clique);

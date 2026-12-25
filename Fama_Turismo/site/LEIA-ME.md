@@ -8,7 +8,7 @@ Next.js 15 exportado como site estático (pasta `out/`). Pronto para Netlify (`n
 - Campos opcionais de cada viagem em `lib/viagens.ts`. Só aparecem no site quando preenchidos com dado real: `vagas` (lugares que restam), `inscricoesAte` (último dia para reservar) e `sinal` (valor por pessoa para garantir a vaga).
 - Viagem que já saiu deixa de ser vendida sozinha (`disponiveis()` na publicação e `components/Prazo.tsx` no aparelho de quem visita).
 - Cadastur: preencha `cadastur` em `lib/contato.ts` e o número aparece no rodapé e na reserva.
-- Atender só pelo SAC: troque `GUIA_NO_SITE` para `false` em `lib/contato.ts` e o número do guia sai do site inteiro.
+- O site atende só pelo SAC. Para mostrar o número do guia de novo, troque `GUIA_NO_SITE` para `true` em `lib/contato.ts`.
 - Links para divulgar: `/viagens/?gosto=praia` (ou `natureza`, `historia`, `parque`). Com `?de=insta`, `?de=tiktok` ou `?de=panfleto` no fim, a mensagem do WhatsApp chega dizendo de onde a pessoa veio.
 - Feriados: `lib/feriados.ts`, página `/feriados-2027/`.
 - Imagens do link no WhatsApp: `node ferramentas/og.mjs` depois de mudar uma viagem.
