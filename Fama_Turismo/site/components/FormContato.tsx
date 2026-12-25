@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { VIAGENS } from "@/lib/viagens";
 import { rastrear } from "@/lib/rastreio";
-import { waSac, waGuia } from "@/lib/contato";
+import { comOrigem } from "@/lib/origem";
+import { GUIA_NO_SITE, waSac, waGuia } from "@/lib/contato";
 
 // Monta a mensagem e abre o WhatsApp certo: compra vai para o SAC, dúvida vai para o guia. Nada é guardado no site.
 export function FormContato() {
@@ -12,7 +13,7 @@ export function FormContato() {
     const d = new FormData(e.currentTarget), g = (k: string) => String(d.get(k) ?? "").trim();
     const t = `Olá! Meu nome é ${g("nome")}.${g("viagem") ? `\nViagem: *${g("viagem")}*` : ""}\n${g("mensagem")}`;
     rastrear("contato", { canal: assunto === "compra" ? "sac" : "guia" });
-    window.open(assunto === "compra" ? waSac(t) : waGuia(t), "_blank", "noopener");
+    window.open((assunto === "compra" ? waSac : waGuia)(comOrigem(t)), "_blank", "noopener");
   };
   return (
     <form className="form" onSubmit={enviar}>
@@ -24,7 +25,7 @@ export function FormContato() {
       <label className="campo">Seu nome<input name="nome" autoComplete="name" required /></label>
       <label className="campo">Viagem<select name="viagem" defaultValue=""><option value="">Ainda não sei</option>{VIAGENS.map((v) => <option key={v.slug}>{v.titulo}</option>)}</select></label>
       <label className="campo">Mensagem<textarea name="mensagem" rows={4} required /></label>
-      <button className="btn btn--coral btn--lg">Abrir no WhatsApp do {assunto === "compra" ? "SAC" : "guia"}</button>
+      <button className="btn btn--coral btn--lg">Abrir no WhatsApp do {assunto === "compra" || !GUIA_NO_SITE ? "SAC" : "guia"}</button>
     </form>
   );
 }

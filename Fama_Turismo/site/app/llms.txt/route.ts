@@ -1,21 +1,21 @@
 // /llms.txt: resumo do site em texto simples para assistentes de IA (padrão llmstxt.org).
 // Gerado a partir dos mesmos dados do site, então preços e datas nunca ficam desatualizados aqui.
-import { VIAGENS, brl } from "@/lib/viagens";
+import { VIAGENS, brl, venda } from "@/lib/viagens";
 import { GUIAS } from "@/lib/guias";
-import { CONTATO } from "@/lib/contato";
+import { CONTATO, GUIA_NO_SITE } from "@/lib/contato";
 import { SITE } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  const disp = VIAGENS.filter((v) => v.status === "disponivel");
-  const breve = VIAGENS.filter((v) => v.status !== "disponivel");
+  const disp = VIAGENS.filter(venda);
+  const breve = VIAGENS.filter((v) => !venda(v));
   const linhas = [
     "# Fama Turismo",
     "",
     `> Agência de turismo de Salvador (BA) que organiza excursões e bate-voltas de ônibus saindo de Salvador, com guia local, coordenador de grupo e pulseira de identificação em todas as viagens. ${CONTATO.razao}, CNPJ ${CONTATO.cnpj}. Lema: "${CONTATO.lema}".`,
     "",
-    `Reservas pelo WhatsApp do SAC: ${CONTATO.sac.exibir}. Dúvidas sobre roteiros com o guia: ${CONTATO.guia.exibir}. E-mail: ${CONTATO.email}.`,
+    `Reservas pelo WhatsApp do SAC: ${CONTATO.sac.exibir}. ${GUIA_NO_SITE ? `Dúvidas sobre roteiros com o guia: ${CONTATO.guia.exibir}. ` : ""}E-mail: ${CONTATO.email}. Instagram: ${CONTATO.instagram.url}.`,
     "",
     "## Viagens com vendas abertas",
     "",
@@ -30,6 +30,7 @@ export function GET() {
     `- [Todas as viagens e agenda](${SITE}/viagens/)`,
     `- [Destinos no mapa](${SITE}/destinos/)`,
     `- [Como funciona, da reserva à volta](${SITE}/como-funciona/)`,
+    `- [Feriados de 2027 para viajar saindo de Salvador](${SITE}/feriados-2027/)`,
     `- [O que levar na mala](${SITE}/monte-sua-mala/)`,
     `- [Dúvidas frequentes](${SITE}/duvidas/)`,
     `- [Perguntas prontas para pesquisar o destino](${SITE}/pergunte-ao-chatgpt/)`,

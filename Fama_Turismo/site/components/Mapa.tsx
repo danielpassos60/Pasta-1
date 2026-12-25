@@ -2,7 +2,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { PONTOS } from "@/lib/mapa";
-import { Viagem, PONTO_DO_MAPA, brl } from "@/lib/viagens";
+import { Viagem, PONTO_DO_MAPA, brl, venda } from "@/lib/viagens";
 import { legenda } from "@/lib/legendas";
 import { Foto } from "./Foto";
 
@@ -49,10 +49,10 @@ export function Mapa({ viagens }: { viagens: Viagem[] }) {
       <div className="mapa__card">
         <span className="mapa__foto"><Foto src={v.fotos[0]} alt={v.titulo} sizes="(max-width: 1020px) 100vw, 560px" /><span className="legenda">{legenda(v.fotos[0])}</span></span>
         <div>
-          <span className={`tag ${v.status}`}>{v.status === "disponivel" ? "Vendas abertas" : "Em breve"}</span>
+          <span className={`tag ${v.status}`}>{venda(v) ? "Vendas abertas" : v.status === "disponivel" ? "Próxima data em breve" : "Em breve"}</span>
           <h3>{v.titulo} <small>{v.estado}</small></h3>
           <p>{v.destaque}</p>
-          {v.status === "disponivel"
+          {venda(v)
             ? <a className="btn btn--coral" href={`/viagens/${v.slug}/`}>{v.dataTexto} · R$ {brl(v.precoDesde!)}</a>
             : <a className="btn btn--marinho" href={`/viagens/${v.slug}/`}>Ver destino</a>}
         </div>

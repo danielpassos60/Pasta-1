@@ -3,6 +3,8 @@ export const CONTATO = {
   guia: { label: "Guia · dúvidas sobre as viagens", numero: "5571991012641", exibir: "(71) 99101-2641" },
   email: "atendimento@agenciafamaturismo.com.br",
   site: "famaturismooficial.com.br",
+  instagram: { usuario: "@famaturismo_", url: "https://www.instagram.com/famaturismo_/" },
+  cadastur: "", // número do Cadastur (Ministério do Turismo). Aparece no rodapé, em Sobre e na reserva quando for preenchido.
   cnpj: "68.582.992/0001-46",
   razao: "Fama Turismo Negócios e Eventos Ltda",
   lema: "A experiência começa antes do embarque",
@@ -10,7 +12,12 @@ export const CONTATO = {
 export const wa = (numero: string, texto: string) =>
   `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 export const waSac = (t: string) => wa(CONTATO.sac.numero, t);
-export const waGuia = (t: string) => wa(CONTATO.guia.numero, t);
+// Convite para mandar a viagem aos amigos: abre o WhatsApp para a pessoa escolher com quem falar.
+export const waAmigos = (t: string) => `https://wa.me/?text=${encodeURIComponent(t)}`;
+// Para atender só pelo SAC, troque para false: o número do guia sai do site inteiro e as dúvidas passam a ir para o SAC.
+export const GUIA_NO_SITE: boolean = true;
+export const waGuia = (t: string) => wa(GUIA_NO_SITE ? CONTATO.guia.numero : CONTATO.sac.numero, t);
+export const FALAR_COM_GUIA = GUIA_NO_SITE ? "Falar com o guia" : "Tirar uma dúvida";
 
 // Depoimentos: só aparecem no site quando autorizados pelos clientes.
 export const DEPOIMENTOS_AUTORIZADOS = false;

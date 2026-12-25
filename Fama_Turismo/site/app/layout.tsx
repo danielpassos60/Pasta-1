@@ -4,8 +4,9 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsFlutuante } from "@/components/WhatsFlutuante";
+import { Origem } from "@/components/Origem";
 import { Cookies } from "@/components/Cookies";
-import { ld, jsonLdAgencia } from "@/lib/seo";
+import { ld, og, jsonLdAgencia } from "@/lib/seo";
 
 const jakarta = localFont({
   src: [
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   title: { default: "Fama Turismo · Excursões e bate-voltas saindo de Salvador", template: "%s · Fama Turismo" },
   description: "Excursões e bate-voltas saindo de Salvador com ônibus confortável, guia local e coordenador. Xingó, Porto Seguro, Praia do Saco e muito mais. A experiência começa antes do embarque.",
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },
-  openGraph: { type: "website", locale: "pt_BR", siteName: "Fama Turismo", images: ["/fotos/praia.jpg"] },
+  ...og("/og/fama.jpg"),
   alternates: { canonical: "/" },
 };
 export const viewport: Viewport = { themeColor: "#142A43" };
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <WhatsFlutuante />
+        <Origem />
         <Cookies />
       </body>
     </html>

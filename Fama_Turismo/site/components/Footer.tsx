@@ -1,4 +1,4 @@
-import { CONTATO, waSac, waGuia } from "@/lib/contato";
+import { CONTATO, GUIA_NO_SITE, waSac, waGuia } from "@/lib/contato";
 import { disponiveis } from "@/lib/viagens";
 import { LinkCookies } from "./Cookies";
 import { Logo } from "./Logo";
@@ -26,6 +26,7 @@ export function Footer() {
           <a href="/como-funciona/">Como funciona</a>
           <a href="/monte-sua-mala/">Monte sua mala</a>
           <a href="/guias/">Guias de viagem</a>
+          <a href="/feriados-2027/">Feriados de 2027</a>
           <a href="/duvidas/">Dúvidas frequentes</a>
           <a href="/pergunte-ao-chatgpt/">Pergunte ao ChatGPT</a>
           <a href="/entrar/">Entrar ou criar conta</a>
@@ -36,13 +37,14 @@ export function Footer() {
         <div>
           <h2>Atendimento</h2>
           <a href={waSac("Olá! Vim pelo site da Fama Turismo.")} target="_blank" rel="noopener"><Icone nome="whatsapp" a="#fff" b="#E77B59" size={18} />SAC {CONTATO.sac.exibir}</a>
-          <a href={waGuia("Olá! Tenho uma dúvida sobre uma viagem.")} target="_blank" rel="noopener"><Icone nome="guia" a="#fff" b="#E77B59" size={18} />Guia {CONTATO.guia.exibir}</a>
+          {GUIA_NO_SITE && <a href={waGuia("Olá! Tenho uma dúvida sobre uma viagem.")} target="_blank" rel="noopener"><Icone nome="guia" a="#fff" b="#E77B59" size={18} />Guia {CONTATO.guia.exibir}</a>}
           <a href={`mailto:${CONTATO.email}`}><Icone nome="email" a="#fff" b="#E77B59" size={18} />{CONTATO.email}</a>
+          <a href={CONTATO.instagram.url} target="_blank" rel="noopener"><Icone nome="instagram" a="#fff" b="#E77B59" size={18} />{CONTATO.instagram.usuario}</a>
           <span className="footer__small">Embarques em Salvador, Bahia</span>
         </div>
       </div>
       <div className="wrap footer__base">
-        <span>{CONTATO.razao} · CNPJ {CONTATO.cnpj}</span>
+        <span>{CONTATO.razao} · CNPJ {CONTATO.cnpj}{CONTATO.cadastur && ` · Cadastur ${CONTATO.cadastur}`}</span>
         <span>Desenvolvido por <b>Daniel Passos · Estúdio Digital</b></span>
       </div>
     </footer>

@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GUIAS, guiaPorSlug } from "@/lib/guias";
-import { porSlug, brl } from "@/lib/viagens";
+import { porSlug, brl, venda } from "@/lib/viagens";
 import { legenda } from "@/lib/legendas";
 import { Foto } from "@/components/Foto";
 import { CardViagem } from "@/components/CardViagem";
-import { SITE, ld, jsonLdFaq, jsonLdMigalha } from "@/lib/seo";
+import { SITE, og, ld, jsonLdFaq, jsonLdMigalha } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return GUIAS.map((g) => ({ slug: g.slug })); }
@@ -13,7 +13,7 @@ export function generateStaticParams() { return GUIAS.map((g) => ({ slug: g.slug
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const g = guiaPorSlug((await params).slug);
   if (!g) return {};
-  return { title: g.titulo, description: g.resumo, alternates: { canonical: `/guias/${g.slug}/` }, openGraph: { type: "article", images: [g.foto] } };
+  return { title: g.titulo, description: g.resumo, alternates: { canonical: `/guias/${g.slug}/` }, ...og(`/og/guia-${g.slug}.jpg`, `/guias/${g.slug}/`) };
 }
 
 export default async function PaginaGuia({ params }: { params: Promise<{ slug: string }> }) {
@@ -43,7 +43,7 @@ export default async function PaginaGuia({ params }: { params: Promise<{ slug: s
             {s.paragrafos.map((p) => <p key={p}>{p}</p>)}
           </section>
         ))}
-        {v.status === "disponivel" && (
+        {venda(v) && (
           <aside className="guia__cta">
             <div>
               <span className="kicker">Próxima saída de Salvador</span>
@@ -59,9 +59,9 @@ export default async function PaginaGuia({ params }: { params: Promise<{ slug: s
         </section>
         <p className="guia__data">Atualizado em {new Date(g.atualizado + "T12:00:00").toLocaleDateString("pt-BR")}.</p>
       </article>
-      <section className="secao secao--nevoa">
+      {venda(v) && <section className="secao secao--nevoa">
         <div className="wrap"><div className="grade grade--1"><CardViagem v={v} /></div></div>
-      </section>
+      </section>}
     </>
   );
 }

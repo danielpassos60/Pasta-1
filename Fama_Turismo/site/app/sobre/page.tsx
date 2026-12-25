@@ -43,6 +43,7 @@ export default function Sobre() {
           <dl className="dados">
             <div><dt>Razão social</dt><dd>{CONTATO.razao}</dd></div>
             <div><dt>CNPJ</dt><dd>{CONTATO.cnpj}</dd></div>
+            {CONTATO.cadastur && <div><dt>Cadastur</dt><dd>{CONTATO.cadastur}</dd></div>}
             <div><dt>Embarques</dt><dd>Salvador, Bahia</dd></div>
             <div><dt>E-mail</dt><dd><a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a></dd></div>
           </dl>

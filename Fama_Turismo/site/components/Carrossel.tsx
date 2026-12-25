@@ -1,14 +1,22 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Viagem, brl } from "@/lib/viagens";
 import { Icone } from "./Icones";
 import { legenda } from "@/lib/legendas";
 import { Foto } from "./Foto";
 import { Contagem } from "./Contagem";
+import { Cabeca } from "./Cabeca";
 
-export function Carrossel({ viagens }: { viagens: Viagem[] }) {
+// Sem nenhuma viagem à venda, a página inicial continua de pé e convida para a próxima data.
+export const SemViagens = () => <Cabeca foto="/fotos/trancoso-aerea.jpg" legenda="Trancoso, Porto Seguro" atual="Fama Turismo" titulo="Novas datas em breve" texto="Estamos fechando as próximas viagens saindo de Salvador. Escolha um destino e peça para ser avisado primeiro." />;
+
+export function Carrossel({ viagens: todas }: { viagens: Viagem[] }) {
+  const [viagens, setViagens] = useState(todas);
+  useEffect(() => { const hoje = new Date().toLocaleDateString("en-CA", { timeZone: "America/Bahia" }); if (todas.some((v) => v.dataIda! < hoje)) { setViagens(todas.filter((v) => v.dataIda! >= hoje)); setI(0); } }, [todas]);
   const [i, setI] = useState(0);
   const [pausa, setPausa] = useState(false);
+  const parou = useRef(false); // quem escolheu uma viagem, ou pediu menos movimento no aparelho, não vê a foto trocar sozinha
+  const ir = (k: number) => { parou.current = true; setI(k); };
   const n = viagens.length;
   // Só a 1ª foto carrega com prioridade; as outras entram depois que a página abriu (LCP mais rápido).
   const [demais, setDemais] = useState(false);
@@ -19,12 +27,13 @@ export function Carrossel({ viagens }: { viagens: Viagem[] }) {
     return () => window.removeEventListener("load", f);
   }, []);
   useEffect(() => {
-    if (pausa) return;
+    if (pausa || parou.current || n < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => setI((x) => (x + 1) % n), 6500);
     return () => clearTimeout(t);
   }, [i, pausa, n]);
+  if (!n) return <SemViagens />;
   return (
-    <section className="topo hero" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} aria-roledescription="carrossel">
+    <section className="topo hero" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} onFocus={() => setPausa(true)} onBlur={() => setPausa(false)} aria-label="Próximas viagens" aria-roledescription="carrossel">
       {viagens.map((v, k) => (
         <div key={v.slug} className={`hero__slide ${k === i ? "on" : ""}`} aria-hidden={k !== i}>
           {(k === 0 || demais || k === i) && <Foto src={v.fotos[0]} alt="" className="hero__img" prioridade={k === 0} />}
@@ -32,7 +41,7 @@ export function Carrossel({ viagens }: { viagens: Viagem[] }) {
           <div className="wrap hero__in">
             <div className="hero__txt">
               <span className="hero__kick">{v.tipo} · {v.estado}</span>
-              <h1>{v.titulo}</h1>
+              {k === 0 ? <h1 className="hero__h">{v.titulo}</h1> : <h2 className="hero__h">{v.titulo}</h2>}
               <p>{v.destaque}</p>
             </div>
             <div className="bilhete">
@@ -51,14 +60,14 @@ export function Carrossel({ viagens }: { viagens: Viagem[] }) {
         </div>
       ))}
       <div className="hero__nav wrap">
-        <button aria-label="Anterior" onClick={() => setI((i - 1 + n) % n)}>‹</button>
+        <button aria-label="Anterior" onClick={() => ir((i - 1 + n) % n)}>‹</button>
         {viagens.map((v, k) => (
-          <button key={v.slug} className={`hero__dot ${k === i ? "on" : ""}`} aria-label={v.curto} onClick={() => setI(k)}>
+          <button key={v.slug} className={`hero__dot ${k === i ? "on" : ""}`} aria-label={v.curto} onClick={() => ir(k)}>
             {demais && <Foto src={v.fotos[0]} alt="" sizes="96px" />}
             <span>{v.curto}</span>
           </button>
         ))}
-        <button aria-label="Próxima" onClick={() => setI((i + 1) % n)}>›</button>
+        <button aria-label="Próxima" onClick={() => ir((i + 1) % n)}>›</button>
       </div>
       <span className="legenda">{legenda(viagens[i].fotos[0])}</span>
     </section>

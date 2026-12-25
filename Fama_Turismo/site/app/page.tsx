@@ -1,4 +1,4 @@
-import { Carrossel } from "@/components/Carrossel";
+import { Carrossel, SemViagens } from "@/components/Carrossel";
 import { ld, jsonLdFaq } from "@/lib/seo";
 import { Passagem } from "@/components/Passagem";
 import { Destino } from "@/components/Destino";
@@ -7,6 +7,8 @@ import { MalaDesenho } from "@/components/MalaDesenho";
 import { Malinha } from "@/components/Malinha";
 import { Rastro } from "@/components/Rastro";
 import { Foto } from "@/components/Foto";
+import { Interesses } from "@/components/Interesses";
+import { Continuar } from "@/components/UltimaViagem";
 import { Mapa } from "@/components/Mapa";
 import { Icone } from "@/components/Icones";
 import { VIAGENS, disponiveis, emBreve } from "@/lib/viagens";
@@ -19,7 +21,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLdFaq(FAQ))} />
-      <Carrossel viagens={disp} />
+      {disp.length ? <Carrossel viagens={disp} /> : <SemViagens />}
 
       <section className="faixa">
         <div className="wrap faixa__in">
@@ -31,6 +33,7 @@ export default function Home() {
 
       <section className="secao" id="viagens">
         <div className="wrap">
+          <Continuar />
           <div className="titulo">
             <span className="kicker">Vendas abertas</span>
             <h2>Próximas viagens</h2>
@@ -38,6 +41,7 @@ export default function Home() {
           </div>
           <div className="passagens">{disp.map((v) => <Passagem key={v.slug} v={v} />)}</div>
           <a className="seta" href="/viagens/">Ver a agenda completa</a>
+          <Interesses />
         </div>
       </section>
 

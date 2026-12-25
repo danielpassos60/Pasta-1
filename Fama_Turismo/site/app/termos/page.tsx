@@ -19,7 +19,7 @@ export default function Termos() {
       <h2>Reserva e pagamento</h2>
       <p>O preço, a data, o roteiro e o que está incluso ficam na página de cada viagem. O pedido feito pelo site abre uma conversa com o SAC. A vaga só é garantida depois que o pagamento é confirmado.</p>
       <p>Hoje o pagamento é por Pix, sempre para o CNPJ {CONTATO.cnpj}. Antes de pagar, confira se o nome que aparece é o da Fama Turismo.</p>
-      <h2>Desistência</h2>
+      <h2 id="desistencia">Desistência</h2>
       <p>Quem compra pela internet ou pelo WhatsApp pode desistir em até 7 dias corridos depois da compra e receber de volta tudo o que pagou, como garante o artigo 49 do Código de Defesa do Consumidor. Depois desse prazo, valem as condições de cancelamento informadas pelo SAC na confirmação da reserva.</p>
       <p>Para desistir, <a href={waSac("Olá! Quero desistir de uma reserva.")} target="_blank" rel="noopener">escreva para o SAC</a> com seu nome completo e a viagem.</p>
       <h2>Mudanças na viagem</h2>

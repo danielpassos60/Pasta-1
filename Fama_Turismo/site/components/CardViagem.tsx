@@ -1,6 +1,7 @@
 import { Viagem, brl } from "@/lib/viagens";
 import { Icone, NOMES } from "./Icones";
 import { Foto } from "./Foto";
+import { AteSair } from "./Prazo";
 
 const dataCurta = (v: Viagem) => {
   if (!v.dataIda) return "";
@@ -10,7 +11,7 @@ const dataCurta = (v: Viagem) => {
 
 export function CardViagem({ v }: { v: Viagem }) {
   return (
-    <a className="card" href={`/viagens/${v.slug}`}>
+    <AteSair data={v.dataIda}><a className="card" href={`/viagens/${v.slug}/`}>
       <div className="card__foto">
         <Foto src={v.fotos[0]} alt={v.titulo} sizes="(max-width: 720px) 100vw, 400px" />
         {v.selo && <span className="selo">{v.selo}</span>}
@@ -31,6 +32,6 @@ export function CardViagem({ v }: { v: Viagem }) {
           <span className="btn btn--marinho">Ver viagem</span>
         </div>
       </div>
-    </a>
+    </a></AteSair>
   );
 }

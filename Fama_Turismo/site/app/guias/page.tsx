@@ -17,6 +17,7 @@ export default function Guias() {
       <section className="secao">
         <div className="wrap leituras">
           {GUIAS.map((g) => <a key={g.slug} href={`/guias/${g.slug}/`}><Foto src={g.foto} alt="" sizes="(max-width: 720px) 100vw, 400px" /><h2>{g.titulo}</h2><p>{g.resumo}</p></a>)}
+          <a href="/feriados-2027/"><Foto src="/fotos/porto-seguro-praia.jpg" alt="" sizes="(max-width: 720px) 100vw, 400px" /><h2>Feriados de 2027 para viajar saindo de Salvador</h2><p>As datas do ano, o dia da semana e os feriados que dão para emendar.</p></a>
         </div>
       </section>
       <Chamada />

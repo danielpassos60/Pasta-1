@@ -14,11 +14,11 @@ export default function Privacidade() {
       <h1>Política de privacidade</h1>
       <p>Esta página explica quais dados o site da Fama Turismo guarda e o que fazemos com eles.</p>
       <h2>Se você só visita o site</h2>
-      <p>Não pedimos cadastro. A lista da página Monte sua mala fica salva apenas no seu aparelho.</p>
+      <p>Não pedimos cadastro. A lista da página Monte sua mala e a última viagem que você abriu ficam salvas apenas no seu aparelho.</p>
       <h2>Se você cria uma conta</h2>
       <p>Guardamos seu nome, e-mail, WhatsApp e data de nascimento. Os três primeiros identificam você no atendimento. A data de nascimento confirma que você é maior de 18 anos e ajuda a montar a lista de passageiros. A senha é protegida: ninguém da Fama consegue ver. As contas ficam no serviço de login da Netlify, empresa que hospeda o site, e um cookie mantém você conectado.</p>
       <h2>Se você fala com a gente pelo WhatsApp</h2>
-      <p>O formulário de contato só monta a mensagem e abre o WhatsApp. O texto não fica guardado no site.</p>
+      <p>O formulário de contato só monta a mensagem e abre o WhatsApp. O texto não fica guardado no site. Se você chegou por uma rede social ou por um buscador, o nome dele aparece no fim da mensagem, e você pode apagar antes de enviar.</p>
       <h2>Se você usa o Pergunte ao ChatGPT</h2>
       <p>A pergunta é montada no seu aparelho e não fica guardada no site. Ela só é enviada quando você toca em Abrir no ChatGPT. A partir daí, vale a política de privacidade da OpenAI, dona do serviço.</p>
       {TEM_RASTREIO && <>

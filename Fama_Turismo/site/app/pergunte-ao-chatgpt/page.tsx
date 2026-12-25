@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Perguntar } from "@/components/Perguntar";
-import { CONTATO, waSac, waGuia } from "@/lib/contato";
+import { CONTATO, GUIA_NO_SITE, waSac, waGuia } from "@/lib/contato";
 import { Malinha } from "@/components/Malinha";
 import { VIAGENS } from "@/lib/viagens";
 
@@ -18,7 +18,7 @@ export default function PergunteAoChatGPT() {
         <Perguntar viagens={VIAGENS} />
         <div className="perg__aviso">
           <h2>Vale lembrar</h2>
-          <p>O ChatGPT pode errar. Data, preço e vagas da viagem valem como estão no site da Fama. Na dúvida, <a href={waSac("Olá! Quero confirmar uma informação sobre uma viagem.")} target="_blank" rel="noopener">fale com o SAC</a>, {CONTATO.sac.exibir}, ou <a href={waGuia("Olá! Tenho uma dúvida sobre uma viagem.")} target="_blank" rel="noopener">com o guia</a>, {CONTATO.guia.exibir}.</p>
+          <p>O ChatGPT pode errar. Data, preço e vagas da viagem valem como estão no site da Fama. Na dúvida, <a href={waSac("Olá! Quero confirmar uma informação sobre uma viagem.")} target="_blank" rel="noopener">fale com o SAC</a>, {CONTATO.sac.exibir}{GUIA_NO_SITE && <>, ou <a href={waGuia("Olá! Tenho uma dúvida sobre uma viagem.")} target="_blank" rel="noopener">com o guia</a>, {CONTATO.guia.exibir}</>}.</p>
           <p>O ChatGPT é um serviço da OpenAI, sem ligação com a Fama Turismo. A pergunta só vai para lá quando você toca em Abrir no ChatGPT.</p>
         </div>
       </div>

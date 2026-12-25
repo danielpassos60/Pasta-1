@@ -3,7 +3,7 @@
 // Onde está `ilustrativas: true` a foto não é do lugar exato. Troque pelas fotos reais da Fama
 // colocando os arquivos em public/fotos/ e atualizando o campo `fotos`.
 
-export type Opcao = { nome: string; preco: number; detalhe?: string };
+export type Opcao = { nome: string; preco: number; detalhe?: string; pessoas?: number }; // pessoas: quantas vão nesse preço (padrão 1)
 export type DiaRoteiro = { dia: string; titulo: string; texto: string };
 
 export type Viagem = {
@@ -29,6 +29,9 @@ export type Viagem = {
   precoRotulo?: string;
   opcoes?: Opcao[];
   reserva?: string;
+  sinal?: number; // valor por pessoa para garantir a vaga, só quando a agência confirmar
+  vagas?: number; // lugares que restam de verdade. Vazio = o site não mostra nada
+  inscricoesAte?: string; // ISO, último dia para reservar. Vazio = o site não mostra nada
   inclui?: string[];
   naoInclui?: string[];
   roteiro?: DiaRoteiro[];
@@ -63,7 +66,7 @@ export const VIAGENS: Viagem[] = [
     precoRotulo: "individual",
     opcoes: [
       { nome: "Individual", preco: 175, detalhe: "1 pessoa" },
-      { nome: "Casadinha", preco: 300, detalhe: "2 pessoas" },
+      { nome: "Casadinha", preco: 300, detalhe: "2 pessoas", pessoas: 2 },
     ],
     inclui: [
       "Transfer para a Praia do Saco",
@@ -122,6 +125,7 @@ export const VIAGENS: Viagem[] = [
       { nome: "Criança até 6 anos", preco: 50 },
     ],
     reserva: "Reserve com R$ 50 por pessoa",
+    sinal: 50,
     inclui: [
       "Transfer para os Cânions do Xingó",
       "Transfer para a Rota do Cangaço",
@@ -222,9 +226,21 @@ export const VIAGENS: Viagem[] = [
   { slug: "maceio", status: "em-breve", tipo: "Excursão", titulo: "Maceió", curto: "Maceió", estado: "AL", destaque: "Piscinas naturais de Pajuçara e mar verde-esmeralda.", descricao: ["Piscinas naturais de Pajuçara, a Praia do Francês e as águas verdes da capital alagoana."], fotos: ["/fotos/maceio-pajucara.jpg", "/fotos/maceio-jangadas.jpg"], pontos: [{ nome: "Piscinas de Pajuçara", texto: "Jangadas levam às piscinas naturais na maré baixa." }, { nome: "Praia do Francês", texto: "Um lado de mar calmo, outro de ondas para surfe." }, { nome: "Praia do Gunga", texto: "Coqueiral entre a lagoa e o mar, com mirante na chegada." }, { nome: "Pontal da Barra", texto: "Bairro de rendeiras, ideal para comprar o filé alagoano." }] },
 ];
 
-export const disponiveis = () => VIAGENS.filter((v) => v.status === "disponivel");
+// Viagem que já saiu deixa de ser vendida sozinha: aqui quando o site é publicado e, entre uma publicação e outra, em components/Prazo.tsx.
+const HOJE = process.env.DIA_DA_PUBLICACAO!; // definido em next.config.mjs
+export const disponiveis = () => VIAGENS.filter((v) => v.status === "disponivel" && v.dataIda! >= HOJE);
+export const venda = (v: Viagem) => v.status === "disponivel" && v.dataIda! >= HOJE;
+export const dias = (v: Viagem) => Math.round((Date.parse(v.dataVolta!) - Date.parse(v.dataIda!)) / 864e5) + 1;
 export const emBreve = () => VIAGENS.filter((v) => v.status === "em-breve");
 export const porSlug = (s: string) => VIAGENS.find((v) => v.slug === s);
+
+// O que a pessoa quer viver. Cada destino está aqui por causa dos pontos turísticos da página dele.
+export const INTERESSES: { id: string; nome: string; frase: string; foto: string; slugs: string[] }[] = [
+  { id: "praia", nome: "Praia e sol", frase: "Mar calmo, coqueiral e piscinas naturais.", foto: "/fotos/arraial-do-cabo.jpg", slugs: ["praia-do-saco-lagoa-dos-tambaquis", "porto-seguro-arraial-dajuda", "prado-alcobaca", "natal", "recife-carneiros-porto-de-galinhas", "beach-park", "aracaju-hotel-fazenda-boa-luz", "cabo-frio-arraial-do-cabo-buzios", "vitoria-vila-velha", "maceio"] },
+  { id: "natureza", nome: "Rio, serra e trilha", frase: "Cânions, cachoeiras e mirantes.", foto: "/fotos/chapada-morro.jpg", slugs: ["canions-do-xingo-piranhas", "chapada-diamantina", "caldas-novas"] },
+  { id: "historia", nome: "História e cultura", frase: "Centros históricos, igrejas e casarios.", foto: "/fotos/recife-casario.jpg", slugs: ["canions-do-xingo-piranhas", "porto-seguro-arraial-dajuda", "recife-carneiros-porto-de-galinhas", "vitoria-vila-velha", "chapada-diamantina", "natal"] },
+  { id: "parque", nome: "Parques e diversão", frase: "Toboáguas, águas quentes e dias em família.", foto: "/fotos/porto-seguro-praia.jpg", slugs: ["porto-seguro-arraial-dajuda", "beach-park", "caldas-novas"] },
+];
 
 // Chave usada no mapa
 export const PONTO_DO_MAPA: Record<string, string> = {

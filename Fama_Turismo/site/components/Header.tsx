@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
-import { CONTATO, waSac, waGuia } from "@/lib/contato";
+import { CONTATO, GUIA_NO_SITE, waSac, waGuia } from "@/lib/contato";
 import { logadoNesteAparelho, TOKEN_DO_EMAIL } from "@/lib/conta";
 import { Icone } from "./Icones";
 
@@ -32,13 +32,14 @@ export function Header() {
   }, []);
   return (
     <>
-      <div className="topbar">
+      <div className="topbar" role="region" aria-label="Contatos">
         <div className="wrap topbar__in">
           <span className="topbar__lema">{CONTATO.lema}</span>
           <div className="topbar__links">
             <a href={waSac("Olá! Vim pelo site da Fama Turismo.")} target="_blank" rel="noopener"><Icone nome="whatsapp" a="#fff" b="#E77B59" size={16} />SAC {CONTATO.sac.exibir}</a>
-            <a href={waGuia("Olá! Tenho uma dúvida sobre uma viagem.")} target="_blank" rel="noopener"><Icone nome="guia" a="#fff" b="#E77B59" size={16} />Guia {CONTATO.guia.exibir}</a>
+            {GUIA_NO_SITE && <a href={waGuia("Olá! Tenho uma dúvida sobre uma viagem.")} target="_blank" rel="noopener"><Icone nome="guia" a="#fff" b="#E77B59" size={16} />Guia {CONTATO.guia.exibir}</a>}
             <a href={`mailto:${CONTATO.email}`} className="hide-sm"><Icone nome="email" a="#fff" b="#E77B59" size={16} />{CONTATO.email}</a>
+            <a href={CONTATO.instagram.url} target="_blank" rel="noopener" aria-label={`Instagram ${CONTATO.instagram.usuario}`}><Icone nome="instagram" a="#fff" b="#E77B59" size={18} /></a>
           </div>
         </div>
       </div>
@@ -49,7 +50,7 @@ export function Header() {
             {NAV.map(([t, h]) => <a key={h} href={h} aria-current={rota?.startsWith(h) || rota === h.slice(0, -1) ? "page" : undefined}>{t}</a>)}
             <a className="nav__conta" href={logado ? "/conta/" : "/entrar/"}><Icone nome="coordenador" a="currentColor" b="currentColor" size={20} />{logado ? "Minha conta" : "Entrar"}</a>
             <a className="btn btn--coral nav__cta" href={waSac("Olá! Quero saber das próximas viagens da Fama Turismo.")} target="_blank" rel="noopener">
-              <Icone nome="whatsapp" a="#fff" b="#fff" size={20} />Fale conosco
+              <Icone nome="whatsapp" b="#142A43" size={20} />Fale conosco
             </a>
           </nav>
           <button className="burger" aria-label={aberto ? "Fechar menu" : "Abrir menu"} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
