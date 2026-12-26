@@ -1,0 +1,73 @@
+<!doctype html><meta charset="utf-8"><script src="../video_porto/build/gs/gsap.min.js"></script>
+<style>
+@font-face{font-family:J;src:url(../../site/app/fonts/PlusJakartaSansExtraBold.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../../site/app/fonts/PlusJakartaSansBold.woff2);font-weight:700}
+@font-face{font-family:I;src:url(../../site/app/fonts/InterMedium.woff2);font-weight:500}
+@font-face{font-family:I;src:url(../../site/app/fonts/InterSemiBold.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:I;color:#fff;background:transparent}
+.c{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+h1{position:absolute;left:80px;right:80px;font:800 132px/1.03 J;letter-spacing:-.04em}
+h1 span{display:block;overflow:hidden;padding:.05em .05em .16em 0;margin-bottom:-.18em}h1 i{display:inline-block;font-style:normal}
+.som{text-shadow:0 6px 44px rgba(10,24,40,.6),0 2px 8px rgba(10,24,40,.4)}
+.sub{position:absolute;left:80px;right:80px;font:600 46px/1.35 I}
+.m{color:#142A43}
+/* foto de perfil virando */
+.palco{position:absolute;left:210px;top:640px;width:660px;height:660px;perspective:1700px}
+.disco{position:absolute;inset:0;transform-style:preserve-3d}.disco>div{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;background-size:cover;background-position:center;box-shadow:0 30px 90px rgba(6,16,30,.55)}
+#nv{transform:rotateY(180deg)}
+.anel{position:absolute;left:176px;top:606px;width:728px;height:728px}
+.arroba{position:absolute;left:0;right:0;top:1372px;text-align:center;font:700 54px J;letter-spacing:-.01em}
+#b h1{text-align:center;top:300px;font-size:104px}
+/* painéis da nova marca */
+.pa{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.pa h1{top:236px;font-size:148px}
+#sq{position:absolute}#sq{left:0;top:520px;width:1080px;height:1080px}#sq img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.fone{position:absolute;left:215px;top:560px;width:650px;height:1400px;border-radius:92px;background:#0b1118;padding:20px;box-shadow:0 50px 110px rgba(80,24,8,.42)}.fone>div{position:relative;width:100%;height:100%;border-radius:74px;overflow:hidden;background:#142A43}#si{position:absolute;left:0;top:62px;width:610px;height:1364px}.fone img{position:absolute;left:0;top:0;width:610px}.fone b{position:absolute;left:50%;top:20px;width:170px;height:44px;margin-left:-85px;border-radius:30px;background:#0b1118;z-index:2}
+#e{text-align:center}#e .lg{position:absolute;left:50%;top:330px;height:610px;transform:translateX(-50%)}
+#e p{position:absolute;left:0;right:0;top:1010px;font:700 56px/1.22 J;letter-spacing:-.015em}
+#e .st{position:absolute;left:90px;right:90px;top:1230px;background:#E77B59;color:#142A43;border-radius:26px;font:800 56px/1 J;letter-spacing:-.025em;padding:36px 0}
+#e .ct{position:absolute;left:0;right:0;top:1400px;font:600 46px/1 I;display:flex;justify-content:center;gap:44px}#e .ct span{display:flex;align-items:center;gap:14px}
+</style><body>
+<div class="c" id="a" style="visibility:visible;background:linear-gradient(180deg,rgba(12,40,66,.62),rgba(12,40,66,.42) 45%,rgba(12,40,66,.05) 75%)"><h1 class="som" style="top:420px"><span><i>A Fama</i></span><span><i>Turismo está</i></span><span><i>de cara nova</i></span></h1></div>
+<div class="c" id="b"><div style="position:absolute;inset:0;background:rgba(16,36,60,.66)"></div>
+<h1 class="som" id="t1"><span><i>Você nos</i></span><span><i>conhecia assim</i></span></h1><h1 class="som" id="t2"><span><i>Agora</i></span><span><i>somos assim</i></span></h1>
+<svg class="anel" viewBox="0 0 728 728" fill="none"><circle id="an" cx="364" cy="364" r="355" stroke="#fff" stroke-opacity=".28" stroke-width="10"/><circle id="ac" cx="364" cy="364" r="355" stroke="#E77B59" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 364 364)"/></svg>
+<div class="palco"><div class="disco" id="di"><div style="background-image:url(build/antiga.png)"></div><div id="nv" style="background-image:url(build/nova.png)"></div></div></div><div class="arroba som">@famaturismo_</div></div>
+<div class="c" id="v" style="background:#142A43">
+<div class="pa" id="p1" style="background:radial-gradient(circle at 50% 55%,#F4F8FB,#DCE8F0 62%,#c9dae6)"><h1 class="m"><span><i>Nova marca</i></span></h1><div id="sq"></div></div>
+<div class="pa" id="p2"><div id="polo" style="position:absolute;inset:0 0 -40px;background:url(../../Identidade_08/07_Uniforme/Fotos/5_Polo_Coordenador_costas.jpg) 50% 100%/cover"></div><h1 class="m"><span><i>Novas cores</i></span></h1></div>
+<div class="pa" id="p3" style="background:#E77B59"><h1 class="m"><span><i>Novo site</i></span></h1><div class="fone" id="fo"><b></b><div><div id="si"><img src="build/site1.png"><img src="build/site2.png" style="left:610px"><img src="build/site3.png" style="left:1220px"></div></div></div></div>
+</div>
+<div class="c" id="d"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,30,50,.34),rgba(12,30,50,.5) 45%,rgba(12,30,50,.34))"></div><h1 class="som" style="top:780px;font-size:126px;white-space:nowrap"><span><i>Mas uma coisa</i></span><span><i>não muda</i></span></h1></div>
+<div class="c" id="f"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,30,50,.3),rgba(12,30,50,.52) 45%,rgba(12,30,50,.34))"></div><h1 class="som" style="top:640px;font-size:158px"><span><i>A mesma</i></span><span><i>excelência</i></span><span><i>de sempre</i></span></h1><div class="sub som" style="top:1190px">O mesmo cuidado com a sua viagem.</div></div>
+<div class="c" id="e"><div style="position:absolute;inset:0;background:rgba(20,42,67,.86)"></div><img class="lg x" src="../../Identidade_08/01_Logos/SVG/fama_vertical_negativa.svg"><p class="x">A experiência começa<br>antes do embarque</p><div class="st x">famaturismooficial.com.br</div><div class="ct x"><span>@famaturismo_</span><span>(71) 98112-7676</span></div></div>
+<script>
+const B=.6,T=44*B,L=gsap.timeline({paused:true}),n3=i=>String(i).padStart(3,"0");
+const seq=(id,pasta,ext,n)=>{const a=[];for(let i=0;i<n;i++){const m=new Image();m.src=pasta+n3(i)+ext;document.getElementById(id).append(m);a.push(m)}return a};
+const S=seq("sq","../onibus3d/build/logo/",".png",60);
+const cena=(q,a,z)=>L.set(q,{visibility:"visible"},a*B).set(q,{visibility:"hidden"},z*B-.001);
+const some=(q,v,t)=>L.set(q,v,t-.1);
+const sobe=(q,t,d=.5)=>some(q+" i",{yPercent:118},t).fromTo(q+" i",{yPercent:118},{yPercent:0,duration:d,ease:"expo.out",stagger:.07,immediateRender:false},t);
+// 1 abertura: título completo já no primeiro quadro
+L.set("#a",{visibility:"hidden"},4*B-.001);L.fromTo("#a h1",{scale:1},{scale:1.035,transformOrigin:"0 50%",duration:4*B,ease:"none"},0);
+// 2 a foto do perfil vira
+cena("#b",4,12);L.set("#t2",{visibility:"hidden"},0);sobe("#t1",4*B);
+L.fromTo(".palco",{scale:.86,opacity:0},{scale:1,opacity:1,duration:.5,ease:"expo.out",immediateRender:false},4*B).fromTo(".anel",{scale:.86,opacity:0,transformOrigin:"50% 50%"},{scale:1,opacity:1,duration:.5,ease:"expo.out",immediateRender:false},4*B).fromTo(".arroba",{opacity:0},{opacity:1,duration:.35,immediateRender:false},4*B+.15);
+L.to("#t1",{opacity:0,duration:.2},8*B-.42).to("#di",{rotateY:-14,duration:.34,ease:"power2.out"},8*B-.6).to("#di",{rotateY:180,duration:.62,ease:"power3.inOut"},8*B-.27).to(".palco",{scale:1.08,duration:.3,ease:"power2.in"},8*B-.27).to(".palco",{scale:1,duration:.7,ease:"expo.out"},8*B+.05);
+L.set("#t2",{visibility:"inherit"},8*B);sobe("#t2",8*B+.04);L.to("#ac",{strokeDashoffset:0,duration:.95,ease:"power2.inOut"},8*B);
+some(".arroba",{opacity:0},4*B);
+// 3 nova marca: cada painel entra por cima do anterior
+cena("#v",12,24);["#p1","#p2","#p3"].forEach((p,k)=>{const t=(12+k*4)*B;L.set(p,{visibility:"inherit"},t);if(k)L.fromTo(p,{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0% 0 0 0)",duration:.42,ease:"expo.out",immediateRender:false},t);if(k)L.to("#p"+k+" h1",{opacity:0,duration:.14,ease:"none"},t-.12);sobe(p,t+.06,.55)});
+L.fromTo("#polo",{scale:1.07},{scale:1,duration:4*B,ease:"power1.out",transformOrigin:"50% 0%",immediateRender:false},16*B).fromTo("#fo",{y:260,rotate:5},{y:0,rotate:0,duration:.8,ease:"expo.out",immediateRender:false},20*B+.03).to("#si",{x:-610,duration:.42,ease:"power3.inOut"},22*B-.16).to("#si",{x:-1220,duration:.42,ease:"power3.inOut"},23*B-.16);
+some("#fo",{y:260,rotate:5},20*B);
+// nada fica parado: a mala e o celular seguem crescendo devagar até a troca
+L.fromTo("#sq",{scale:1},{scale:1.07,transformOrigin:"50% 55%",duration:4.4*B,ease:"none",immediateRender:false},12*B).to("#polo",{y:-26,duration:4.4*B,ease:"none"},16*B).fromTo("#fo",{scale:1},{scale:1.06,transformOrigin:"50% 0%",duration:4*B,ease:"none",immediateRender:false},20*B);
+// 4 o que não muda
+cena("#d",24,28);sobe("#d",24*B+.02,.45);cena("#f",28,36);sobe("#f",28*B+.02,.6);L.fromTo("#f .sub",{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:"power2.out",immediateRender:false},30*B).fromTo("#f h1",{scale:1},{scale:1.03,transformOrigin:"0 50%",duration:8*B,ease:"none",immediateRender:false},28*B);
+some("#f .sub",{opacity:0,y:24},28*B);some("#e .x",{opacity:0,y:44},36*B);
+// 5 assinatura
+cena("#e",36,44.1);L.fromTo("#e",{opacity:0},{opacity:1,duration:.3,immediateRender:false},36*B).fromTo("#e .x",{opacity:0,y:44},{opacity:1,y:0,duration:.6,ease:"power3.out",stagger:.13,immediateRender:false},36*B+.05);
+const mostra=(A,k)=>A.forEach((m,i)=>m.style.opacity=i===k?1:0);
+window.seek=t=>{t=Math.min(t,T-.001);L.seek(t,false);mostra(S,Math.max(0,Math.min(59,Math.floor((t-12*B)*30+.01))))};
+window.pronto=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode())));
+</script>

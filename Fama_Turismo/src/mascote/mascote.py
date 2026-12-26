@@ -173,6 +173,7 @@ def fotografa(p,grava=True):
 POSES={
 'oi':dict(bd='aceno',be='cintura',gira=(0,3,-8),boca='aberta'),
 'praia':dict(bd='aceno',be='cintura',gira=(0,-3,8),boca='aberta',extra='praia',alvo=(0,0,.25),dist=10.4),
+'verao':dict(bd='aponta',be='cintura',gira=(0,3,-12),boca='aberta',extra='praia',alvo=(.2,0,.25),dist=10.4),
 'embarque':dict(bd='segura',be='baixo',gira=(0,3,-10),mao='cartao',alvo=(.1,0,.16)),
 'celular':dict(bd='segura',be='baixo',gira=(0,-2,-8),mao='celular',olhar=(1,-.6),alvo=(.1,0,.16)),
 'comemora':dict(bd='alto',be='alto',gira=(0,4,6),boca='aberta',olhos='feliz'),

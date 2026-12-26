@@ -4,25 +4,46 @@ Bio, ordem de postagem e legendas prontas para copiar
 ==============================
 PERFIL
 ==============================
-Nome: Fama Turismo | Excursões e Viagens
+Nome: Fama Turismo | Viagens
 Categoria: Agência de viagens
-Foto: perfil_marinho.jpg (as outras duas são opções)
+Foto: uma das 5 com paisagem (perfil_paisagem_1 a 5) ou as anteriores: perfil_marinho, perfil_branco e perfil_foto
 
-Biografia:
-✈️ A experiência começa antes do embarque
-🚌 Excursões saindo de Salvador
-📅 Agenda 2027 aberta
-👇 Reserve pelo site ou WhatsApp
+Biografia (escolha 1 das 4; todas levam para o link do site):
 
-Link: https://famaturismooficial.com.br
-Segundo link (WhatsApp do SAC): https://wa.me/5571981127676
+Opção 1
+🧳 A experiência começa antes do embarque
+Você faz a mala, a gente organiza a viagem
+✈️ Excursões e bate-volta
+👇 Clique no site e reserve sua vaga
 
-Destaques, nesta ordem: Viagens, Porto Seguro, Xingó, Praia do Saco, Agenda, Em breve, Reservar, Depoimentos, Dúvidas, Contato, A Fama
+Opção 2
+☀️ Mala pronta? Agora escolha o destino
+🌊 Praia, cânion e cidade histórica
+📍 Saídas de Salvador
+👇 Clique no site e veja datas e valores
+
+Opção 3
+✈️ Sua próxima viagem começa aqui
+🧳 Excursões • Bate-volta • Receptivo
+🌎 Viagens nacionais e internacionais
+👇 Clique no site e escolha a sua
+
+Opção 4
+🧡 Do embarque à volta, a Fama vai com você
+🧳 Viagens em grupo pelo Brasil e exterior
+👇 Clique no site, escolha o destino e reserve
+
+Link 1 (título: Site oficial): https://famaturismooficial.com.br
+Link 2 (título: WhatsApp do SAC): https://wa.me/5571981127676
+
+Capas dos destaques que já existem: 01 Destaques, 02 Viagens, 03 Natureza, 04 Momentos
+Para criar quando houver stories: 05 Agenda 2027, 06 Reservas, 07 Depoimentos, 08 Dúvidas, 09 Contato, 10 A Fama, 11 Porto Seguro, 12 Xingó, 13 Praia do Saco, 14 Em breve
 (crie o Depoimentos só quando houver depoimento autorizado)
 
 ==============================
 ORDEM DE POSTAGEM
 ==============================
+FIXAR NO TOPO: 01_Posts_de_valores/fixar_no_perfil.jpg (Malinha com os valores).
 Poste nesta ordem para a grade ficar igual à prévia do perfil.
 1. Carrossel Chapada Diamantina
 2. Frase 06 (A experiência começa antes do embarque)
@@ -42,6 +63,31 @@ As artes de "Últimas vagas" só entram quando restarem poucas vagas de verdade.
 ==============================
 LEGENDAS
 ==============================
+
+[Post fixado: Escolha a sua viagem]
+Escolha a sua viagem 🧳
+
+21 de fevereiro: Praia do Saco + Lagoa dos Tambaquis, R$ 175 individual
+11 a 14 de março: Cânions do Xingó + Piranhas, R$ 650 por pessoa
+29 de abril a 2 de maio: Porto Seguro + Arraial d'Ajuda, R$ 799 por pessoa
+
+Todas com saída de Salvador.
+👉 Clique no site que está na bio e reserve sua vaga
+📲 Dúvidas: (71) 98112-7676
+
+#famaturismo #excursao #salvador #portoseguro #xingo #praiadosaco
+
+[Vídeo: Fama de cara nova]
+A Fama Turismo está de cara nova ✈️
+
+Mudamos a marca, as cores e o site.
+O que não muda é a excelência de sempre e o cuidado com a sua viagem.
+
+Conheça o novo site, o link está na bio: famaturismooficial.com.br
+📲 Reservas: (71) 98112-7676
+
+Conte aqui: o que você achou da nova marca? 👇
+#famaturismo #novamarca #excursao #viagem #salvador
 
 [Porto Seguro: carrossel e post de valor]
 Porto Seguro + Arraial d'Ajuda 🌴
