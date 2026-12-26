@@ -10,7 +10,7 @@ export function Cookies() {
     if (!TEM_RASTREIO) return;
     const e = escolha();
     // Nada é medido na área do cliente (o link do WhatsApp leva o nome dele) nem em link de senha ou confirmação.
-    const secreto = location.pathname.startsWith("/conta") || TOKEN_DO_EMAIL.test(location.hash);
+    const secreto = /^\/(conta|convite)/.test(location.pathname) || TOKEN_DO_EMAIL.test(location.hash);
     if (e === "sim" && !secreto) ligar();
     else if (!e && !secreto) setAberto(true);
     const abre = () => setAberto(true);

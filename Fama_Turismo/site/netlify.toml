@@ -46,3 +46,12 @@
     X-Robots-Tag = "noindex, nofollow"
     X-Frame-Options = "DENY"
     Cache-Control = "no-cache"
+
+# Convite de sócio: o segredo do link não aparece no Google nem é repassado a outros sites.
+[[headers]]
+  for = "/convite/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-cache"

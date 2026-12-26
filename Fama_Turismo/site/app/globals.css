@@ -550,6 +550,11 @@ body:has(.topo) .header:not(.header--solido) .burger { color: #fff; }
 .entrar__abas button[aria-pressed="true"] { background: #fff; box-shadow: 0 2px 8px rgba(20, 42, 67, .18); }
 .entrar h1 { font-size: 38px; font-weight: 800; letter-spacing: -.04em; }
 .entrar__txt { color: var(--cinza); margin: 8px 0 26px; }
+.convite__passo { font: 700 14px var(--t); color: var(--azul); margin-bottom: 8px; }
+.campo .convite__codigo { font: 800 30px var(--t); letter-spacing: .3em; text-align: center; min-height: 68px; }
+.campo .convite__codigo::placeholder { color: #C3D0DB; }
+.convite__email { text-align: center; margin-top: 14px; color: var(--cinza); overflow-wrap: anywhere; }
+.convite__entrar { margin-top: 20px; }
 .entrar__link { display: block; margin: 20px auto 0; border: 0; background: none; color: var(--azul); font: 700 15px var(--t); text-decoration: underline; padding: 8px; }
 .conta__espera { padding: 160px 0; text-align: center; }
 .conta__topo { background: var(--marinho) url(/img/padrao-escuro.svg) 0 0 / 240px; color: #fff; padding: 72px 0; }
