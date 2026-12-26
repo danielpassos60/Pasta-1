@@ -1,0 +1,19 @@
+@font-face{font-family:J;src:url(../../site/app/fonts/PlusJakartaSansExtraBold.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../../site/app/fonts/PlusJakartaSansBold.woff2);font-weight:700}
+@font-face{font-family:I;src:url(../../site/app/fonts/InterMedium.woff2);font-weight:500}
+@font-face{font-family:I;src:url(../../site/app/fonts/InterSemiBold.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:I;color:#fff;background:transparent}
+.c{position:absolute;inset:0;overflow:hidden;visibility:hidden}.a{position:absolute}
+h1{position:absolute;left:76px;right:60px;font:800 138px/1.02 J;letter-spacing:-.045em;white-space:nowrap}
+h1 span{display:block;overflow:hidden;padding:.05em .05em .18em 0;margin-bottom:-.2em}h1 i{display:inline-block;font-style:normal}
+.som{text-shadow:0 6px 44px rgba(10,24,40,.55),0 2px 8px rgba(10,24,40,.35)}
+.sub{position:absolute;left:80px;right:80px;font:600 48px/1.35 I}
+.topo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,40,66,.64),rgba(12,40,66,.42) 34%,rgba(12,40,66,.05) 56%,rgba(12,40,66,0) 72%,rgba(12,40,66,.35))}
+.veu{position:absolute;inset:0;background:rgba(16,38,62,.62)}
+.lin{position:absolute;left:76px;width:928px;background:#fff;color:#142A43;border-radius:32px;display:flex;align-items:center;box-shadow:0 14px 34px rgba(8,22,38,.28)}
+.preco{font:800 180px/.8 J;letter-spacing:-.055em;color:#C9532F;display:flex;align-items:flex-start}.preco small{font:700 50px/1 J;letter-spacing:0;margin:4px 12px 0 0}
+.bt{background:#E77B59;color:#142A43;border-radius:28px;font:800 54px/1 J;letter-spacing:-.025em;display:flex;align-items:center;justify-content:center}
+#e{text-align:center}#e .lg{position:absolute;left:50%;top:330px;height:610px;transform:translateX(-50%)}
+#e p{position:absolute;left:0;right:0;top:1010px;font:700 56px/1.22 J;letter-spacing:-.015em}
+#e .st{position:absolute;left:90px;right:90px;top:1230px;background:#E77B59;color:#142A43;border-radius:26px;font:800 56px/1 J;letter-spacing:-.025em;padding:36px 0}
+#e .ct{position:absolute;left:0;right:0;top:1400px;font:600 46px/1 I;display:flex;justify-content:center;gap:44px}

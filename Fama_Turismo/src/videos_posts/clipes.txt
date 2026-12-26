@@ -1,0 +1,11 @@
+Filmagens usadas (Pexels, licença livre). ID do vídeo, o que mostra, autor
+12174015  Rio São Francisco, catamarã e paredões       Constantino Filmes
+9074953   Rio São Francisco, barco entre os cânions    Constantino Filmes
+9172842   Pedras vermelhas no Rio São Francisco        Constantino Filmes
+8377664   Garganta do Rio São Francisco                Constantino Filmes
+9425628   Cânion do Rio São Francisco visto de cima    Constantino Filmes
+9083643   Entardecer no rio                            Constantino Filmes
+31987673  Coqueiral no nordeste (ilustrativo)          Constantino Filmes
+41288818  Praia com coqueiros (ilustrativo)            Constantino Filmes
+r01 r02 r14 r19 = clipes de Porto Seguro e Arraial: ver ../video_porto/clipes.txt
+pir1 (foto)  Piranhas, AL: Pexels 10228034
