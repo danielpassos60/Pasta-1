@@ -48,7 +48,7 @@ export const GUIAS: Guia[] = [
         titulo: "Quando ir e o que levar",
         paragrafos: [
           "A região é de clima semiárido: chove pouco e faz sol e calor quase o ano inteiro, então dá para ir em qualquer época.",
-          "Leve protetor solar, boné, roupa de banho, tênis confortável para a trilha da Rota do Cangaço e documento original (RG, CNH ou identidade profissional).",
+          "Leve protetor solar, boné, roupa de banho, tênis confortável para a trilha da Rota do Cangaço e documento ORIGINAL com foto (RG, CNH ou outro).",
         ],
       },
     ],
@@ -83,7 +83,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "O que levar",
         paragrafos: [
-          "Protetor solar, roupa de banho, toalha, chapéu ou boné, uma muda de roupa para a volta e documento original (RG, CNH ou identidade profissional).",
+          "Protetor solar, roupa de banho, toalha, chapéu ou boné, uma muda de roupa para a volta e documento ORIGINAL com foto (RG, CNH ou outro).",
           "Nas barracas da praia há peixe frito, moqueca e caranguejo. Alimentação, day use em ponto de apoio e passeio de buggy não estão inclusos no bate-volta.",
         ],
       },

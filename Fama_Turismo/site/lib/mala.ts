@@ -2,7 +2,7 @@
 export type Grupo = { nome: string; itens: string[] };
 
 const BASE: Grupo[] = [
-  { nome: "Documentos", itens: ["RG, CNH ou identidade profissional, ORIGINAL", "Comprovante da reserva", "RG ou certidão de nascimento das crianças, ORIGINAL"] },
+  { nome: "Documentos", itens: ["Documento ORIGINAL com foto (RG, CNH ou outro)", "Comprovante da reserva", "RG ou certidão de nascimento ORIGINAL das crianças"] },
   { nome: "Para o ônibus", itens: ["Casaco leve, por causa do ar-condicionado", "Travesseiro de pescoço", "Carregador e fone", "Garrafa de água", "Lanche"] },
   { nome: "Saúde e higiene", itens: ["Remédios de uso contínuo", "Protetor solar", "Repelente", "Escova e pasta de dente"] },
 ];
