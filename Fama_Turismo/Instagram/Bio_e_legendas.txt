@@ -6,7 +6,7 @@ PERFIL
 ==============================
 Nome: Fama Turismo | Viagens
 Categoria: Agência de viagens
-Foto: uma das 5 com paisagem (perfil_paisagem_1 a 5) ou as anteriores: perfil_marinho, perfil_branco e perfil_foto
+Foto: opção 2, pôr do sol (perfil_paisagem_2_por_do_sol.jpg)
 
 Biografia (escolha 1 das 4; todas levam para o link do site):
 

@@ -100,16 +100,17 @@ I=dict(onibus='<path d="M22 20h56a8 8 0 0 1 8 8v44H14V28a8 8 0 0 1 8-8zM14 48h72
 I['aviao']='<g transform="translate(50 50) rotate(-38) scale(1.42)" stroke="none"><path d="'+AV+'" fill="#fff"/></g><path d="M12 88q7-13 17-21" stroke="#E77B59" stroke-dasharray=".1 11"/>'
 I['camera']='<path d="M12 32h18l7-11h26l7 11h18v48H12z"/><circle cx="50" cy="55" r="14" stroke="#E77B59"/>'
 I['destaque']='<path d="M50 13l11.500 23.500 26 3.800-18.800 18.300 4.500 25.900L50 72.300 26.800 84.500l4.500-25.900L12.500 40.300l26-3.800z" fill="#E77B59" stroke="#fff"/>'
-def destaque(f,icone,pos='50% 50%',veu=1):
-    """Capa dos destaques: uma cena de verão diferente em cada uma, puxada para o verde-água da foto de perfil, com o ícone branco e o detalhe coral contornado de marinho, como na malinha."""
-    svg=lambda x,extra:f'<svg width="600" height="600" viewBox="0 0 100 100" fill="none" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round" {extra}>{x}</svg>'
-    if icone=='simbolo':s=f'<img src="{SIMB}" style="height:640px;filter:drop-shadow(0 14px 30px #0A182880)">'
+def destaque(f,icone,pos='50% 50%',veu=1,zoom=1):
+    """Capa dos destaques: uma praia diferente em cada uma, na cor natural da foto (sem tingir). Só há uma sombra suave atrás do ícone branco com detalhe coral."""
+    svg=lambda x,extra:f'<svg width="520" height="520" viewBox="0 0 100 100" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" {extra}>{x}</svg>'
+    somb='filter:drop-shadow(0 0 5px #0A2136b0) drop-shadow(0 10px 26px #0A213699)'
+    if icone=='simbolo':s=f'<img src="{SIMB}" style="height:570px;{somb}">'
     else:
-        t=I[icone];c=re.sub(r'fill="#fff"','fill="none"',t).replace('stroke="#fff"','stroke="none"') if icone!='destaque' else ''
-        c=re.sub(r'fill="#E77B59" stroke="none"',f'fill="{M}" stroke="{M}" stroke-width="7"',c);c=re.sub(r'(?<!-)stroke="#E77B59"',f'stroke="{M}" stroke-width="13.500"',c)
-        s='<div style="position:relative;width:600px;height:600px;filter:drop-shadow(0 14px 30px #0A182880)">'+svg(c,'stroke="none" style="position:absolute;inset:0"')+svg(t,'stroke="#fff" style="position:absolute;inset:0"')+'</div>'
+        t=I[icone];c=t.replace('fill="#fff"','fill="none"').replace('stroke="#fff"','stroke="none"') if icone!='destaque' else ''
+        c=re.sub(r'fill="#E77B59" stroke="none"',f'fill="{M}" stroke="{M}" stroke-width="7"',c);c=re.sub(r'(?<!-)stroke="#E77B59"',f'stroke="{M}" stroke-width="14"',c)
+        s=f'<div style="position:relative;width:520px;height:520px;{somb}">'+svg(c,'stroke="none" style="position:absolute;inset:0"')+svg(t,'stroke="#fff" style="position:absolute;inset:0"')+'</div>'
     v=lambda n:f'{round(n*veu):02x}'
-    return doc(f'<div class="a" style="inset:0;filter:saturate(1.22) contrast(1.05)">{foto(f,h=1920,pos=pos)}</div><div class="a" style="inset:0;background:#0E9C98;mix-blend-mode:soft-light;opacity:.35"></div><div class="a" style="inset:0;background:#3FC4BB;mix-blend-mode:multiply;opacity:.12"></div><div class="a" style="inset:0;background:radial-gradient(circle at 50% 50%,#0B3F4F{v(134)} 0,#0B3F4F{v(104)} 330px,#0B3F4F{v(20)} 620px,#0B3F4F{v(10)} 1000px)"></div><div class="a" style="left:0;top:0;width:1080px;height:1920px;display:grid;place-items:center">{s}</div>',1920)
+    return doc(f'<div class="a" style="inset:0;filter:saturate(1.18) contrast(1.04)">{foto(f,h=1920,pos=pos,zoom=zoom)}</div><div class="a" style="inset:0;background:radial-gradient(circle at 50% 50%,#0A2C4A{v(118)} 0,#0A2C4A{v(96)} 210px,#0A2C4A{v(30)} 390px,#0A2C4A00 520px)"></div><div class="a" style="left:0;top:0;width:1080px;height:1920px;display:grid;place-items:center">{s}</div>',1920)
 
 def perfil(modo):
     if modo=='foto':fundo=foto('arraial-aerea',h=1080,pos='50% 100%')+'<div class="a" style="inset:0;background:#142A4330"></div>';im=SIMB
@@ -118,7 +119,7 @@ def perfil(modo):
 def previa(bio,dest,grade):
     o=F+os.path.dirname(A)+'/';d=''.join(f'<div style="width:190px;text-align:center;flex:none"><div style="width:172px;height:172px;border-radius:50%;border:3px solid #c9ced4;padding:7px;margin:auto"><div style="width:100%;height:100%;border-radius:50%;background:url({o}05_Capas_de_destaque/{f}.jpg) center/125%"></div></div><div style="font:500 25px I;margin-top:10px">{t}</div></div>' for f,t in dest)
     g=''.join(f'<div style="width:358px;height:477px;background:url({o}{f}.jpg) center/cover"></div>' for f in grade)
-    return doc(f'<div class="a" style="inset:0;background:#fff;color:#0c1014"><div style="padding:44px 44px 0"><div style="display:flex;gap:40px;align-items:center"><div style="width:230px;height:230px;border-radius:50%;background:url({o}06_Perfil_e_bio/perfil_paisagem_1_piscinas_naturais.jpg) center/cover;flex:none"></div><div><div style="font:600 40px I">Fama Turismo | Viagens</div><div style="font:400 32px I;color:#66717D;margin-top:12px">Agência de viagens</div></div></div><div style="font:400 33px/1.45 I;margin-top:26px;white-space:pre-line">{bio}</div><div style="font:600 33px I;color:#1F4F8F;margin-top:8px">famaturismooficial.com.br</div></div><div style="display:flex;gap:8px;margin:36px 0 34px 30px;overflow:hidden">{d}</div><div style="display:flex;flex-wrap:wrap;gap:3px">{g}</div></div>',2760)
+    return doc(f'<div class="a" style="inset:0;background:#fff;color:#0c1014"><div style="padding:44px 44px 0"><div style="display:flex;gap:40px;align-items:center"><div style="width:230px;height:230px;border-radius:50%;background:url({o}06_Perfil_e_bio/perfil_paisagem_2_por_do_sol.jpg) center/cover;flex:none"></div><div><div style="font:600 40px I">Fama Turismo | Viagens</div><div style="font:400 32px I;color:#66717D;margin-top:12px">Agência de viagens</div></div></div><div style="font:400 33px/1.45 I;margin-top:26px;white-space:pre-line">{bio}</div><div style="font:600 33px I;color:#1F4F8F;margin-top:8px">famaturismooficial.com.br</div></div><div style="display:flex;gap:8px;margin:36px 0 34px 30px;overflow:hidden">{d}</div><div style="display:flex;flex-wrap:wrap;gap:3px">{g}</div></div>',2760)
 
 # ---------- Modelos dos 50 posts do contrato ----------
 CHK=f'<svg width="46" height="46" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="11" fill="{C}"/><path d="M7 12.500l3.400 3.400L17 9" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'
