@@ -12,7 +12,7 @@ export default function Termos() {
   return (
     <article className="wrap wrap--estreito prosa prosa--pag">
       <h1>Termos de uso</h1>
-      <p>Estas são as regras para usar o site e reservar viagens com a Fama Turismo. Atualizado em 25 de dezembro de 2026.</p>
+      <p>Estas são as regras para usar o site e reservar viagens com a Fama Turismo. Atualizado em 26 de dezembro de 2026.</p>
       <h2>Quem somos</h2>
       <p>{CONTATO.razao}, CNPJ {CONTATO.cnpj}. Atendimento pelo WhatsApp {CONTATO.sac.exibir} e pelo e‑mail <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>.</p>
       <h2>Sua conta</h2>

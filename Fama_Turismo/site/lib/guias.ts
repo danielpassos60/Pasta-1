@@ -20,7 +20,7 @@ export const GUIAS: Guia[] = [
     titulo: "Cânions do Xingó saindo de Salvador: guia completo",
     resumo: "Como ir aos Cânions do Xingó e a Piranhas saindo de Salvador, o que fazer, quando ir, o que levar e quanto custa a excursão.",
     foto: "/fotos/rio-sao-francisco.jpg",
-    atualizado: "2026-12-25",
+    atualizado: "2026-12-26",
     secoes: [
       {
         titulo: "Onde ficam os Cânions do Xingó",
@@ -48,7 +48,7 @@ export const GUIAS: Guia[] = [
         titulo: "Quando ir e o que levar",
         paragrafos: [
           "A região é de clima semiárido: chove pouco e faz sol e calor quase o ano inteiro, então dá para ir em qualquer época.",
-          "Leve protetor solar, boné, roupa de banho, tênis confortável para a trilha da Rota do Cangaço e documento original (RG ou identidade profissional).",
+          "Leve protetor solar, boné, roupa de banho, tênis confortável para a trilha da Rota do Cangaço e documento original (RG, CNH ou identidade profissional).",
         ],
       },
     ],
@@ -64,7 +64,7 @@ export const GUIAS: Guia[] = [
     titulo: "Praia do Saco (SE): bate-volta saindo de Salvador",
     resumo: "Guia da Praia do Saco, no litoral sul de Sergipe: como é a praia, o que fazer, o que levar e o bate-volta saindo de Salvador.",
     foto: "/fotos/litoral-coqueiral.jpg",
-    atualizado: "2026-12-25",
+    atualizado: "2026-12-26",
     secoes: [
       {
         titulo: "Como é a Praia do Saco",
@@ -83,7 +83,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "O que levar",
         paragrafos: [
-          "Protetor solar, roupa de banho, toalha, chapéu ou boné, uma muda de roupa para a volta e documento original (RG ou identidade profissional).",
+          "Protetor solar, roupa de banho, toalha, chapéu ou boné, uma muda de roupa para a volta e documento original (RG, CNH ou identidade profissional).",
           "Nas barracas da praia há peixe frito, moqueca e caranguejo. Alimentação, day use em ponto de apoio e passeio de buggy não estão inclusos no bate-volta.",
         ],
       },
@@ -100,7 +100,7 @@ export const GUIAS: Guia[] = [
     titulo: "Porto Seguro e Arraial d'Ajuda saindo de Salvador: guia da excursão",
     resumo: "O que fazer em Porto Seguro e Arraial d'Ajuda, quando ir, onde comer e como é a excursão de ônibus saindo de Salvador.",
     foto: "/fotos/trancoso-aerea.jpg",
-    atualizado: "2026-12-25",
+    atualizado: "2026-12-26",
     secoes: [
       {
         titulo: "Por que ir a Porto Seguro",
