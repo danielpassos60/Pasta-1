@@ -1,0 +1,77 @@
+<!doctype html><meta charset="utf-8"><script src="../video_porto/build/gs/gsap.min.js"></script><script>document.write('<script src="build/dados_'+location.hash.slice(1)+'.js"><\/script>')</script>
+<style>
+@font-face{font-family:J;src:url(../../site/app/fonts/PlusJakartaSansExtraBold.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../../site/app/fonts/PlusJakartaSansBold.woff2);font-weight:700}
+@font-face{font-family:I;src:url(../../site/app/fonts/InterMedium.woff2);font-weight:500}
+@font-face{font-family:I;src:url(../../site/app/fonts/InterSemiBold.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:I;font-weight:500;color:#fff;background:transparent}
+.b{position:absolute;left:80px;right:80px;visibility:hidden}
+.t{font:800 128px/1.02 J;letter-spacing:-.035em;text-shadow:0 6px 40px rgba(10,24,40,.55),0 2px 8px rgba(10,24,40,.35)}
+.t .l{display:block;overflow:hidden;padding:.06em .06em .14em 0;margin-bottom:-.12em;white-space:nowrap}.t .l>span{display:inline-block}
+.s{font:600 42px/1.3 I;margin-top:22px;text-shadow:0 2px 18px rgba(10,24,40,.8)}
+.tag{position:absolute;left:80px;top:1500px;font:600 28px/1 I;padding:14px 20px;border-radius:12px;background:rgba(20,42,67,.72);visibility:hidden}
+#so{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(12,28,46,.62) 78%,rgba(12,28,46,.45));opacity:0}
+#veu{position:absolute;inset:0;background:#142A43;opacity:0}
+#marca{top:0;bottom:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:64px}#marca img{height:640px}#marca p{font:700 46px/1.25 J}
+.tela{top:400px}.tela h2{font:800 92px/1.04 J;letter-spacing:-.035em}
+.data{font:700 44px/1.3 J;margin-top:22px;color:#DCE8F0}
+.preco{display:flex;align-items:baseline;gap:16px;margin:46px 0 40px;color:#E77B59;font:800 210px/.9 J;letter-spacing:-.05em}.preco small{font:800 64px J;letter-spacing:-.02em}.preco i{font:600 38px I;color:#fff;letter-spacing:0;font-style:normal}
+.ex{display:inline-block;font:700 42px/1 J;background:#E77B59;color:#142A43;padding:22px 30px;border-radius:16px;margin:-6px 0 40px;letter-spacing:-.01em}
+.li{display:flex;gap:26px;align-items:center;font:600 41px/1.25 I;padding:20px 0;border-top:2px solid rgba(220,232,240,.22)}.li svg{flex:none}
+.nota{font:500 32px/1.4 I;color:#DCE8F0;margin-top:26px}
+.passo{display:grid;grid-template-columns:104px 1fr;gap:34px;margin-top:58px;align-items:start}.passo b{width:104px;height:104px;border-radius:50%;background:#E77B59;display:grid;place-items:center;font:800 54px J}
+.passo h3{font:700 48px/1.2 J}.passo p{font:500 38px/1.35 I;color:#DCE8F0;margin-top:8px}.passo strong{display:block;font:800 50px/1.25 J;color:#fff;letter-spacing:-.02em}
+#fontes{top:320px}#fontes h2{font:800 76px/1.1 J;letter-spacing:-.03em}#fontes h3{font:700 36px J;color:#F2A188;margin:48px 0 14px}#fontes p{font:500 35px/1.5 I}#fontes .cod{display:grid;grid-template-columns:repeat(4,1fr);font:500 31px/1.5 I;font-variant-numeric:tabular-nums}#fontes img{height:92px;margin-top:64px}
+#capa{position:absolute;inset:0;text-align:center;background:linear-gradient(180deg,rgba(12,30,50,.3),rgba(12,30,50,.44) 28%,rgba(12,30,50,.5) 52%,rgba(12,30,50,.5) 68%,rgba(12,30,50,0) 92%)}#capa .ci{position:absolute;left:0;right:0;top:1580px;font:600 28px/1 I}.ci span{display:inline-block;padding:14px 20px;border-radius:12px;background:rgba(20,42,67,.72)}#capa>#cc{position:absolute;left:70px;right:70px;top:470px}
+.ct{font:700 84px/1 J;letter-spacing:-.01em}.cn{font:800 256px/.92 J;letter-spacing:-.035em;margin-top:32px;text-shadow:0 10px 60px rgba(10,24,40,.45);white-space:nowrap}.cn span{display:inline-block}
+.cs{font:700 54px/1.15 J;letter-spacing:-.015em;margin-top:36px;text-shadow:0 2px 20px rgba(10,24,40,.6)}
+.cd{display:inline-block;margin-top:46px;background:#E77B59;color:#142A43;font:800 46px/1 J;padding:26px 40px;border-radius:18px;letter-spacing:-.01em;white-space:nowrap}
+.cp{display:flex;justify-content:center;align-items:baseline;gap:14px;margin-top:50px;font:800 168px/.9 J;letter-spacing:-.05em;text-shadow:0 6px 40px rgba(10,24,40,.6)}.cp small{font:800 60px J;letter-spacing:-.02em}.cp i{font:700 44px/1.1 J;letter-spacing:-.01em;font-style:normal;text-align:left;margin-left:10px}
+.cx{font:700 46px/1.2 J;margin-top:26px;text-shadow:0 2px 20px rgba(10,24,40,.7)}
+#selo{position:absolute;left:76px;top:296px}#selo .h{box-sizing:content-box;display:block;height:84px;padding:18px 28px 18px 24px;border-radius:22px;background:#142A43}
+#selo.m{left:64px;display:flex;align-items:center;gap:16px}#nm{box-sizing:content-box;width:158px;height:72px;padding:12px 22px;margin-left:-4px;border-radius:20px;background:#142A43}
+#mal{position:relative;z-index:1;width:128px;height:146px;filter:drop-shadow(0 6px 12px rgba(10,24,40,.45))}#mal img{position:absolute;left:0;right:0;margin:auto;bottom:0;height:146px;opacity:0;transform-origin:50% 100%}
+.ig{display:flex;align-items:center;gap:34px;margin-top:70px;padding:34px 40px;border-radius:28px;background:#E77B59}.ig svg{flex:none}.ig span{display:block;font:600 36px/1.2 I;color:#142A43}.ig strong{display:block;font:800 62px/1.15 J;letter-spacing:-.02em;color:#142A43}
+</style><body>
+<div id="so"></div><div id="veu"></div><div id="capa"><div id="cc"></div></div><div id="selo"></div>
+<div id="bl"></div>
+<div class="b tela" id="c1"></div>
+<div class="b tela" id="c2"><h2 class="x">Como comprar</h2>
+<div class="passo x"><b>1</b><div><h3>Veja a viagem no site</h3><strong>famaturismooficial.com.br</strong></div></div>
+<div class="passo x"><b>2</b><div><h3>Chame o SAC no WhatsApp</h3><strong>(71) 98112-7676</strong></div></div>
+<div class="passo x"><b>3</b><div><h3>Pague por Pix</h3><p>O SAC confirma sua vaga e envia o comprovante.</p></div></div>
+<div class="ig x"><svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#142A43" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17" cy="7" r="1.15" fill="#142A43" stroke="none"/></svg><div><span>Siga no Instagram</span><strong>@famaturismo_</strong></div></div></div>
+<div class="b" id="marca"><img src="../../Identidade_08/01_Logos/SVG/fama_vertical_negativa.svg"><p>A experiência começa<br>antes do embarque</p></div>
+<div class="b" id="fontes"></div>
+<script>
+const Z=D.blocos,s=k=>Z[k][0]/30,e=k=>Z[k][1]/30,F=D.total/30,BT=60/105,L=gsap.timeline({paused:true}),$=q=>document.querySelector(q),LG="../../Identidade_08/01_Logos/SVG/";
+// capa
+const c=D.capa;cc.innerHTML=`<div class="ct">Excursão</div><div class="cn">${c.nome.map(x=>`<span>${x}</span>`).join("<br>")}</div>${c.sub?`<div class="cs">${c.sub}</div>`:""}<div class="cd">${c.data}</div>${c.valor?`<div class="cp"><small>R$</small>${c.valor}<i>${c.rot}</i></div>`:""}${c.extra?`<div class="cx">${c.extra}</div>`:""}`;if(c.il)cc.insertAdjacentHTML("afterend",`<div class="ci"><span>Imagem ilustrativa</span></div>`);
+const cabe=(els,alvo,max)=>{let f=parseFloat(getComputedStyle(alvo).fontSize);while(f>60&&Math.max(...[...els].map(x=>x.offsetWidth))>max){f-=2;alvo.style.fontSize=f+"px"}};
+// títulos dos trechos
+for(const k in D.titulos){const t=D.titulos[k];bl.insertAdjacentHTML("beforeend",`<div class="b" id="b_${k}" style="${k==="frase"?"top:760px;text-align:center":"bottom:470px"}"><div class="t">${t.t.map(x=>`<span class="l"><span>${x}</span></span>`).join("")}</div>${t.s?`<div class="s">${t.s}</div>`:""}</div>`)}
+for(const k in D.tags)bl.insertAdjacentHTML("beforeend",`<div class="tag" id="g_${k}">${D.tags[k]}</div>`);
+const v=D.compra,ok='<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#E77B59"/><path d="M13 23l6.5 6.5L32 16.5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+c1.innerHTML=`<h2 class="x">${v.h}</h2><div class="data x">${v.data}</div><div class="preco x"><small>R$</small>${v.valor}<i>${v.rot}</i></div>${v.extra?`<div class="x"><span class="ex">${v.extra}</span></div>`:""}${v.itens.map(i=>`<div class="li x">${ok}${i}</div>`).join("")}<div class="nota x">${v.nota}</div>`;
+fontes.innerHTML=`<h2>Fontes dos vídeos</h2><p style="margin-top:20px">Pexels, com licença gratuita para uso comercial.</p>${D.f1.length?`<h3>${D.reaisNome}</h3><p>${D.f1.join(", ")}.</p>`:""}${D.f2.length?`<h3>Imagens ilustrativas</h3><p>${D.f2.join(", ")}.</p>`:""}${D.cod.length?`<h3>Código dos demais vídeos no Pexels</h3><p class="cod">${D.cod.map(x=>`<span>${x}</span>`).join("")}</p>`:""}<img src="${LG}fama_horizontal_negativa.svg">`;
+// animação
+const tit=(k,ini,fim)=>{const q="#b_"+k;L.set(q,{visibility:"visible"},ini).to("#so",{opacity:1,duration:.2},ini).fromTo(q+" .l>span",{yPercent:115},{yPercent:0,duration:.5,ease:"expo.out",stagger:.08},ini+.02);if($(q+" .s"))L.fromTo(q+" .s",{opacity:0,y:20},{opacity:1,y:0,duration:.35},ini+.3);L.to(q,{opacity:0,duration:.18},fim-.18).to("#so",{opacity:0,duration:.18},fim-.18).set(q,{visibility:"hidden"},fim)};
+const tag=(q,a,z)=>L.set(q,{visibility:"visible"},a).fromTo(q,{opacity:0},{opacity:1,duration:.25},a).to(q,{opacity:0,duration:.15},z-.15).set(q,{visibility:"hidden"},z);
+L.to("#capa",{opacity:0,duration:.18},e("capa")-.18).set("#capa",{visibility:"hidden"},e("capa"));
+for(const k in D.titulos)tit(k,s(k),k==="frase"?e(k):s(k)+4.2*BT);
+for(const k in D.tags)tag("#g_"+k,s(k),e(k));
+L.to("#veu",{opacity:.84,duration:.4},s("compra")).to("#veu",{opacity:.78,duration:.4},s("marca")).to("#veu",{opacity:.9,duration:.3},s("fontes")).to("#veu",{opacity:1,duration:.5},F-.5);
+let m=s("marca");L.set("#marca",{visibility:"visible"},m).fromTo("#marca img",{opacity:0,scale:.82,y:40},{opacity:1,scale:1,y:0,duration:.8,ease:"expo.out"},m+.1).fromTo("#marca p",{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:"power2.out"},m+.6).to("#marca",{opacity:0,duration:.25},e("marca")-.25).set("#marca",{visibility:"hidden"},e("marca"));
+const tela=(q,a,z)=>L.set(q,{visibility:"visible"},a).fromTo(q+" .x",{opacity:0,y:36},{opacity:1,y:0,duration:.45,ease:"power3.out",stagger:.08},a).to(q,{opacity:0,duration:.22},z-.22).set(q,{visibility:"hidden"},z);
+const co=s("compra"),meio=co+11*BT;tela("#c1",co,meio);tela("#c2",meio,e("compra"));
+const f=s("fontes");L.set("#fontes",{visibility:"visible"},f).fromTo("#fontes",{opacity:0},{opacity:1,duration:.35},f).to("#fontes",{opacity:0,duration:.4},F-.45);
+// marca fixa: logo; só um dos seis vídeos leva a Malinha
+if(D.malinha){selo.className="m";selo.innerHTML=`<div id="mal"></div><img id="nm" src="${LG}fama_vertical_negativa.svg#svgView(viewBox(-76.9,122,153.7,70))">`;const P=["oi","comemora","pisca","aponta","praia","pisca","comemora","praia","oi","pisca"],el={},fi=e("frase");let ult=null;
+for(let i=0;i*4*BT<fi-.1;i++){const t=i*4*BT,n=P[i%P.length];if(!el[n]){el[n]=new Image();el[n].src="../../site/public/malinha/"+n+"-640.webp";mal.append(el[n])}if(n!==ult){if(ult)L.set(el[ult],{opacity:0},t);if(t===0)el[n].style.opacity=1;else L.set(el[n],{opacity:1},t).fromTo(el[n],{scaleY:.9,scaleX:1.06},{scaleY:1,scaleX:1,duration:.45,ease:"back.out(2)",immediateRender:false},t)}ult=n}
+for(let t=BT*2;t<fi;t+=BT*2)L.to("#mal",{y:-6,duration:.24,yoyo:true,repeat:1,ease:"sine.out"},t)}
+else selo.innerHTML=`<img class="h" src="${LG}fama_horizontal_negativa.svg">`;
+L.to("#selo",{autoAlpha:0,duration:.25},e("frase")-.25);
+const anim=[...document.querySelectorAll("#so,#veu,#capa,#selo,#selo *,#bl *,.b,.b .x,#marca *")];
+window.seek=t=>{L.seek(t,false);return anim.map(x=>x.style.cssText).join("|")};
+window.pronto=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode()))).then(()=>{cabe(document.querySelectorAll(".cn span"),$(".cn"),920);document.querySelectorAll(".t").forEach(t=>cabe(t.querySelectorAll(".l>span"),t,915));document.querySelectorAll(".cd").forEach(x=>cabe([x],x,930))});
+</script>
